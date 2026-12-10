@@ -196,6 +196,55 @@
   const GAP_UI = {"en": {"bg.c.bw": "Bar Width", "bg.c.h": "Height", "bg.c.m": "Margin", "bg.c.bg": "Background", "bg.c.lc": "Line Color", "bg.c.show": "Show", "bg.c.hide": "Hide", "bg.c.top": "Top", "bg.c.bot": "Bottom", "bg.c.left": "Left", "bg.c.ctr": "Center", "bg.c.right": "Right", "bg.c.font": "Font", "bg.c.bold": "Bold", "bg.c.ital": "Italic", "bg.c.fs": "Font Size", "bg.c.tm": "Text Margin", "bg.c.sz": "Size (px)", "bg.c.ec": "Error Correction", "bg.c.col": "Color", "bg.c.ml": "Max Lines", "ph.case": "Enter text to transform...", "ph.hash": "Type or paste text to hash...", "ph.from": "From", "ph.to": "To", "ph.rx.pat": "Regex pattern", "ph.rx.flags": "flags", "pdf.count": "Selected images: {n}"}, "zh": {"bg.c.bw": "条宽", "bg.c.h": "高度", "bg.c.m": "边距", "bg.c.bg": "背景色", "bg.c.lc": "线条颜色", "bg.c.show": "显示", "bg.c.hide": "隐藏", "bg.c.top": "顶部", "bg.c.bot": "底部", "bg.c.left": "左对齐", "bg.c.ctr": "居中", "bg.c.right": "右对齐", "bg.c.font": "字体", "bg.c.bold": "粗体", "bg.c.ital": "斜体", "bg.c.fs": "字号", "bg.c.tm": "文字边距", "bg.c.sz": "尺寸 (px)", "bg.c.ec": "容错级别", "bg.c.col": "颜色", "bg.c.ml": "最大行数", "ph.case": "输入要转换的英文文本...", "ph.hash": "输入或粘贴要计算哈希的文本...", "ph.from": "原值", "ph.to": "新值", "ph.rx.pat": "正则表达式", "ph.rx.flags": "修饰符", "pdf.count": "已选图片：{n} 张"}, "hi": {"bg.c.bw": "बार चौड़ाई", "bg.c.h": "ऊंचाई", "bg.c.m": "मार्जिन", "bg.c.bg": "पृष्ठभूमि", "bg.c.lc": "रेखा का रंग", "bg.c.show": "दिखाएं", "bg.c.hide": "छिपाएं", "bg.c.top": "ऊपर", "bg.c.bot": "नीचे", "bg.c.left": "बाएं", "bg.c.ctr": "केंद्र", "bg.c.right": "दाएं", "bg.c.font": "फ़ॉन्ट", "bg.c.bold": "बोल्ड", "bg.c.ital": "इटैलिक", "bg.c.fs": "फ़ॉन्ट आकार", "bg.c.tm": "टेक्स्ट मार्जिन", "bg.c.sz": "आकार (px)", "bg.c.ec": "त्रुटि सुधार", "bg.c.col": "रंग", "bg.c.ml": "अधिकतम पंक्तियाँ", "ph.case": "बदलने के लिए टेक्स्ट दर्ज करें...", "ph.hash": "हैश बनाने के लिए टेक्स्ट दर्ज करें...", "ph.from": "से", "ph.to": "तक", "ph.rx.pat": "Regex पैटर्न", "ph.rx.flags": "फ्लैग्स", "pdf.count": "चयनित इमेज: {n}"}, "es": {"bg.c.bw": "Ancho de barra", "bg.c.h": "Altura", "bg.c.m": "Margen", "bg.c.bg": "Fondo", "bg.c.lc": "Color de línea", "bg.c.show": "Mostrar", "bg.c.hide": "Ocultar", "bg.c.top": "Arriba", "bg.c.bot": "Abajo", "bg.c.left": "Izquierda", "bg.c.ctr": "Centro", "bg.c.right": "Derecha", "bg.c.font": "Fuente", "bg.c.bold": "Negrita", "bg.c.ital": "Cursiva", "bg.c.fs": "Tamaño", "bg.c.tm": "Margen texto", "bg.c.sz": "Tamaño (px)", "bg.c.ec": "Corrección", "bg.c.col": "Color", "bg.c.ml": "Líneas máx.", "ph.case": "Introduce texto para transformar...", "ph.hash": "Escribe o pega texto para calcular hash...", "ph.from": "Desde", "ph.to": "Hasta", "ph.rx.pat": "Patrón Regex", "ph.rx.flags": "banderas", "pdf.count": "Imágenes seleccionadas: {n}"}, "fr": {"bg.c.bw": "Largeur barre", "bg.c.h": "Hauteur", "bg.c.m": "Marge", "bg.c.bg": "Arrière-plan", "bg.c.lc": "Couleur ligne", "bg.c.show": "Afficher", "bg.c.hide": "Masquer", "bg.c.top": "Haut", "bg.c.bot": "Bas", "bg.c.left": "Gauche", "bg.c.ctr": "Centre", "bg.c.right": "Droite", "bg.c.font": "Police", "bg.c.bold": "Gras", "bg.c.ital": "Italique", "bg.c.fs": "Taille police", "bg.c.tm": "Marge texte", "bg.c.sz": "Taille (px)", "bg.c.ec": "Correction", "bg.c.col": "Couleur", "bg.c.ml": "Lignes max", "ph.case": "Saisissez le texte à transformer...", "ph.hash": "Saisissez ou collez du texte...", "ph.from": "De", "ph.to": "À", "ph.rx.pat": "Motif Regex", "ph.rx.flags": "drapeaux", "pdf.count": "Images sélectionnées : {n}"}, "ja": {"bg.c.bw": "バー幅", "bg.c.h": "高さ", "bg.c.m": "余白", "bg.c.bg": "背景色", "bg.c.lc": "線の色", "bg.c.show": "表示", "bg.c.hide": "非表示", "bg.c.top": "上", "bg.c.bot": "下", "bg.c.left": "左", "bg.c.ctr": "中央", "bg.c.right": "右", "bg.c.font": "フォント", "bg.c.bold": "太字", "bg.c.ital": "斜体", "bg.c.fs": "文字サイズ", "bg.c.tm": "文字余白", "bg.c.sz": "サイズ (px)", "bg.c.ec": "誤り訂正", "bg.c.col": "色", "bg.c.ml": "最大行数", "ph.case": "変換するテキストを入力...", "ph.hash": "ハッシュ化するテキストを入力...", "ph.from": "変更前", "ph.to": "変更後", "ph.rx.pat": "正規表現パターン", "ph.rx.flags": "フラグ", "pdf.count": "選択中の画像: {n}枚"}, "pt": {"bg.c.bw": "Largura barra", "bg.c.h": "Altura", "bg.c.m": "Margem", "bg.c.bg": "Fundo", "bg.c.lc": "Cor da linha", "bg.c.show": "Mostrar", "bg.c.hide": "Ocultar", "bg.c.top": "Topo", "bg.c.bot": "Base", "bg.c.left": "Esquerda", "bg.c.ctr": "Centro", "bg.c.right": "Direita", "bg.c.font": "Fonte", "bg.c.bold": "Negrito", "bg.c.ital": "Itálico", "bg.c.fs": "Tam. fonte", "bg.c.tm": "Margem texto", "bg.c.sz": "Tamanho (px)", "bg.c.ec": "Correção", "bg.c.col": "Cor", "bg.c.ml": "Máx. linhas", "ph.case": "Digite o texto para transformar...", "ph.hash": "Digite ou cole texto para hash...", "ph.from": "De", "ph.to": "Para", "ph.rx.pat": "Padrão Regex", "ph.rx.flags": "flags", "pdf.count": "Imagens selecionadas: {n}"}, "de": {"bg.c.bw": "Balkenbreite", "bg.c.h": "Höhe", "bg.c.m": "Rand", "bg.c.bg": "Hintergrund", "bg.c.lc": "Linienfarbe", "bg.c.show": "Anzeigen", "bg.c.hide": "Ausblenden", "bg.c.top": "Oben", "bg.c.bot": "Unten", "bg.c.left": "Links", "bg.c.ctr": "Mitte", "bg.c.right": "Rechts", "bg.c.font": "Schriftart", "bg.c.bold": "Fett", "bg.c.ital": "Kursiv", "bg.c.fs": "Schriftgröße", "bg.c.tm": "Textabstand", "bg.c.sz": "Größe (px)", "bg.c.ec": "Fehlerkorrektur", "bg.c.col": "Farbe", "bg.c.ml": "Max. Zeilen", "ph.case": "Text zum Umwandeln eingeben...", "ph.hash": "Text zum Hashen eingeben...", "ph.from": "Von", "ph.to": "Bis", "ph.rx.pat": "Regex-Muster", "ph.rx.flags": "Flags", "pdf.count": "Ausgewählte Bilder: {n}"}, "ko": {"bg.c.bw": "막대 두께", "bg.c.h": "높이", "bg.c.m": "여백", "bg.c.bg": "배경색", "bg.c.lc": "선 색상", "bg.c.show": "표시", "bg.c.hide": "숨김", "bg.c.top": "상단", "bg.c.bot": "하단", "bg.c.left": "왼쪽", "bg.c.ctr": "가운데", "bg.c.right": "오른쪽", "bg.c.font": "글꼴", "bg.c.bold": "굵게", "bg.c.ital": "기울임", "bg.c.fs": "글자 크기", "bg.c.tm": "글자 여백", "bg.c.sz": "크기 (px)", "bg.c.ec": "오류 복원", "bg.c.col": "색상", "bg.c.ml": "최대 줄 수", "ph.case": "변환할 텍스트를 입력하세요...", "ph.hash": "해시할 텍스트를 입력하거나 붙여넣으세요...", "ph.from": "이전 값", "ph.to": "이후 값", "ph.rx.pat": "정규식 패턴", "ph.rx.flags": "플래그", "pdf.count": "선택된 이미지: {n}장"}};
   Object.keys(GAP_UI).forEach((l) => { if (UI[l]) Object.assign(UI[l], GAP_UI[l]); });
 
+  const SEO_UI = {
+    en: {
+      "dash.intro": "30 free, fast web utilities that run 100% locally in your browser — no sign-up or server uploads.",
+      "dash.guidesTitle": "Tool Usage Guides",
+      "dash.guidesAll": "View all 30 guides →"
+    },
+    zh: {
+      "dash.intro": "30 款免费高效的浏览器本地网页工具，无需注册或上传服务器。",
+      "dash.guidesTitle": "工具使用指南",
+      "dash.guidesAll": "查看全部 30 篇指南 →"
+    },
+    hi: {
+      "dash.intro": "30 मुफ़्त और तेज़ वेब टूल्स जो 100% आपके ब्राउज़र में लोकल चलते हैं — बिना किसी अपलोड के।",
+      "dash.guidesTitle": "टूल उपयोग गाइड",
+      "dash.guidesAll": "सभी 30 गाइड देखें →"
+    },
+    es: {
+      "dash.intro": "30 utilidades web gratuitas que funcionan 100% en tu navegador, sin registros ni subidas.",
+      "dash.guidesTitle": "Guías de herramientas",
+      "dash.guidesAll": "Ver las 30 guías →"
+    },
+    fr: {
+      "dash.intro": "30 utilitaires web gratuits et rapides exécutés 100% localement dans votre navigateur.",
+      "dash.guidesTitle": "Guides des outils",
+      "dash.guidesAll": "Voir les 30 guides →"
+    },
+    ja: {
+      "dash.intro": "登録やサーバー送信不要でブラウザ上で即座に動く30種類の無料Webユーティリティ。",
+      "dash.guidesTitle": "ツール使い方ガイド",
+      "dash.guidesAll": "30件のガイドをすべて見る →"
+    },
+    pt: {
+      "dash.intro": "30 utilitários web gratuitos e rápidos que funcionam 100% localmente no seu navegador.",
+      "dash.guidesTitle": "Guias das ferramentas",
+      "dash.guidesAll": "Ver todos os 30 guias →"
+    },
+    de: {
+      "dash.intro": "30 kostenlose, schnelle Web-Tools, die zu 100 % lokal in Ihrem Browser laufen.",
+      "dash.guidesTitle": "Tool-Anleitungen",
+      "dash.guidesAll": "Alle 30 Anleitungen ansehen →"
+    },
+    ko: {
+      "dash.intro": "회원가입이나 서버 전송 없이 브라우저에서 바로 실행되는 30가지 무료 웹 유틸리티입니다.",
+      "dash.guidesTitle": "툴 사용 가이드",
+      "dash.guidesAll": "30개 가이드 전체 보기 →"
+    }
+  };
+  Object.keys(SEO_UI).forEach((l) => { if (UI[l]) Object.assign(UI[l], SEO_UI[l]); });
+
   function detectDefaultLang() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);

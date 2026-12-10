@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pomodoro Focus Timer — Mini Toolkit</title>
   <!-- SEO Meta -->
-  <meta name="description" content="Stay focused with 25/5/15 minute work-break cycles and sound alerts. 25분 집중 · 5분 휴식 사이클과 알림음으로 집중력을 높입니다." />
+  <meta name="description" content="Stay focused with 25/5/15 minute work-break cycles and sound alerts." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mini-toolkit.github.io/pomodoroTimer/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mini Toolkit" />
-  <meta property="og:title" content="Pomodoro Focus Timer (뽀모도로 집중 타이머) — Mini Toolkit" />
-  <meta property="og:description" content="Stay focused with 25/5/15 minute work-break cycles and sound alerts. 25분 집중 · 5분 휴식 사이클과 알림음으로 집중력을 높입니다." />
+  <meta property="og:title" content="Pomodoro Focus Timer — Mini Toolkit" />
+  <meta property="og:description" content="Stay focused with 25/5/15 minute work-break cycles and sound alerts." />
   <meta property="og:url" content="https://mini-toolkit.github.io/pomodoroTimer/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Pomodoro Focus Timer (뽀모도로 집중 타이머) — Mini Toolkit" />
-  <meta name="twitter:description" content="Stay focused with 25/5/15 minute work-break cycles and sound alerts. 25분 집중 · 5분 휴식 사이클과 알림음으로 집중력을 높입니다." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pomodoro Focus Timer", "alternateName": "뽀모도로 집중 타이머", "url": "https://mini-toolkit.github.io/pomodoroTimer/", "description": "Stay focused with 25/5/15 minute work-break cycles and sound alerts.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <meta name="twitter:title" content="Pomodoro Focus Timer — Mini Toolkit" />
+  <meta name="twitter:description" content="Stay focused with 25/5/15 minute work-break cycles and sound alerts." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pomodoro Focus Timer","alternateName":"뽀모도로 집중 타이머","url":"https://mini-toolkit.github.io/pomodoroTimer/","description":"Stay focused with 25/5/15 minute work-break cycles and sound alerts.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Pomodoro Focus Timer","item":"https://mini-toolkit.github.io/pomodoroTimer/"}]}</script>
   <!-- /SEO Meta -->
   <link rel="stylesheet" href="../shared/tool-common.css" />
 </head>
@@ -29,7 +30,7 @@
       </a>
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
-        <a class="nav-tab" href="../index.html#blog" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
       </nav>
     </div>
   </header>
@@ -54,6 +55,25 @@
         <button class="btn" id="pm-reset" type="button" data-i18n="common.reset">Reset</button>
       </div>
     </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+      <h2 id="tool-guide-title">About Pomodoro Focus Timer</h2>
+      <p class="tool-seo-summary">Stay focused using built-in 25-minute Focus, 5-minute Short Break, and 15-minute Long Break Pomodoro timer presets.</p>
+      <ul class="tool-seo-list">
+        <li>One-click presets: Focus (25m), Short Break (5m), and Long Break (15m).</li>
+        <li>Simple Start, Pause, and Reset controls with live MM:SS countdown display and browser tab title sync.</li>
+        <li>Plays a pleasant Web Audio chime when a session reaches 00:00.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/pomodoro-timer-guide/">Read the full Pomodoro Focus Timer guide →</a>
+      <h3>Related Productivity &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../stopwatchTimer/">Stopwatch &amp; Countdown Timer</a>
+        <a class="related-chip" href="../timezoneConverter/">World Timezone Converter</a>
+        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+      </div>
+    </section>
+    <!-- SEO-GUIDE-END -->
 
     <section class="panel comments-card" aria-labelledby="comments-title">
       <div class="comments-header">
@@ -65,7 +85,11 @@
     </section>
   </main>
 
-  <footer id="site-footer"></footer>
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
 
   <script src="../shared/tools-registry.js"></script>
   <script src="../shared/i18n.js"></script>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Encoder / Decoder Guide — Mini Toolkit Blog</title>
+  <meta name="description" content="Safely percent-encode query strings and URLs using encodeURIComponent, or decode encoded URLs back to human-readable UTF-8 text." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/blog/url-encoder-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="URL Encoder / Decoder Guide — Mini Toolkit Blog" />
+  <meta property="og:description" content="Safely percent-encode query strings and URLs using encodeURIComponent, or decode encoded URLs back to human-readable UTF-8 text." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/blog/url-encoder-guide/" />
+  <meta property="article:published_time" content="2026-11-18" />
+  <meta property="article:section" content="Encoding" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="URL Encoder / Decoder Guide — Mini Toolkit Blog" />
+  <meta name="twitter:description" content="Safely percent-encode query strings and URLs using encodeURIComponent, or decode encoded URLs back to human-readable UTF-8 text." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"URL Encoder / Decoder Guide","description":"Safely percent-encode query strings and URLs using encodeURIComponent, or decode encoded URLs back to human-readable UTF-8 text.","datePublished":"2026-11-18","dateModified":"2026-12-10","inLanguage":"en","articleSection":"Encoding","mainEntityOfPage":{"@type":"WebPage","@id":"https://mini-toolkit.github.io/blog/url-encoder-guide/"},"author":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"publisher":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"about":{"@type":"WebApplication","name":"URL Encoder / Decoder","url":"https://mini-toolkit.github.io/urlEncoder/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mini-toolkit.github.io/blog/"},{"@type":"ListItem","position":3,"name":"URL Encoder / Decoder Guide","item":"https://mini-toolkit.github.io/blog/url-encoder-guide/"}]}</script>
+  <link rel="stylesheet" href="../../shared/tool-common.css" />
+</head>
+<body data-post-id="guide-url-encoder" data-post-slug="url-encoder-guide">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../" data-i18n="nav.tools">Tools</a>
+      <span>/</span>
+      <a href="../" data-i18n="nav.blog">Blog</a>
+      <span>/</span>
+      <span id="crumb-title">URL Encoder / Decoder</span>
+    </nav>
+
+    <a class="back-btn" href="../" data-i18n="blog.back">← Back to Posts</a>
+
+    <article class="panel">
+      <div class="blog-meta">
+        <time datetime="2026-11-18">2026-11-18</time>
+        <span>·</span>
+        <span>Encoding</span>
+      </div>
+      <div class="markdown-body" id="post-body">
+<h1>URL Encoder &amp; Decoder Guide</h1>
+<h2>Overview</h2>
+<p>The <strong><a href="../../urlEncoder/">URL Encoder / Decoder</a></strong> converts unsafe or non-ASCII characters in URLs and query parameters into valid percent-encoded strings (such as <code>%20</code> or UTF-8 hex sequences) and decodes encoded links back into readable text.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Standard Percent-Encoding</strong>: Uses <code>encodeURIComponent</code> so spaces, ampersands (<code>&amp;</code>), equals signs (<code>=</code>), slashes, and Unicode words are safely escaped for query parameters.</li>
+<li><strong>Clean Decoding</strong>: Restores encoded URLs or callback parameters with <code>decodeURIComponent</code> and reports malformed escape sequences clearly.</li>
+<li><strong>Quick Copy &amp; Reset</strong>: Copy results in one click or clear both panels immediately.</li>
+</ul>
+<h2>How to Use</h2>
+<ol>
+<li>Open the <strong><a href="../../urlEncoder/">URL Encoder / Decoder</a></strong> and paste a URL, query value, or encoded string into <strong>Input</strong>.</li>
+<li>Click <strong>Encode</strong> to escape special characters or <strong>Decode</strong> to restore readable text.</li>
+<li>Click <strong>Copy</strong> to copy the converted output.</li>
+</ol>
+<h2>Frequently Asked Questions</h2>
+<h3>When should I encode a URL value?</h3>
+<p>Always URL-encode dynamic query parameter values—especially when they contain spaces, <code>&amp;</code>, <code>?</code>, <code>#</code>, nested URLs (such as <code>redirect_uri</code>), or non-English characters.</p>
+<h3>Why did decoding show an error?</h3>
+<p>A malformed <code>%</code> sequence (like <code>%ZZ</code> or a truncated <code>%</code> at the end of a string) cannot be decoded as valid UTF-8.</p>
+<h2>Privacy &amp; Local Processing</h2>
+<p>All URL encoding and decoding happens inside your browser, keeping private query tokens and internal endpoints confidential.</p>
+      </div>
+      <div class="blog-cta-box">
+        <span class="blog-cta-text" id="cta-label">Ready to try URL Encoder / Decoder?</span>
+        <a class="btn btn-primary" id="cta-link" href="../../urlEncoder/">Open URL Encoder / Decoder →</a>
+      </div>
+    </article>
+
+    <section class="panel tool-seo-card" aria-labelledby="related-guides-heading">
+      <h2 id="related-guides-heading">Related Tools &amp; Guides</h2>
+      <div class="related-links">
+        <a class="related-chip" href="../base64-guide/">Base64 Encoder / Decoder Guide</a>
+        <a class="related-chip" href="../../base64Converter/">Open Base64 Encoder / Decoder</a>
+        <a class="related-chip" href="../html-entity-converter-guide/">HTML Entity Encoder / Decoder Guide</a>
+        <a class="related-chip" href="../../htmlEntityConverter/">Open HTML Entity Encoder / Decoder</a>
+        <a class="related-chip" href="../json-formatter-guide/">JSON Formatter &amp; Validator Guide</a>
+        <a class="related-chip" href="../../jsonFormatter/">Open JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestamp-converter-guide/">Unix Timestamp Converter Guide</a>
+        <a class="related-chip" href="../../timestampConverter/">Open Unix Timestamp Converter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../../shared/tools-registry.js"></script>
+  <script src="../../shared/i18n.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const i18n = window.MiniToolkitI18n;
+      const postId = document.body.getAttribute("data-post-id");
+      const folder = "urlEncoder";
+      let postsCache = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function sanitizeUrl(url) {
+        const trimmed = url.trim();
+        if (trimmed.startsWith("./")) {
+          const rest = trimmed.slice(2);
+          return window.location.protocol === "file:" && rest.endsWith("/")
+            ? "../../" + rest + "index.html"
+            : "../../" + rest;
+        }
+        if (/^(https?:\/\/|\/|#|\.\.\/)/i.test(trimmed)) return trimmed;
+        return "#";
+      }
+
+      function formatInlineMarkdown(text) {
+        let out = escapeHtml(text);
+        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
+          return '<a href="' + escapeHtml(sanitizeUrl(href)) + '">' + label + "</a>";
+        });
+        return out;
+      }
+
+      function renderMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const html = [];
+        let listType = null;
+        function closeList() {
+          if (listType) { html.push("</" + listType + ">"); listType = null; }
+        }
+        for (let i = 0; i < lines.length; i++) {
+          const trimmed = lines[i].trim();
+          if (!trimmed) { closeList(); continue; }
+          const h = trimmed.match(/^(#{1,3})\s+(.+)$/);
+          if (h) { closeList(); html.push("<h" + h[1].length + ">" + formatInlineMarkdown(h[2]) + "</h" + h[1].length + ">"); continue; }
+          const ol = trimmed.match(/^\d+\.\s+(.+)$/);
+          if (ol) { if (listType !== "ol") { closeList(); listType = "ol"; html.push("<ol>"); } html.push("<li>" + formatInlineMarkdown(ol[1]) + "</li>"); continue; }
+          const ul = trimmed.match(/^[-*]\s+(.+)$/);
+          if (ul) { if (listType !== "ul") { closeList(); listType = "ul"; html.push("<ul>"); } html.push("<li>" + formatInlineMarkdown(ul[1]) + "</li>"); continue; }
+          closeList();
+          html.push("<p>" + formatInlineMarkdown(trimmed) + "</p>");
+        }
+        closeList();
+        return html.join("\n");
+      }
+
+      async function updatePostLanguage() {
+        const lang = i18n.getLang();
+        if (window.location.protocol === "file:") {
+          const cta = document.getElementById("cta-link");
+          if (cta) cta.href = "../../" + folder + "/index.html";
+        }
+        if (lang === "en" && !postsCache) return;
+        try {
+          if (!postsCache) {
+            const res = await fetch("../../posts.json");
+            if (!res.ok) return;
+            postsCache = await res.json();
+          }
+          const post = postsCache.find((p) => p.id === postId);
+          if (!post || !post.i18n) return;
+          const loc = post.i18n[lang] || post.i18n.en;
+          const bodyEl = document.getElementById("post-body");
+          const crumbEl = document.getElementById("crumb-title");
+          if (bodyEl && loc.content) bodyEl.innerHTML = renderMarkdown(loc.content);
+          if (crumbEl && loc.title) crumbEl.textContent = loc.title;
+          if (loc.title) document.title = loc.title + " — Mini Toolkit Blog";
+        } catch {}
+      }
+
+      window.addEventListener("mini-toolkit-lang-change", updatePostLanguage);
+      if (i18n.getLang() !== "en" || window.location.protocol === "file:") {
+        updatePostLanguage();
+      }
+    })();
+  </script>
+</body>
+</html>

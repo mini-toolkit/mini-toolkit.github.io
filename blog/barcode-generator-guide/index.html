@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barcode &amp; QR Code Generator Guide — Mini Toolkit Blog</title>
+  <meta name="description" content="Create 1D retail or logistics barcodes (CODE128, EAN, UPC, CODE39, ITF14) and customizable QR codes locally in your browser with instant PNG and SVG export." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/blog/barcode-generator-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Barcode &amp; QR Code Generator Guide — Mini Toolkit Blog" />
+  <meta property="og:description" content="Create 1D retail or logistics barcodes (CODE128, EAN, UPC, CODE39, ITF14) and customizable QR codes locally in your browser with instant PNG and SVG export." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/blog/barcode-generator-guide/" />
+  <meta property="article:published_time" content="2026-11-18" />
+  <meta property="article:section" content="Generator" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Barcode &amp; QR Code Generator Guide — Mini Toolkit Blog" />
+  <meta name="twitter:description" content="Create 1D retail or logistics barcodes (CODE128, EAN, UPC, CODE39, ITF14) and customizable QR codes locally in your browser with instant PNG and SVG export." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Barcode & QR Code Generator Guide","description":"Create 1D retail or logistics barcodes (CODE128, EAN, UPC, CODE39, ITF14) and customizable QR codes locally in your browser with instant PNG and SVG export.","datePublished":"2026-11-18","dateModified":"2026-12-10","inLanguage":"en","articleSection":"Generator","mainEntityOfPage":{"@type":"WebPage","@id":"https://mini-toolkit.github.io/blog/barcode-generator-guide/"},"author":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"publisher":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"about":{"@type":"WebApplication","name":"Barcode & QR Code Generator","url":"https://mini-toolkit.github.io/barcodeGen/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mini-toolkit.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Barcode & QR Code Generator Guide","item":"https://mini-toolkit.github.io/blog/barcode-generator-guide/"}]}</script>
+  <link rel="stylesheet" href="../../shared/tool-common.css" />
+</head>
+<body data-post-id="guide-barcode-generator" data-post-slug="barcode-generator-guide">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../" data-i18n="nav.tools">Tools</a>
+      <span>/</span>
+      <a href="../" data-i18n="nav.blog">Blog</a>
+      <span>/</span>
+      <span id="crumb-title">Barcode &amp; QR Code Generator</span>
+    </nav>
+
+    <a class="back-btn" href="../" data-i18n="blog.back">← Back to Posts</a>
+
+    <article class="panel">
+      <div class="blog-meta">
+        <time datetime="2026-11-18">2026-11-18</time>
+        <span>·</span>
+        <span>Generator</span>
+      </div>
+      <div class="markdown-body" id="post-body">
+<h1>Barcode &amp; QR Code Generator Guide</h1>
+<h2>Overview</h2>
+<p>The <strong><a href="../../barcodeGen/">Barcode &amp; QR Code Generator</a></strong> lets you create standard 1D linear barcodes and 2D QR codes directly inside your browser. Whether you are preparing product packaging labels, warehouse inventory tags, or scannable URL links, you can preview every change in real time and export lossless SVG or high-resolution PNG files.</p>
+<h2>Key Features &amp; Supported Formats</h2>
+<ul>
+<li><strong>Linear Barcodes</strong>: CODE128 (auto, A, B, C), EAN-13, EAN-8, UPC, CODE39, ITF-14, ITF, MSI (MSI10, MSI11, MSI1010, MSI1110), and Pharmacode.</li>
+<li><strong>GS1 FNC1 Support</strong>: Enter <code>\F</code> in supported CODE128 strings (for example, <code>01088012345600161713052510ABC123\F21123456789</code>) to encode GS1-128 field separators.</li>
+<li><strong>QR Code Customization</strong>: Configure output dimensions (100px to 500px), margin, error correction (L 7%, M 15%, Q 25%, H 30%), foreground/background colors, and optional top/bottom caption text.</li>
+<li><strong>Flexible Export</strong>: Save as scalable <strong>SVG</strong> for print design, download <strong>PNG</strong> for documents, or copy the image directly to your clipboard.</li>
+</ul>
+<h2>How to Use</h2>
+<ol>
+<li>Open the <strong><a href="../../barcodeGen/">Barcode &amp; QR Code Generator</a></strong> and choose either the <strong>Barcode</strong> or <strong>QR Code</strong> tab.</li>
+<li>Enter your payload (such as a GTIN/EAN number, SKU, or website URL) or click <strong>Sample</strong> to load a valid example.</li>
+<li>Adjust bar width, height, margins, colors, or font styling until the live preview matches your label layout.</li>
+<li>Click <strong>Save PNG</strong>, <strong>Save SVG</strong>, or <strong>Copy Image</strong>.</li>
+</ol>
+<h2>Frequently Asked Questions</h2>
+<h3>Which format should I choose for printing?</h3>
+<p>Choose <strong>SVG</strong> when placing barcodes into vector design tools (Illustrator, Figma, InDesign) or printing sharp labels at any DPI. Choose <strong>PNG</strong> when pasting into Word, Google Docs, or spreadsheets.</p>
+<h3>Which QR error-correction level is best?</h3>
+<p>Use <strong>M (15%)</strong> for general digital links and flyers. Select <strong>Q (25%)</strong> or <strong>H (30%)</strong> if the QR code will be printed small, placed on textured packaging, or exposed to wear.</p>
+<h2>Privacy &amp; Local Processing</h2>
+<p>All barcode and QR rendering runs 100% locally in your browser using JavaScript libraries, so internal SKUs, serial numbers, and private URLs never leave your device.</p>
+      </div>
+      <div class="blog-cta-box">
+        <span class="blog-cta-text" id="cta-label">Ready to try Barcode &amp; QR Code Generator?</span>
+        <a class="btn btn-primary" id="cta-link" href="../../barcodeGen/">Open Barcode &amp; QR Code Generator →</a>
+      </div>
+    </article>
+
+    <section class="panel tool-seo-card" aria-labelledby="related-guides-heading">
+      <h2 id="related-guides-heading">Related Tools &amp; Guides</h2>
+      <div class="related-links">
+        <a class="related-chip" href="../uuid-generator-guide/">UUID v4 Generator Guide</a>
+        <a class="related-chip" href="../../uuidGenerator/">Open UUID v4 Generator</a>
+        <a class="related-chip" href="../lorem-generator-guide/">Lorem Ipsum Generator Guide</a>
+        <a class="related-chip" href="../../loremGenerator/">Open Lorem Ipsum Generator</a>
+        <a class="related-chip" href="../json-formatter-guide/">JSON Formatter &amp; Validator Guide</a>
+        <a class="related-chip" href="../../jsonFormatter/">Open JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestamp-converter-guide/">Unix Timestamp Converter Guide</a>
+        <a class="related-chip" href="../../timestampConverter/">Open Unix Timestamp Converter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../../shared/tools-registry.js"></script>
+  <script src="../../shared/i18n.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const i18n = window.MiniToolkitI18n;
+      const postId = document.body.getAttribute("data-post-id");
+      const folder = "barcodeGen";
+      let postsCache = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function sanitizeUrl(url) {
+        const trimmed = url.trim();
+        if (trimmed.startsWith("./")) {
+          const rest = trimmed.slice(2);
+          return window.location.protocol === "file:" && rest.endsWith("/")
+            ? "../../" + rest + "index.html"
+            : "../../" + rest;
+        }
+        if (/^(https?:\/\/|\/|#|\.\.\/)/i.test(trimmed)) return trimmed;
+        return "#";
+      }
+
+      function formatInlineMarkdown(text) {
+        let out = escapeHtml(text);
+        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
+          return '<a href="' + escapeHtml(sanitizeUrl(href)) + '">' + label + "</a>";
+        });
+        return out;
+      }
+
+      function renderMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const html = [];
+        let listType = null;
+        function closeList() {
+          if (listType) { html.push("</" + listType + ">"); listType = null; }
+        }
+        for (let i = 0; i < lines.length; i++) {
+          const trimmed = lines[i].trim();
+          if (!trimmed) { closeList(); continue; }
+          const h = trimmed.match(/^(#{1,3})\s+(.+)$/);
+          if (h) { closeList(); html.push("<h" + h[1].length + ">" + formatInlineMarkdown(h[2]) + "</h" + h[1].length + ">"); continue; }
+          const ol = trimmed.match(/^\d+\.\s+(.+)$/);
+          if (ol) { if (listType !== "ol") { closeList(); listType = "ol"; html.push("<ol>"); } html.push("<li>" + formatInlineMarkdown(ol[1]) + "</li>"); continue; }
+          const ul = trimmed.match(/^[-*]\s+(.+)$/);
+          if (ul) { if (listType !== "ul") { closeList(); listType = "ul"; html.push("<ul>"); } html.push("<li>" + formatInlineMarkdown(ul[1]) + "</li>"); continue; }
+          closeList();
+          html.push("<p>" + formatInlineMarkdown(trimmed) + "</p>");
+        }
+        closeList();
+        return html.join("\n");
+      }
+
+      async function updatePostLanguage() {
+        const lang = i18n.getLang();
+        if (window.location.protocol === "file:") {
+          const cta = document.getElementById("cta-link");
+          if (cta) cta.href = "../../" + folder + "/index.html";
+        }
+        if (lang === "en" && !postsCache) return;
+        try {
+          if (!postsCache) {
+            const res = await fetch("../../posts.json");
+            if (!res.ok) return;
+            postsCache = await res.json();
+          }
+          const post = postsCache.find((p) => p.id === postId);
+          if (!post || !post.i18n) return;
+          const loc = post.i18n[lang] || post.i18n.en;
+          const bodyEl = document.getElementById("post-body");
+          const crumbEl = document.getElementById("crumb-title");
+          if (bodyEl && loc.content) bodyEl.innerHTML = renderMarkdown(loc.content);
+          if (crumbEl && loc.title) crumbEl.textContent = loc.title;
+          if (loc.title) document.title = loc.title + " — Mini Toolkit Blog";
+        } catch {}
+      }
+
+      window.addEventListener("mini-toolkit-lang-change", updatePostLanguage);
+      if (i18n.getLang() !== "en" || window.location.protocol === "file:") {
+        updatePostLanguage();
+      }
+    })();
+  </script>
+</body>
+</html>

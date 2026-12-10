@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unix Timestamp Converter Guide — Mini Toolkit Blog</title>
+  <meta name="description" content="Convert Unix timestamps (both 10-digit seconds and 13-digit milliseconds) to local date/time, UTC ISO 8601, and back instantly." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/blog/timestamp-converter-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Unix Timestamp Converter Guide — Mini Toolkit Blog" />
+  <meta property="og:description" content="Convert Unix timestamps (both 10-digit seconds and 13-digit milliseconds) to local date/time, UTC ISO 8601, and back instantly." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/blog/timestamp-converter-guide/" />
+  <meta property="article:published_time" content="2026-11-18" />
+  <meta property="article:section" content="Developer" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Unix Timestamp Converter Guide — Mini Toolkit Blog" />
+  <meta name="twitter:description" content="Convert Unix timestamps (both 10-digit seconds and 13-digit milliseconds) to local date/time, UTC ISO 8601, and back instantly." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Unix Timestamp Converter Guide","description":"Convert Unix timestamps (both 10-digit seconds and 13-digit milliseconds) to local date/time, UTC ISO 8601, and back instantly.","datePublished":"2026-11-18","dateModified":"2026-12-10","inLanguage":"en","articleSection":"Developer","mainEntityOfPage":{"@type":"WebPage","@id":"https://mini-toolkit.github.io/blog/timestamp-converter-guide/"},"author":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"publisher":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"about":{"@type":"WebApplication","name":"Unix Timestamp Converter","url":"https://mini-toolkit.github.io/timestampConverter/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mini-toolkit.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Unix Timestamp Converter Guide","item":"https://mini-toolkit.github.io/blog/timestamp-converter-guide/"}]}</script>
+  <link rel="stylesheet" href="../../shared/tool-common.css" />
+</head>
+<body data-post-id="guide-timestamp-converter" data-post-slug="timestamp-converter-guide">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../" data-i18n="nav.tools">Tools</a>
+      <span>/</span>
+      <a href="../" data-i18n="nav.blog">Blog</a>
+      <span>/</span>
+      <span id="crumb-title">Unix Timestamp Converter</span>
+    </nav>
+
+    <a class="back-btn" href="../" data-i18n="blog.back">← Back to Posts</a>
+
+    <article class="panel">
+      <div class="blog-meta">
+        <time datetime="2026-11-18">2026-11-18</time>
+        <span>·</span>
+        <span>Developer</span>
+      </div>
+      <div class="markdown-body" id="post-body">
+<h1>Unix Timestamp Converter Guide</h1>
+<h2>Overview</h2>
+<p>The <strong><a href="../../timestampConverter/">Unix Timestamp Converter</a></strong> translates numeric Unix epoch timestamps into human-readable local and UTC dates, and converts calendar dates back into Unix timestamps in both seconds and milliseconds.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Auto Seconds/Milliseconds Detection</strong>: Paste a 10-digit second timestamp (e.g., <code>1700000000</code>) or a 13-digit millisecond timestamp (e.g., <code>1700000000000</code>)—the converter distinguishes them automatically.</li>
+<li><strong>Dual Local &amp; UTC View</strong>: See your browser's local timezone alongside standard <strong>UTC (ISO 8601)</strong> formatting at a glance.</li>
+<li><strong>Date-to-Timestamp Lookup</strong>: Pick any date and time down to the second or click <strong>Now</strong> to grab the current epoch time.</li>
+</ul>
+<h2>How to Use</h2>
+<ol>
+<li>Open the <strong><a href="../../timestampConverter/">Unix Timestamp Converter</a></strong>.</li>
+<li>Enter a numeric value in <strong>Unix Timestamp (sec or ms)</strong> to inspect its local and UTC dates, OR choose a date/time in <strong>Date / Time (Local)</strong> to obtain its epoch values.</li>
+<li>Click <strong>Now</strong> anytime to sync to the current second.</li>
+</ol>
+<h2>Frequently Asked Questions</h2>
+<h3>What is the difference between 10-digit and 13-digit timestamps?</h3>
+<p>Unix time in <strong>seconds</strong> (used by Linux, JWT <code>exp</code>/<code>iat</code>, and many SQL functions) is around 10 digits (<code>~1.7e9</code>). <strong>Milliseconds</strong> (used by JavaScript <code>Date.now()</code> and Java) have 13 digits (<code>~1.7e12</code>).</p>
+<h2>Privacy &amp; Local Processing</h2>
+<p>All date math uses your browser's built-in <code>Date</code> engine with zero server communication.</p>
+      </div>
+      <div class="blog-cta-box">
+        <span class="blog-cta-text" id="cta-label">Ready to try Unix Timestamp Converter?</span>
+        <a class="btn btn-primary" id="cta-link" href="../../timestampConverter/">Open Unix Timestamp Converter →</a>
+      </div>
+    </article>
+
+    <section class="panel tool-seo-card" aria-labelledby="related-guides-heading">
+      <h2 id="related-guides-heading">Related Tools &amp; Guides</h2>
+      <div class="related-links">
+        <a class="related-chip" href="../json-formatter-guide/">JSON Formatter &amp; Validator Guide</a>
+        <a class="related-chip" href="../../jsonFormatter/">Open JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../diff-checker-guide/">Text Diff Checker Guide</a>
+        <a class="related-chip" href="../../diffChecker/">Open Text Diff Checker</a>
+        <a class="related-chip" href="../regex-tester-guide/">Regex Tester Guide</a>
+        <a class="related-chip" href="../../regexTester/">Open Regex Tester</a>
+        <a class="related-chip" href="../number-base-converter-guide/">Number Base Converter Guide</a>
+        <a class="related-chip" href="../../numberBaseConverter/">Open Number Base Converter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../../shared/tools-registry.js"></script>
+  <script src="../../shared/i18n.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const i18n = window.MiniToolkitI18n;
+      const postId = document.body.getAttribute("data-post-id");
+      const folder = "timestampConverter";
+      let postsCache = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function sanitizeUrl(url) {
+        const trimmed = url.trim();
+        if (trimmed.startsWith("./")) {
+          const rest = trimmed.slice(2);
+          return window.location.protocol === "file:" && rest.endsWith("/")
+            ? "../../" + rest + "index.html"
+            : "../../" + rest;
+        }
+        if (/^(https?:\/\/|\/|#|\.\.\/)/i.test(trimmed)) return trimmed;
+        return "#";
+      }
+
+      function formatInlineMarkdown(text) {
+        let out = escapeHtml(text);
+        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
+          return '<a href="' + escapeHtml(sanitizeUrl(href)) + '">' + label + "</a>";
+        });
+        return out;
+      }
+
+      function renderMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const html = [];
+        let listType = null;
+        function closeList() {
+          if (listType) { html.push("</" + listType + ">"); listType = null; }
+        }
+        for (let i = 0; i < lines.length; i++) {
+          const trimmed = lines[i].trim();
+          if (!trimmed) { closeList(); continue; }
+          const h = trimmed.match(/^(#{1,3})\s+(.+)$/);
+          if (h) { closeList(); html.push("<h" + h[1].length + ">" + formatInlineMarkdown(h[2]) + "</h" + h[1].length + ">"); continue; }
+          const ol = trimmed.match(/^\d+\.\s+(.+)$/);
+          if (ol) { if (listType !== "ol") { closeList(); listType = "ol"; html.push("<ol>"); } html.push("<li>" + formatInlineMarkdown(ol[1]) + "</li>"); continue; }
+          const ul = trimmed.match(/^[-*]\s+(.+)$/);
+          if (ul) { if (listType !== "ul") { closeList(); listType = "ul"; html.push("<ul>"); } html.push("<li>" + formatInlineMarkdown(ul[1]) + "</li>"); continue; }
+          closeList();
+          html.push("<p>" + formatInlineMarkdown(trimmed) + "</p>");
+        }
+        closeList();
+        return html.join("\n");
+      }
+
+      async function updatePostLanguage() {
+        const lang = i18n.getLang();
+        if (window.location.protocol === "file:") {
+          const cta = document.getElementById("cta-link");
+          if (cta) cta.href = "../../" + folder + "/index.html";
+        }
+        if (lang === "en" && !postsCache) return;
+        try {
+          if (!postsCache) {
+            const res = await fetch("../../posts.json");
+            if (!res.ok) return;
+            postsCache = await res.json();
+          }
+          const post = postsCache.find((p) => p.id === postId);
+          if (!post || !post.i18n) return;
+          const loc = post.i18n[lang] || post.i18n.en;
+          const bodyEl = document.getElementById("post-body");
+          const crumbEl = document.getElementById("crumb-title");
+          if (bodyEl && loc.content) bodyEl.innerHTML = renderMarkdown(loc.content);
+          if (crumbEl && loc.title) crumbEl.textContent = loc.title;
+          if (loc.title) document.title = loc.title + " — Mini Toolkit Blog";
+        } catch {}
+      }
+
+      window.addEventListener("mini-toolkit-lang-change", updatePostLanguage);
+      if (i18n.getLang() !== "en" || window.location.protocol === "file:") {
+        updatePostLanguage();
+      }
+    })();
+  </script>
+</body>
+</html>

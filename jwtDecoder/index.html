@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JWT Token Decoder — Mini Toolkit</title>
   <!-- SEO Meta -->
-  <meta name="description" content="Inspect JWT header, payload claims, and expiration time locally. JWT 토큰의 Header, Payload, 만료 시간을 브라우저에서 확인합니다." />
+  <meta name="description" content="Inspect JWT header, payload claims, and expiration time locally." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mini-toolkit.github.io/jwtDecoder/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mini Toolkit" />
-  <meta property="og:title" content="JWT Token Decoder (JWT 토큰 디코더) — Mini Toolkit" />
-  <meta property="og:description" content="Inspect JWT header, payload claims, and expiration time locally. JWT 토큰의 Header, Payload, 만료 시간을 브라우저에서 확인합니다." />
+  <meta property="og:title" content="JWT Token Decoder — Mini Toolkit" />
+  <meta property="og:description" content="Inspect JWT header, payload claims, and expiration time locally." />
   <meta property="og:url" content="https://mini-toolkit.github.io/jwtDecoder/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="JWT Token Decoder (JWT 토큰 디코더) — Mini Toolkit" />
-  <meta name="twitter:description" content="Inspect JWT header, payload claims, and expiration time locally. JWT 토큰의 Header, Payload, 만료 시간을 브라우저에서 확인합니다." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "JWT Token Decoder", "alternateName": "JWT 토큰 디코더", "url": "https://mini-toolkit.github.io/jwtDecoder/", "description": "Inspect JWT header, payload claims, and expiration time locally.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <meta name="twitter:title" content="JWT Token Decoder — Mini Toolkit" />
+  <meta name="twitter:description" content="Inspect JWT header, payload claims, and expiration time locally." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JWT Token Decoder","alternateName":"JWT 토큰 디코더","url":"https://mini-toolkit.github.io/jwtDecoder/","description":"Inspect JWT header, payload claims, and expiration time locally.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"JWT Token Decoder","item":"https://mini-toolkit.github.io/jwtDecoder/"}]}</script>
   <!-- /SEO Meta -->
   <link rel="stylesheet" href="../shared/tool-common.css" />
 </head>
@@ -29,7 +30,7 @@
       </a>
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
-        <a class="nav-tab" href="../index.html#blog" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
       </nav>
     </div>
   </header>
@@ -50,6 +51,25 @@
         <div><label class="field-label" data-i18n="jwt.pay">Payload</label><pre id="jwt-payload" class="mono-output"></pre></div>
       </div>
     </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+      <h2 id="tool-guide-title">About JWT Token Decoder</h2>
+      <p class="tool-seo-summary">Inspect JWT Header and Payload claims locally with UTF-8 Base64Url decoding and automatic exp expiration status checks.</p>
+      <ul class="tool-seo-list">
+        <li>Decodes JWT Header and Payload segments immediately into formatted JSON.</li>
+        <li>Supports UTF-8 Base64Url decoding so international characters in claims display properly.</li>
+        <li>Automatically reads the exp claim to display local expiration time and Valid / Expired status.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/jwt-decoder-guide/">Read the full JWT Token Decoder guide →</a>
+      <h3>Related Security &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../passwordGenerator/">Strong Password Generator</a>
+        <a class="related-chip" href="../hashGenerator/">SHA Hash Generator</a>
+        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+      </div>
+    </section>
+    <!-- SEO-GUIDE-END -->
 
     <section class="panel comments-card" aria-labelledby="comments-title">
       <div class="comments-header">
@@ -61,7 +81,11 @@
     </section>
   </main>
 
-  <footer id="site-footer"></footer>
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
 
   <script src="../shared/tools-registry.js"></script>
   <script src="../shared/i18n.js"></script>

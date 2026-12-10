@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HTML Entity Encoder / Decoder — Mini Toolkit</title>
   <!-- SEO Meta -->
-  <meta name="description" content="Escape or unescape HTML special characters like &lt;, &gt;, &amp;, and quotes. &lt;, &gt;, &amp;, 따옴표 등 HTML 특수문자를 안전하게 이스케이프/복원합니다." />
+  <meta name="description" content="Escape or unescape HTML special characters like &lt;, &gt;, &amp;, and quotes." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mini-toolkit.github.io/htmlEntityConverter/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mini Toolkit" />
-  <meta property="og:title" content="HTML Entity Encoder / Decoder (HTML 엔티티 인코더 / 디코더) — Mini Toolkit" />
-  <meta property="og:description" content="Escape or unescape HTML special characters like &lt;, &gt;, &amp;, and quotes. &lt;, &gt;, &amp;, 따옴표 등 HTML 특수문자를 안전하게 이스케이프/복원합니다." />
+  <meta property="og:title" content="HTML Entity Encoder / Decoder — Mini Toolkit" />
+  <meta property="og:description" content="Escape or unescape HTML special characters like &lt;, &gt;, &amp;, and quotes." />
   <meta property="og:url" content="https://mini-toolkit.github.io/htmlEntityConverter/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="HTML Entity Encoder / Decoder (HTML 엔티티 인코더 / 디코더) — Mini Toolkit" />
-  <meta name="twitter:description" content="Escape or unescape HTML special characters like &lt;, &gt;, &amp;, and quotes. &lt;, &gt;, &amp;, 따옴표 등 HTML 특수문자를 안전하게 이스케이프/복원합니다." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HTML Entity Encoder / Decoder", "alternateName": "HTML 엔티티 인코더 / 디코더", "url": "https://mini-toolkit.github.io/htmlEntityConverter/", "description": "Escape or unescape HTML special characters like <, >, &, and quotes.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <meta name="twitter:title" content="HTML Entity Encoder / Decoder — Mini Toolkit" />
+  <meta name="twitter:description" content="Escape or unescape HTML special characters like &lt;, &gt;, &amp;, and quotes." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HTML Entity Encoder / Decoder","alternateName":"HTML 엔티티 인코더 / 디코더","url":"https://mini-toolkit.github.io/htmlEntityConverter/","description":"Escape or unescape HTML special characters like <, >, &, and quotes.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"HTML Entity Encoder / Decoder","item":"https://mini-toolkit.github.io/htmlEntityConverter/"}]}</script>
   <!-- /SEO Meta -->
   <link rel="stylesheet" href="../shared/tool-common.css" />
 </head>
@@ -29,7 +30,7 @@
       </a>
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
-        <a class="nav-tab" href="../index.html#blog" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
       </nav>
     </div>
   </header>
@@ -38,7 +39,7 @@
     <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
     <div class="page-header">
       <h1 class="page-title">HTML Entity Encoder / Decoder</h1>
-      <p class="page-desc">Escape or unescape HTML special characters like <, >, &, and quotes.</p>
+      <p class="page-desc">Escape or unescape HTML special characters like &lt;, &gt;, &amp;, and quotes.</p>
     </div>
 
     <div class="panel">
@@ -53,6 +54,25 @@
       </div>
       <div id="he-status" class="status-bar" role="status"></div>
     </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+      <h2 id="tool-guide-title">About HTML Entity Encoder / Decoder</h2>
+      <p class="tool-seo-summary">Escape HTML special characters (&lt;, &gt;, &amp;, quotes) into safe HTML entities or decode entities back to plain text locally.</p>
+      <ul class="tool-seo-list">
+        <li>Encodes &lt;, &gt;, &amp;, double quotes (&quot;), and single quotes (') into standard HTML entities (&amp;lt;, &amp;gt;, &amp;amp;, &amp;quot;, &amp;#39;).</li>
+        <li>Decodes named and numeric HTML entities back into readable text.</li>
+        <li>Essential for embedding code snippets in HTML, preventing XSS in templates, and cleaning scraped text.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/html-entity-converter-guide/">Read the full HTML Entity Encoder / Decoder guide →</a>
+      <h3>Related Encoding &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../base64Converter/">Base64 Encoder / Decoder</a>
+        <a class="related-chip" href="../urlEncoder/">URL Encoder / Decoder</a>
+        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+      </div>
+    </section>
+    <!-- SEO-GUIDE-END -->
 
     <section class="panel comments-card" aria-labelledby="comments-title">
       <div class="comments-header">
@@ -64,7 +84,11 @@
     </section>
   </main>
 
-  <footer id="site-footer"></footer>
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
 
   <script src="../shared/tools-registry.js"></script>
   <script src="../shared/i18n.js"></script>

@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Text Case Converter — Mini Toolkit</title>
   <!-- SEO Meta -->
-  <meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case. UPPER, lower, Title, camelCase, snake_case, kebab-case로 변환합니다." />
+  <meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mini-toolkit.github.io/caseConverter/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mini Toolkit" />
-  <meta property="og:title" content="Text Case Converter (영문 대소문자 &amp; 케이스 변환기) — Mini Toolkit" />
-  <meta property="og:description" content="Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case. UPPER, lower, Title, camelCase, snake_case, kebab-case로 변환합니다." />
+  <meta property="og:title" content="Text Case Converter — Mini Toolkit" />
+  <meta property="og:description" content="Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case." />
   <meta property="og:url" content="https://mini-toolkit.github.io/caseConverter/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Text Case Converter (영문 대소문자 &amp; 케이스 변환기) — Mini Toolkit" />
-  <meta name="twitter:description" content="Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case. UPPER, lower, Title, camelCase, snake_case, kebab-case로 변환합니다." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Text Case Converter", "alternateName": "영문 대소문자 & 케이스 변환기", "url": "https://mini-toolkit.github.io/caseConverter/", "description": "Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <meta name="twitter:title" content="Text Case Converter — Mini Toolkit" />
+  <meta name="twitter:description" content="Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text Case Converter","alternateName":"영문 대소문자 & 케이스 변환기","url":"https://mini-toolkit.github.io/caseConverter/","description":"Convert text to UPPERCASE, lowercase, Title Case, camelCase, and snake_case.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Text Case Converter","item":"https://mini-toolkit.github.io/caseConverter/"}]}</script>
   <!-- /SEO Meta -->
   <link rel="stylesheet" href="../shared/tool-common.css" />
 </head>
@@ -29,7 +30,7 @@
       </a>
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
-        <a class="nav-tab" href="../index.html#blog" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
       </nav>
     </div>
   </header>
@@ -54,6 +55,25 @@
       <textarea id="case-text" class="code-area" placeholder="Enter text to transform..." data-i18n-placeholder="ph.case"></textarea>
       <div id="case-status" class="status-bar" role="status"></div>
     </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+      <h2 id="tool-guide-title">About Text Case Converter</h2>
+      <p class="tool-seo-summary">Transform English text and variable names across UPPERCASE, lowercase, Title Case, camelCase, snake_case, and kebab-case in one click.</p>
+      <ul class="tool-seo-list">
+        <li>Supports six popular casing styles: UPPERCASE, lowercase, Title Case, camelCase, snake_case, and kebab-case.</li>
+        <li>Bridges prose formatting (Title Case) and developer naming conventions (camelCase, snake_case, kebab-case).</li>
+        <li>One-click Copy button for fast editing of headings, CSS slugs, JSON keys, and database columns.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/case-converter-guide/">Read the full Text Case Converter guide →</a>
+      <h3>Related Text &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../textCounter/">Word, Character &amp; Byte Counter</a>
+        <a class="related-chip" href="../markdownPreview/">Markdown Live Previewer</a>
+        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+      </div>
+    </section>
+    <!-- SEO-GUIDE-END -->
 
     <section class="panel comments-card" aria-labelledby="comments-title">
       <div class="comments-header">
@@ -65,7 +85,11 @@
     </section>
   </main>
 
-  <footer id="site-footer"></footer>
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
 
   <script src="../shared/tools-registry.js"></script>
   <script src="../shared/i18n.js"></script>

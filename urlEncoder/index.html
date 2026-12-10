@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>URL Encoder / Decoder — Mini Toolkit</title>
   <!-- SEO Meta -->
-  <meta name="description" content="Percent-encode or decode URLs and query parameters cleanly. URL과 쿼리 파라미터를 안전하게 퍼센트 인코딩/디코딩합니다." />
+  <meta name="description" content="Percent-encode or decode URLs and query parameters cleanly." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mini-toolkit.github.io/urlEncoder/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mini Toolkit" />
-  <meta property="og:title" content="URL Encoder / Decoder (URL 인코더 / 디코더) — Mini Toolkit" />
-  <meta property="og:description" content="Percent-encode or decode URLs and query parameters cleanly. URL과 쿼리 파라미터를 안전하게 퍼센트 인코딩/디코딩합니다." />
+  <meta property="og:title" content="URL Encoder / Decoder — Mini Toolkit" />
+  <meta property="og:description" content="Percent-encode or decode URLs and query parameters cleanly." />
   <meta property="og:url" content="https://mini-toolkit.github.io/urlEncoder/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="URL Encoder / Decoder (URL 인코더 / 디코더) — Mini Toolkit" />
-  <meta name="twitter:description" content="Percent-encode or decode URLs and query parameters cleanly. URL과 쿼리 파라미터를 안전하게 퍼센트 인코딩/디코딩합니다." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "URL Encoder / Decoder", "alternateName": "URL 인코더 / 디코더", "url": "https://mini-toolkit.github.io/urlEncoder/", "description": "Percent-encode or decode URLs and query parameters cleanly.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <meta name="twitter:title" content="URL Encoder / Decoder — Mini Toolkit" />
+  <meta name="twitter:description" content="Percent-encode or decode URLs and query parameters cleanly." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"URL Encoder / Decoder","alternateName":"URL 인코더 / 디코더","url":"https://mini-toolkit.github.io/urlEncoder/","description":"Percent-encode or decode URLs and query parameters cleanly.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"URL Encoder / Decoder","item":"https://mini-toolkit.github.io/urlEncoder/"}]}</script>
   <!-- /SEO Meta -->
   <link rel="stylesheet" href="../shared/tool-common.css" />
 </head>
@@ -29,7 +30,7 @@
       </a>
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
-        <a class="nav-tab" href="../index.html#blog" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
       </nav>
     </div>
   </header>
@@ -60,6 +61,25 @@
       </div>
       <div id="ue-status" class="status-bar" role="status"></div>
     </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+      <h2 id="tool-guide-title">About URL Encoder / Decoder</h2>
+      <p class="tool-seo-summary">Safely percent-encode query strings and URLs using encodeURIComponent, or decode encoded URLs back to human-readable UTF-8 text.</p>
+      <ul class="tool-seo-list">
+        <li>Encodes reserved characters, spaces, and multilingual query parameters with standard percent-encoding.</li>
+        <li>Decodes complex query strings back into readable text while catching invalid % sequences.</li>
+        <li>Includes one-click Copy and Clear actions for debugging webhooks, redirects, and REST API URLs.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/url-encoder-guide/">Read the full URL Encoder / Decoder guide →</a>
+      <h3>Related Encoding &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../base64Converter/">Base64 Encoder / Decoder</a>
+        <a class="related-chip" href="../htmlEntityConverter/">HTML Entity Encoder / Decoder</a>
+        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+      </div>
+    </section>
+    <!-- SEO-GUIDE-END -->
 
     <section class="panel comments-card" aria-labelledby="comments-title">
       <div class="comments-header">
@@ -71,7 +91,11 @@
     </section>
   </main>
 
-  <footer id="site-footer"></footer>
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
 
   <script src="../shared/tools-registry.js"></script>
   <script src="../shared/i18n.js"></script>
