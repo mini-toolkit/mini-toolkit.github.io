@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Web Table Copy Bookmarklet — Mini Toolkit</title>
   <!-- SEO Meta -->
-  <meta name="description" content="Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click." />
+  <meta name="description" content="Copy any HTML or ARIA web table as plain data only (no formatting, header rows excluded) in TSV, CSV, or Markdown." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mini-toolkit.github.io/tableCopy/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mini Toolkit" />
   <meta property="og:title" content="Web Table Copy Bookmarklet — Mini Toolkit" />
-  <meta property="og:description" content="Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click." />
+  <meta property="og:description" content="Copy any HTML or ARIA web table as plain data only (no formatting, header rows excluded) in TSV, CSV, or Markdown." />
   <meta property="og:url" content="https://mini-toolkit.github.io/tableCopy/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Web Table Copy Bookmarklet — Mini Toolkit" />
-  <meta name="twitter:description" content="Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click." />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Web Table Copy Bookmarklet","alternateName":"웹페이지 표 복사 북마클릿","url":"https://mini-toolkit.github.io/tableCopy/","description":"Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <meta name="twitter:description" content="Copy any HTML or ARIA web table as plain data only (no formatting, header rows excluded) in TSV, CSV, or Markdown." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Web Table Copy Bookmarklet","alternateName":"웹페이지 표 복사 북마클릿","url":"https://mini-toolkit.github.io/tableCopy/","description":"Copy any HTML or ARIA web table as plain data only (no formatting, header rows excluded) in TSV, CSV, or Markdown.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Web Table Copy Bookmarklet","item":"https://mini-toolkit.github.io/tableCopy/"}]}</script>
   <!-- /SEO Meta -->
   <link rel="stylesheet" href="../shared/tool-common.css" />
@@ -70,6 +70,16 @@
 
     .format-row .field-label {
       margin-bottom: 0;
+    }
+
+    .skip-header-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
     }
 
     .tips-box {
@@ -198,7 +208,7 @@
     <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
     <div class="page-header">
       <h1 class="page-title">Web Table Copy Bookmarklet</h1>
-      <p class="page-desc">Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click.</p>
+      <p class="page-desc">Copy any HTML or ARIA web table as plain data only (no formatting, header rows excluded) in TSV, CSV, or Markdown.</p>
     </div>
 
     <div class="panel">
@@ -213,11 +223,14 @@
       <div class="format-row">
         <label class="field-label" for="tc-format" data-tb-i18n="formatLabel">Copy Format</label>
         <select id="tc-format" class="select-input">
-          <option value="both" data-tb-i18n="fmtBoth">TSV + HTML (Excel / Sheets / Notion)</option>
-          <option value="tsv" data-tb-i18n="fmtTsv">TSV (Plain Text)</option>
+          <option value="tsv" data-tb-i18n="fmtTsv">TSV (Plain Data Only — Excel / Sheets)</option>
           <option value="csv" data-tb-i18n="fmtCsv">CSV (Comma-Separated)</option>
           <option value="md" data-tb-i18n="fmtMd">Markdown Table</option>
         </select>
+        <label class="skip-header-opt">
+          <input type="checkbox" id="tc-skip-header" checked />
+          <span data-tb-i18n="skipHeaderLabel">Exclude header rows (copy data only)</span>
+        </label>
       </div>
 
       <div class="toolbar" style="margin-bottom:0;">
@@ -237,7 +250,7 @@
         <ul class="tips-list">
           <li data-tb-i18n="tip1">Click the bookmarklet to enter selection mode; hovering over any table highlights it with a blue border and row × column badge.</li>
           <li data-tb-i18n="tip2">Click any cell inside a table to copy it to your clipboard immediately. Press ESC or click the bookmarklet again to exit.</li>
-          <li data-tb-i18n="tip3">Default mode saves both text/plain (tab-separated TSV) and text/html so pasting (Ctrl+V) adapts to Excel, Google Sheets, Notion, Word, or plain text editors.</li>
+          <li data-tb-i18n="tip3">Copies plain data only (text/plain) with no HTML formatting and excludes header rows by default, so raw data pastes cleanly into Excel, Google Sheets, Notion, or text editors.</li>
           <li data-tb-i18n="tip4">Due to browser security rules, pages with strict Content-Security-Policy (CSP) headers or cross-origin &lt;iframe&gt; tables may block bookmarklets.</li>
         </ul>
       </div>
@@ -343,11 +356,11 @@
     <!-- SEO-GUIDE-START -->
     <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
       <h2 id="tool-guide-title">About Web Table Copy Bookmarklet</h2>
-      <p class="tool-seo-summary">Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies it directly to your clipboard as TSV + HTML, CSV, or Markdown.</p>
+      <p class="tool-seo-summary">Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies plain data only (no formatting, header rows excluded by default) as TSV, CSV, or Markdown.</p>
       <ul class="tool-seo-list">
         <li>Interactive hover picker with live row × column badge highlights standard &lt;table&gt; elements and ARIA role=&quot;table&quot;/&quot;grid&quot;/&quot;treegrid&quot; structures.</li>
-        <li>Accurately preserves colspan, rowspan (including rowspan=&quot;0&quot;), and embedded form controls (inputs, checkboxes, selects) while filtering nested tables.</li>
-        <li>Copies dual TSV + HTML MIME types for seamless pasting into Excel, Google Sheets, Notion, or Word, with optional CSV and Markdown output.</li>
+        <li>Excludes header rows (&lt;thead&gt;, leading &lt;th&gt; rows, or ARIA columnheader rows) by default so only body data is copied, with a toggle to include headers.</li>
+        <li>Copies plain text data only (text/plain TSV, CSV, or Markdown) without HTML styling for clean pasting into Excel, Google Sheets, Notion, or editors.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/table-copy-guide/">Read the full Web Table Copy Bookmarklet guide →</a>
       <h3>Related Productivity &amp; Utility Tools</h3>

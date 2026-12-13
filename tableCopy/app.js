@@ -7,10 +7,10 @@
       installLabel: "How to install:",
       installHint: "Drag the blue button on the left to your browser's bookmarks bar (Ctrl+Shift+B / Cmd+Shift+B).",
       formatLabel: "Copy Format",
-      fmtBoth: "TSV + HTML (Excel / Sheets / Notion)",
-      fmtTsv: "TSV (Plain Text)",
+      fmtTsv: "TSV (Plain Data Only — Excel / Sheets)",
       fmtCsv: "CSV (Comma-Separated)",
       fmtMd: "Markdown Table",
+      skipHeaderLabel: "Exclude header rows (copy data only)",
       btnTest: "Test on This Page Now",
       btnCopyCode: "Copy Bookmarklet Code",
       codeSummary: "View bookmarklet code for manual setup (when drag fails)",
@@ -19,7 +19,7 @@
       tipsTitle: "Tips & Notes",
       tip1: "Click the bookmarklet to enter selection mode; hovering over any table highlights it with a blue border and row × column badge.",
       tip2: "Click any cell inside a table to copy it to your clipboard immediately. Press ESC or click the bookmarklet again to exit.",
-      tip3: "Default mode saves both text/plain (tab-separated TSV) and text/html so pasting (Ctrl+V) adapts to Excel, Google Sheets, Notion, Word, or plain text editors.",
+      tip3: "Copies plain data only (text/plain) with no HTML formatting and excludes header rows by default, so raw data pastes cleanly into Excel, Google Sheets, Notion, or text editors.",
       tip4: "Due to browser security rules, pages with strict Content-Security-Policy (CSP) headers or cross-origin <iframe> tables may block bookmarklets.",
       demoTitle: "Live Demo Tables",
       demoDesc: "Click \"Test on This Page Now\" above, then click any table below to copy it.",
@@ -45,10 +45,10 @@
       installLabel: "설치 방법:",
       installHint: "왼쪽 파란 버튼을 브라우저 북마크 바(Ctrl+Shift+B / Cmd+Shift+B)로 드래그하세요.",
       formatLabel: "복사 형식",
-      fmtBoth: "TSV + HTML (엑셀 / 구글 시트 / 노션)",
-      fmtTsv: "TSV (탭 구분 텍스트)",
+      fmtTsv: "TSV (서식 없이 데이터만 · 엑셀/구글 시트)",
       fmtCsv: "CSV (쉼표 구분)",
       fmtMd: "Markdown 표",
+      skipHeaderLabel: "제목 행 제외 (데이터만 복사)",
       btnTest: "지금 바로 이 페이지에서 테스트하기",
       btnCopyCode: "북마클릿 코드 복사",
       codeSummary: "수동 등록용 북마클릿 코드 보기 (드래그가 안 될 때)",
@@ -57,7 +57,7 @@
       tipsTitle: "사용 팁 및 참고사항",
       tip1: "북마클릿을 클릭하면 선택 모드가 켜지며, 표 위에 마우스를 올리면 파란 테두리와 크기(행 × 열) 배지가 표시됩니다.",
       tip2: "표 안의 아무 셀이나 클릭하면 즉시 클립보드에 복사됩니다. 취소하려면 ESC를 누르거나 북마클릿을 한 번 더 클릭하세요.",
-      tip3: "기본 모드는 text/plain(TSV)과 text/html을 함께 저장하므로 Ctrl+V 시 엑셀, 구글 시트, 노션, 메모장에 맞게 자동 적용됩니다.",
+      tip3: "HTML 서식을 제외하고 순수 데이터(text/plain)만 복사하며, 기본 설정으로 제목 행을 빼고 본문 데이터만 엑셀·구글 시트·노션·메모장에 깔끔하게 붙여넣을 수 있습니다.",
       tip4: "보안 정책(CSP)이 엄격한 일부 사이트나 다른 도메인(cross-origin)의 <iframe> 내부 표에서는 브라우저 보안상 동작하지 않을 수 있습니다.",
       demoTitle: "테스트용 데모 표",
       demoDesc: "위 \"지금 바로 이 페이지에서 테스트하기\" 버튼을 누른 뒤 아래 표 중 하나를 클릭해 보세요.",
@@ -83,10 +83,10 @@
       installLabel: "安装方法：",
       installHint: "将左侧蓝色按钮拖拽到浏览器书签栏（Ctrl+Shift+B / Cmd+Shift+B）。",
       formatLabel: "复制格式",
-      fmtBoth: "TSV + HTML (Excel / Sheets / Notion)",
-      fmtTsv: "TSV（制表符分隔文本）",
+      fmtTsv: "TSV（仅纯文本数据 · Excel / Sheets）",
       fmtCsv: "CSV（逗号分隔）",
       fmtMd: "Markdown 表格",
+      skipHeaderLabel: "排除表头行（仅复制数据）",
       btnTest: "立即在此页面测试",
       btnCopyCode: "复制小书签代码",
       codeSummary: "查看手动添加代码（无法拖拽时使用）",
@@ -95,7 +95,7 @@
       tipsTitle: "使用提示与注意事项",
       tip1: "点击书签即可进入选择模式；鼠标悬停在表格上时会显示蓝色边框及行列尺寸。",
       tip2: "点击表格内任意单元格即可立即复制到剪贴板。按 ESC 或再次点击书签可退出。",
-      tip3: "默认模式同时写入 text/plain (TSV) 和 text/html，粘贴时会自动适配 Excel、Google Sheets、Notion 或纯文本编辑器。",
+      tip3: "仅写入纯文本数据（text/plain），不包含 HTML 样式，且默认排除表头行，可直接将干净的数据粘贴到 Excel、Google Sheets、Notion 或文本编辑器中。",
       tip4: "受浏览器安全限制，启用严格 CSP 策略的页面或跨域 <iframe> 内的表格可能无法运行。",
       demoTitle: "在线测试表格",
       demoDesc: "点击上方的“立即在此页面测试”按钮，然后点击下方任意表格。",
@@ -121,10 +121,10 @@
       installLabel: "इंस्टॉल कैसे करें:",
       installHint: "बाईं ओर के नीले बटन को अपने ब्राउज़र के बुकमार्क बार (Ctrl+Shift+B / Cmd+Shift+B) में खींचें।",
       formatLabel: "कॉपी फ़ॉर्मेट",
-      fmtBoth: "TSV + HTML (Excel / Sheets / Notion)",
-      fmtTsv: "TSV (सादा टेक्स्ट)",
+      fmtTsv: "TSV (केवल सादा डेटा — Excel / Sheets)",
       fmtCsv: "CSV (कॉमा-सेपरेटेड)",
       fmtMd: "Markdown टेबल",
+      skipHeaderLabel: "हेडर पंक्तियाँ छोड़ें (केवल डेटा कॉपी करें)",
       btnTest: "अभी इस पेज पर टेस्ट करें",
       btnCopyCode: "बुकमार्कलेट कोड कॉपी करें",
       codeSummary: "मैनुअल सेटअप के लिए कोड देखें",
@@ -133,7 +133,7 @@
       tipsTitle: "सुझाव और नोट्स",
       tip1: "सिलेक्शन मोड शुरू करने के लिए बुकमार्कलेट पर क्लिक करें; टेबल पर होवर करने से नीला बॉर्डर और आकार दिखेगा।",
       tip2: "तुरंत कॉपी करने के लिए किसी भी सेल पर क्लिक करें। बाहर निकलने के लिए ESC दबाएं।",
-      tip3: "डिफ़ॉल्ट मोड text/plain (TSV) और text/html दोनों कॉपी करता है ताकि Excel, Sheets और Notion में सही पेस्ट हो।",
+      tip3: "बिना HTML फ़ॉर्मेटिंग के केवल सादा डेटा (text/plain) कॉपी करता है और डिफ़ॉल्ट रूप से हेडर पंक्तियाँ हटा देता है, ताकि Excel, Sheets या Notion में साफ़ डेटा पेस्ट हो।",
       tip4: "कठोर CSP वाले पेज या क्रॉस-ओरिजिन <iframe> टेबल ब्राउज़र सुरक्षा के कारण ब्लॉक हो सकते हैं।",
       demoTitle: "लाइव डेमो टेबल",
       demoDesc: "ऊपर \"अभी इस पेज पर टेस्ट करें\" पर क्लिक करें और नीचे किसी भी टेबल को चुनें।",
@@ -159,10 +159,10 @@
       installLabel: "Cómo instalar:",
       installHint: "Arrastra el botón azul a la barra de marcadores de tu navegador (Ctrl+Shift+B / Cmd+Shift+B).",
       formatLabel: "Formato de copia",
-      fmtBoth: "TSV + HTML (Excel / Sheets / Notion)",
-      fmtTsv: "TSV (Texto plano)",
+      fmtTsv: "TSV (Solo datos sin formato — Excel / Sheets)",
       fmtCsv: "CSV (Separado por comas)",
       fmtMd: "Tabla Markdown",
+      skipHeaderLabel: "Excluir filas de encabezado (solo datos)",
       btnTest: "Probar en esta página",
       btnCopyCode: "Copiar código",
       codeSummary: "Ver código para instalación manual",
@@ -171,7 +171,7 @@
       tipsTitle: "Consejos y notas",
       tip1: "Haz clic en el marcador para activar el selector; al pasar sobre una tabla verás un borde azul y sus dimensiones.",
       tip2: "Haz clic en cualquier celda para copiarla al instante. Pulsa ESC o vuelve a pulsar el marcador para salir.",
-      tip3: "El modo predeterminado guarda text/plain (TSV) y text/html para pegarse bien en Excel, Google Sheets y Notion.",
+      tip3: "Copia solo texto plano (text/plain) sin formato HTML y excluye las filas de encabezado de forma predeterminada para pegar datos limpios en Excel, Google Sheets o Notion.",
       tip4: "Por seguridad del navegador, sitios con CSP estricto o <iframe> de otro dominio pueden bloquear bookmarklets.",
       demoTitle: "Tablas de prueba",
       demoDesc: "Pulsa \"Probar en esta página\" arriba y luego haz clic en cualquier tabla.",
@@ -197,10 +197,10 @@
       installLabel: "Installation :",
       installHint: "Glissez le bouton bleu vers votre barre de favoris (Ctrl+Maj+B / Cmd+Maj+B).",
       formatLabel: "Format de copie",
-      fmtBoth: "TSV + HTML (Excel / Sheets / Notion)",
-      fmtTsv: "TSV (Texte brut)",
+      fmtTsv: "TSV (Données brutes uniquement — Excel / Sheets)",
       fmtCsv: "CSV (Séparé par virgules)",
       fmtMd: "Tableau Markdown",
+      skipHeaderLabel: "Exclure les lignes d'en-tête (données seules)",
       btnTest: "Tester sur cette page",
       btnCopyCode: "Copier le code",
       codeSummary: "Afficher le code pour ajout manuel",
@@ -209,7 +209,7 @@
       tipsTitle: "Conseils et remarques",
       tip1: "Cliquez sur le favori pour activer le sélecteur ; survolez un tableau pour afficher le cadre bleu et ses dimensions.",
       tip2: "Cliquez dans une cellule pour copier instantanément. Appuyez sur Échap (ESC) ou recliquez pour quitter.",
-      tip3: "Le mode par défaut enregistre text/plain (TSV) et text/html pour coller proprement dans Excel, Google Sheets et Notion.",
+      tip3: "Copie uniquement les données brutes (text/plain) sans mise en forme HTML et exclut les en-têtes par défaut pour coller proprement dans Excel, Google Sheets ou Notion.",
       tip4: "Les pages avec CSP stricte ou les <iframe> cross-origin peuvent bloquer les bookmarklets.",
       demoTitle: "Tableaux de démonstration",
       demoDesc: "Cliquez sur \"Tester sur cette page\" ci-dessus, puis cliquez sur un tableau.",
@@ -235,10 +235,10 @@
       installLabel: "インストール方法：",
       installHint: "左の青いボタンをブラウザのブックマークバー（Ctrl+Shift+B / Cmd+Shift+B）へドラッグしてください。",
       formatLabel: "コピー形式",
-      fmtBoth: "TSV + HTML (Excel / Sheets / Notion)",
-      fmtTsv: "TSV（タブ区切りテキスト）",
+      fmtTsv: "TSV（書式なしデータのみ · Excel / Sheets）",
       fmtCsv: "CSV（カンマ区切り）",
       fmtMd: "Markdown テーブル",
+      skipHeaderLabel: "見出し行を除外（データのみコピー）",
       btnTest: "今すぐこのページでテスト",
       btnCopyCode: "ブックマークレットコードをコピー",
       codeSummary: "手動登録用のコードを表示（ドラッグできない場合）",
@@ -247,7 +247,7 @@
       tipsTitle: "使い方のヒントと注意点",
       tip1: "ブックマークレットをクリックすると選択モードになり、表にマウスを乗せると青い枠とサイズ（行×列）が表示されます。",
       tip2: "表内の任意のセルをクリックすると即座にコピーされます。終了するには ESC を押すかもう一度クリックします。",
-      tip3: "標準モードでは text/plain (TSV) と text/html の両方を保存するため、Excel・Googleスプレッドシート・Notion にそのまま貼り付けられます。",
+      tip3: "HTML書式を含めずプレーンデータ（text/plain）のみをコピーし、既定で見出し行を除外するため、Excel・Googleスプレッドシート・Notion にデータだけをきれいに貼り付けられます。",
       tip4: "厳格な CSP ポリシーを持つサイトや別ドメインの <iframe> 内の表では動作しない場合があります。",
       demoTitle: "テスト用デモ表",
       demoDesc: "上の「今すぐこのページでテスト」をクリックした後、下の表をクリックしてください。",
@@ -273,10 +273,10 @@
       installLabel: "Como instalar:",
       installHint: "Arraste o botão azul à esquerda para a barra de favoritos (Ctrl+Shift+B / Cmd+Shift+B).",
       formatLabel: "Formato de cópia",
-      fmtBoth: "TSV + HTML (Excel / Sheets / Notion)",
-      fmtTsv: "TSV (Texto simples)",
+      fmtTsv: "TSV (Somente dados sem formatação — Excel / Sheets)",
       fmtCsv: "CSV (Separado por vírgulas)",
       fmtMd: "Tabela Markdown",
+      skipHeaderLabel: "Excluir linhas de cabeçalho (somente dados)",
       btnTest: "Testar nesta página",
       btnCopyCode: "Copiar código",
       codeSummary: "Ver código para configuração manual",
@@ -285,7 +285,7 @@
       tipsTitle: "Dicas e observações",
       tip1: "Clique no favorito para ativar o seletor; passe o mouse sobre uma tabela para ver a borda azul e as dimensões.",
       tip2: "Clique em qualquer célula para copiar na hora. Pressione ESC ou clique novamente para sair.",
-      tip3: "O modo padrão grava text/plain (TSV) e text/html para colar corretamente no Excel, Google Sheets e Notion.",
+      tip3: "Copia apenas dados em texto simples (text/plain) sem formatação HTML e exclui as linhas de cabeçalho por padrão para colar dados limpos no Excel, Google Sheets ou Notion.",
       tip4: "Páginas com CSP restrito ou <iframe> de outra origem podem bloquear bookmarklets por segurança.",
       demoTitle: "Tabelas de demonstração",
       demoDesc: "Clique em \"Testar nesta página\" acima e depois clique em uma tabela abaixo.",
@@ -311,10 +311,10 @@
       installLabel: "Installation:",
       installHint: "Ziehen Sie den blauen Button in Ihre Lesezeichenleiste (Strg+Umschalt+B / Cmd+Shift+B).",
       formatLabel: "Kopierformat",
-      fmtBoth: "TSV + HTML (Excel / Sheets / Notion)",
-      fmtTsv: "TSV (Klartext)",
+      fmtTsv: "TSV (Nur Klartext-Daten — Excel / Sheets)",
       fmtCsv: "CSV (Kommagetrennt)",
       fmtMd: "Markdown-Tabelle",
+      skipHeaderLabel: "Kopfzeilen ausschließen (nur Daten kopieren)",
       btnTest: "Jetzt auf dieser Seite testen",
       btnCopyCode: "Bookmarklet-Code kopieren",
       codeSummary: "Code für manuelle Einrichtung anzeigen",
@@ -323,7 +323,7 @@
       tipsTitle: "Tipps & Hinweise",
       tip1: "Klicken Sie auf das Bookmarklet, um den Auswahlmodus zu starten; beim Überfahren einer Tabelle erscheinen blauer Rahmen und Größe.",
       tip2: "Klicken Sie auf eine beliebige Zelle, um sofort zu kopieren. ESC oder erneuter Klick beendet den Modus.",
-      tip3: "Der Standardmodus speichert text/plain (TSV) und text/html für sauberes Einfügen in Excel, Google Sheets und Notion.",
+      tip3: "Kopiert nur reine Textdaten (text/plain) ohne HTML-Formatierung und schließt Kopfzeilen standardmäßig aus, sodass Rohdaten sauber in Excel, Google Sheets oder Notion eingefügt werden.",
       tip4: "Strenge CSP-Richtlinien oder Cross-Origin-<iframe>s können Bookmarklets aus Sicherheitsgründen blockieren.",
       demoTitle: "Demo-Tabellen zum Testen",
       demoDesc: "Klicken Sie oben auf \"Jetzt auf dieser Seite testen\" und wählen Sie unten eine Tabelle.",
@@ -350,10 +350,11 @@
     return I18N[lang] || I18N.en;
   }
 
-  function buildBookmarkletSource(lang, format) {
+  function buildBookmarkletSource(lang, format, skipHeader) {
     const loc = getLoc(lang);
     const L = JSON.stringify(loc.bm);
-    const FMT = JSON.stringify(format || "both");
+    const FMT = JSON.stringify(format || "tsv");
+    const SKIP_HEADER = JSON.stringify(skipHeader !== false);
 
     const raw = [
       "(() => {",
@@ -362,6 +363,7 @@
       "  const ARIA_CELL_SELECTOR = '[role=\"columnheader\"], [role=\"rowheader\"], [role=\"cell\"], [role=\"gridcell\"]';",
       "  const L = " + L + ";",
       "  const FMT = " + FMT + ";",
+      "  const SKIP_HEADER = " + SKIP_HEADER + ";",
       "  function showToast(message, durationMs) {",
       "    const parent = document.body || document.documentElement;",
       "    if (!parent) return;",
@@ -542,7 +544,7 @@
       "    if (tag === 'TABLE') {",
       "      const rows = Array.from(tableEl.rows || []);",
       "      const rowEntries = rows.map((row) => Array.from(row.cells || []));",
-      "      return buildGridFromRowPairs(",
+      "      const grid = buildGridFromRowPairs(",
       "        rowEntries,",
       "        (cell, r, totalRows) => {",
       "          const attr = typeof cell.getAttribute === 'function' ? cell.getAttribute('rowspan') : null;",
@@ -556,6 +558,27 @@
       "          return parseSpan(raw, 1, 500);",
       "        }",
       "      );",
+      "      if (!SKIP_HEADER || grid.length === 0) return grid;",
+      "      let headerRowCount = 0;",
+      "      for (let r = 0; r < rows.length; r++) {",
+      "        const pTag = rows[r].parentNode && rows[r].parentNode.tagName ? rows[r].parentNode.tagName.toUpperCase() : '';",
+      "        if (pTag === 'THEAD') headerRowCount++;",
+      "        else break;",
+      "      }",
+      "      if (headerRowCount === 0) {",
+      "        for (let r = 0; r < rowEntries.length; r++) {",
+      "          const cells = rowEntries[r];",
+      "          if (cells.length > 0 && cells.every((cell) => cell.tagName && cell.tagName.toUpperCase() === 'TH')) {",
+      "            headerRowCount++;",
+      "          } else {",
+      "            break;",
+      "          }",
+      "        }",
+      "      }",
+      "      if (headerRowCount === 0 && rowEntries.length > 1) {",
+      "        headerRowCount = 1;",
+      "      }",
+      "      return headerRowCount > 0 ? grid.slice(headerRowCount) : grid;",
       "    }",
       "    const allRows = Array.from(tableEl.querySelectorAll('[role=\"row\"]')).filter(",
       "      (row) => row.closest(TABLE_SELECTOR) === tableEl",
@@ -565,7 +588,7 @@
       "        (cell) => cell.closest('[role=\"row\"]') === row",
       "      )",
       "    );",
-      "    return buildGridFromRowPairs(",
+      "    const grid = buildGridFromRowPairs(",
       "      rowEntries,",
       "      (cell, r, totalRows) => {",
       "        const attr = typeof cell.getAttribute === 'function' ? cell.getAttribute('aria-rowspan') : null;",
@@ -576,6 +599,20 @@
       "        return parseSpan(attr, 1, 500);",
       "      }",
       "    );",
+      "    if (!SKIP_HEADER || grid.length === 0) return grid;",
+      "    let headerRowCount = 0;",
+      "    for (let r = 0; r < rowEntries.length; r++) {",
+      "      const cells = rowEntries[r];",
+      "      if (cells.length > 0 && cells.every((cell) => typeof cell.getAttribute === 'function' && cell.getAttribute('role') === 'columnheader')) {",
+      "        headerRowCount++;",
+      "      } else {",
+      "        break;",
+      "      }",
+      "    }",
+      "    if (headerRowCount === 0 && rowEntries.length > 1) {",
+      "      headerRowCount = 1;",
+      "    }",
+      "    return headerRowCount > 0 ? grid.slice(headerRowCount) : grid;",
       "  }",
       "  function escapeTsvCell(value) {",
       "    const str = String(value === null || value === undefined ? '' : value);",
@@ -609,21 +646,7 @@
       "    const body = rows.slice(1).map((row) => '| ' + row.map(escapeMdCell).join(' | ') + ' |');",
       "    return [header, sep].concat(body).join('\\n');",
       "  }",
-      "  function escapeHtml(value) {",
-      "    return String(value === null || value === undefined ? '' : value)",
-      "      .replace(/&/g, '&amp;')",
-      "      .replace(/</g, '&lt;')",
-      "      .replace(/>/g, '&gt;')",
-      "      .replace(/\"/g, '&quot;')",
-      "      .replace(/\\n/g, '<br>');",
-      "  }",
-      "  function toHtmlTable(rows) {",
-      "    const bodyRows = rows",
-      "      .map((row) => '<tr>' + row.map((cell) => '<td>' + escapeHtml(cell) + '</td>').join('') + '</tr>')",
-      "      .join('');",
-      "    return '<table><tbody>' + bodyRows + '</tbody></table>';",
-      "  }",
-      "  function copyWithExecCommand(plain, html) {",
+      "  function copyWithExecCommand(plain) {",
       "    const parent = document.body || document.documentElement;",
       "    if (!parent || typeof document.execCommand !== 'function') return false;",
       "    const textarea = document.createElement('textarea');",
@@ -634,7 +657,6 @@
       "      e.preventDefault();",
       "      if (e.clipboardData && typeof e.clipboardData.setData === 'function') {",
       "        e.clipboardData.setData('text/plain', plain);",
-      "        if (html) e.clipboardData.setData('text/html', html);",
       "      }",
       "    }",
       "    document.addEventListener('copy', onCopy, true);",
@@ -651,39 +673,15 @@
       "    }",
       "    return ok;",
       "  }",
-      "  function copyTableToClipboard(plain, html) {",
+      "  function copyTableToClipboard(plain) {",
       "    const clip = typeof navigator !== 'undefined' ? navigator.clipboard : null;",
-      "    if (",
-      "      html &&",
-      "      clip &&",
-      "      typeof clip.write === 'function' &&",
-      "      typeof ClipboardItem === 'function' &&",
-      "      typeof Blob === 'function'",
-      "    ) {",
-      "      const item = new ClipboardItem({",
-      "        'text/plain': new Blob([plain], { type: 'text/plain' }),",
-      "        'text/html': new Blob([html], { type: 'text/html' })",
-      "      });",
-      "      return clip.write([item]).then(",
-      "        () => true,",
-      "        () => {",
-      "          if (typeof clip.writeText === 'function') {",
-      "            return clip.writeText(plain).then(",
-      "              () => true,",
-      "              () => copyWithExecCommand(plain, html)",
-      "            );",
-      "          }",
-      "          return copyWithExecCommand(plain, html);",
-      "        }",
-      "      );",
-      "    }",
       "    if (clip && typeof clip.writeText === 'function') {",
       "      return clip.writeText(plain).then(",
       "        () => true,",
-      "        () => copyWithExecCommand(plain, html)",
+      "        () => copyWithExecCommand(plain)",
       "      );",
       "    }",
-      "    return Promise.resolve(copyWithExecCommand(plain, html));",
+      "    return Promise.resolve(copyWithExecCommand(plain));",
       "  }",
       "  function updateHighlight(tableEl) {",
       "    if (!tableEl) {",
@@ -731,19 +729,15 @@
       "      return;",
       "    }",
       "    let plain = '';",
-      "    let html = null;",
       "    if (FMT === 'csv') {",
       "      plain = toCsv(rows);",
       "    } else if (FMT === 'md') {",
       "      plain = toMarkdown(rows);",
-      "    } else if (FMT === 'tsv') {",
-      "      plain = toTsv(rows);",
       "    } else {",
       "      plain = toTsv(rows);",
-      "      html = toHtmlTable(rows);",
       "    }",
       "    cleanup();",
-      "    copyTableToClipboard(plain, html).then((ok) => {",
+      "    copyTableToClipboard(plain).then((ok) => {",
       "      if (ok) {",
       "        showToast(L.copied + ' (' + formatDim(rowCount, colCount) + ')', 2500);",
       "      } else {",
@@ -787,8 +781,8 @@
     return raw.map((line) => line.trim()).filter(Boolean).join("\n");
   }
 
-  function buildBookmarkletUrl(lang, format) {
-    return "javascript:" + encodeURIComponent(buildBookmarkletSource(lang, format));
+  function buildBookmarkletUrl(lang, format, skipHeader) {
+    return "javascript:" + encodeURIComponent(buildBookmarkletSource(lang, format, skipHeader));
   }
 
   if (typeof window !== "undefined") {
@@ -803,6 +797,7 @@
 
   const linkEl = document.getElementById("tc-bookmarklet-link");
   const formatEl = document.getElementById("tc-format");
+  const skipHeaderEl = document.getElementById("tc-skip-header");
   const codeEl = document.getElementById("tc-code");
   const testBtn = document.getElementById("tc-test-btn");
   const copyBtn = document.getElementById("tc-copy-btn");
@@ -927,8 +922,9 @@
   function applyUI() {
     const lang = getLang();
     const loc = getLoc(lang);
-    const fmt = formatEl.value || "both";
-    const url = buildBookmarkletUrl(lang, fmt);
+    const fmt = formatEl.value || "tsv";
+    const skipHeader = skipHeaderEl ? skipHeaderEl.checked : true;
+    const url = buildBookmarkletUrl(lang, fmt, skipHeader);
 
     linkEl.href = url;
     linkEl.textContent = loc.bookmarkletName;
@@ -955,6 +951,16 @@
       statusEl.textContent = "";
     }
   });
+
+  if (skipHeaderEl) {
+    skipHeaderEl.addEventListener("change", () => {
+      applyUI();
+      if (statusEl) {
+        statusEl.className = "status-bar";
+        statusEl.textContent = "";
+      }
+    });
+  }
 
   if (testBtn) {
     testBtn.addEventListener("click", () => {

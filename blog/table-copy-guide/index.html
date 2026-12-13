@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Web Table Copy Bookmarklet Guide — Mini Toolkit Blog</title>
-  <meta name="description" content="Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies it directly to your clipboard as TSV + HTML, CSV, or…" />
+  <meta name="description" content="Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies plain data only (no formatting, header rows excluded by…" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mini-toolkit.github.io/blog/table-copy-guide/" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Mini Toolkit" />
   <meta property="og:title" content="Web Table Copy Bookmarklet Guide — Mini Toolkit Blog" />
-  <meta property="og:description" content="Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies it directly to your clipboard as TSV + HTML, CSV, or…" />
+  <meta property="og:description" content="Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies plain data only (no formatting, header rows excluded by…" />
   <meta property="og:url" content="https://mini-toolkit.github.io/blog/table-copy-guide/" />
   <meta property="article:published_time" content="2026-12-13" />
   <meta property="article:section" content="Productivity" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Web Table Copy Bookmarklet Guide — Mini Toolkit Blog" />
-  <meta name="twitter:description" content="Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies it directly to your clipboard as TSV + HTML, CSV, or…" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Web Table Copy Bookmarklet Guide","description":"Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies it directly to your clipboard as TSV + HTML, CSV, or…","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","articleSection":"Productivity","mainEntityOfPage":{"@type":"WebPage","@id":"https://mini-toolkit.github.io/blog/table-copy-guide/"},"author":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"publisher":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"about":{"@type":"WebApplication","name":"Web Table Copy Bookmarklet","url":"https://mini-toolkit.github.io/tableCopy/"}}</script>
+  <meta name="twitter:description" content="Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies plain data only (no formatting, header rows excluded by…" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Web Table Copy Bookmarklet Guide","description":"Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies plain data only (no formatting, header rows excluded by…","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","articleSection":"Productivity","mainEntityOfPage":{"@type":"WebPage","@id":"https://mini-toolkit.github.io/blog/table-copy-guide/"},"author":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"publisher":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"about":{"@type":"WebApplication","name":"Web Table Copy Bookmarklet","url":"https://mini-toolkit.github.io/tableCopy/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mini-toolkit.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Web Table Copy Bookmarklet Guide","item":"https://mini-toolkit.github.io/blog/table-copy-guide/"}]}</script>
   <link rel="stylesheet" href="../../shared/tool-common.css" />
 </head>
@@ -55,24 +55,24 @@
       <div class="markdown-body" id="post-body">
 <h1>Web Table Copy Bookmarklet Guide</h1>
 <h2>Overview</h2>
-<p>The <strong><a href="../../tableCopy/">Web Table Copy Bookmarklet</a></strong> lets you extract tables from almost any webpage without installing browser extensions. Drag the generated bookmarklet button onto your bookmarks bar once, then click it whenever you need to grab structured tabular data from documentation, dashboards, wikis, or reports.</p>
-<h2>Supported Table Types &amp; Clipboard Formats</h2>
+<p>The <strong><a href="../../tableCopy/">Web Table Copy Bookmarklet</a></strong> lets you extract clean tabular data from almost any webpage without installing browser extensions. Drag the generated bookmarklet button onto your bookmarks bar once, then click it whenever you need to copy raw data rows from documentation, dashboards, wikis, or reports.</p>
+<h2>Supported Table Types &amp; Plain-Data Clipboard</h2>
 <ul>
 <li><strong>HTML &amp; Modern ARIA Grids</strong>: Recognizes native <code>&lt;table&gt;</code> markup as well as accessible <code>role=&quot;table&quot;</code>, <code>role=&quot;grid&quot;</code>, and <code>role=&quot;treegrid&quot;</code> layouts built with <code>&lt;div&gt;</code> elements.</li>
 <li><strong>Merged Cells &amp; Form Controls</strong>: Expands <code>colspan</code>, <code>rowspan</code>, and <code>rowspan=&quot;0&quot;</code> placeholders cleanly into rectangular grids, and reads values from nested <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>, and checkbox controls.</li>
-<li><strong>TSV + HTML Dual Clipboard (Default)</strong>: Writes both <code>text/plain</code> (tab-separated values) and <code>text/html</code> (<code>&lt;table&gt;</code> markup) simultaneously so spreadsheets (Excel, Google Sheets) and rich editors (Notion, Word) format columns cleanly while plain text editors receive clean TSV.</li>
-<li><strong>CSV &amp; Markdown Presets</strong>: Switch the format selector before dragging or copying the bookmarklet code to generate a dedicated CSV or Markdown table bookmarklet.</li>
+<li><strong>No Formatting (Plain Text Only)</strong>: Writes <code>text/plain</code> only (tab-separated TSV by default, or CSV / Markdown) without <code>text/html</code>, avoiding unwanted fonts, background colors, or borders when pasting into Excel or Google Sheets.</li>
+<li><strong>Header-Row Exclusion by Default</strong>: Automatically strips leading <code>&lt;thead&gt;</code>, all-<code>&lt;th&gt;</code>, or <code>role=&quot;columnheader&quot;</code> header rows (or the first row in multi-row <code>&lt;td&gt;</code>-only tables) so only data rows are copied—and lets you uncheck <strong>Exclude header rows</strong> if you ever want headers included.</li>
 </ul>
 <h2>How to Install &amp; Use</h2>
 <ol>
-<li>Open the <strong><a href="../../tableCopy/">Web Table Copy Bookmarklet</a></strong> page and choose your preferred <strong>Copy Format</strong>.</li>
+<li>Open the <strong><a href="../../tableCopy/">Web Table Copy Bookmarklet</a></strong> page, pick your <strong>Copy Format</strong> (<code>TSV</code>, <code>CSV</code>, or <code>Markdown</code>), and choose whether to exclude header rows.</li>
 <li>Drag the blue <strong>Copy Table</strong> button onto your browser bookmarks bar (press <code>Ctrl+Shift+B</code> on Windows/Linux or <code>Cmd+Shift+B</code> on macOS to reveal it), or expand the manual code box to paste the <code>javascript:</code> URL into a new bookmark.</li>
 <li>Navigate to any webpage containing a table and click the saved bookmark.</li>
-<li>Hover over the target table to verify the blue outline and row × column badge, then click any cell inside it to copy immediately. Press <code>ESC</code> or click the bookmark again to cancel selection mode.</li>
+<li>Hover over the target table to verify the blue outline and data row × column badge, then click any cell inside it to copy immediately. Press <code>ESC</code> or click the bookmark again to cancel selection mode.</li>
 </ol>
 <h2>Frequently Asked Questions</h2>
-<h3>Why does pasting into Excel and Notepad produce different layouts?</h3>
-<p>In the default <strong>TSV + HTML</strong> mode, the bookmarklet places two representations on the system clipboard at the same time. Spreadsheets and rich-text apps consume <code>text/html</code> to preserve table cells, while code editors and terminals fall back to <code>text/plain</code> TSV.</p>
+<h3>Why does it copy plain text instead of styled HTML?</h3>
+<p>Copying <code>text/plain</code> TSV (tab-separated values) lets Excel, Google Sheets, and editors split columns and rows accurately without carrying over website CSS, links, or cell colors.</p>
 <h3>When might the bookmarklet fail on an external website?</h3>
 <p>Pages that enforce a strict <code>Content-Security-Policy</code> (<code>script-src</code> blocking inline bookmarklets) or tables embedded inside a cross-origin <code>&lt;iframe&gt;</code> prevent injected scripts from accessing their DOM for browser security reasons.</p>
 <h2>Privacy &amp; Local Execution</h2>
