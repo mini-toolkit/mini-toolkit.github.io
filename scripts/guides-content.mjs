@@ -2029,7 +2029,7 @@ The **[Web Table Copy Bookmarklet](./tableCopy/)** lets you extract clean tabula
 1. Open the **[Web Table Copy Bookmarklet](./tableCopy/)** page, pick your **Copy Format** (\`TSV\`, \`CSV\`, or \`Markdown\`), and choose whether to exclude header rows.
 2. Drag the blue **Copy Table** button onto your browser bookmarks bar (press \`Ctrl+Shift+B\` on Windows/Linux or \`Cmd+Shift+B\` on macOS to reveal it), or expand the manual code box to paste the \`javascript:\` URL into a new bookmark.
 3. Navigate to any webpage containing a table and click the saved bookmark.
-4. Hover over the target table to verify the blue outline and data row × column badge, then click any cell inside it to copy immediately. Press \`ESC\` or click the bookmark again to cancel selection mode.
+4. Hover over the target table to verify the blue outline and data row × column badge, then click any cell inside it to copy immediately. Click anywhere outside a table (or press \`ESC\`) to cancel selection mode automatically.
 
 ## Frequently Asked Questions
 
@@ -2062,7 +2062,7 @@ Everything runs inside your active browser tab using native DOM and Clipboard AP
 1. **[웹페이지 표 복사 북마클릿](./tableCopy/)** 페이지에서 **복사 형식**(\`TSV\`, \`CSV\`, \`Markdown\`)과 **제목 행 제외** 옵션을 확인합니다.
 2. 파란 **표 복사** 버튼을 브라우저 북마크 바(\`Ctrl+Shift+B\` / \`Cmd+Shift+B\`)로 드래그합니다. 드래그가 어렵다면 **수동 등록용 북마클릿 코드 보기**를 열어 \`javascript:\` URL을 복사해 새 북마크 URL에 붙여넣으세요.
 3. 표를 복사하고 싶은 웹페이지에서 저장한 북마크를 클릭합니다.
-4. 표 위에 마우스를 올리면 파란 테두리와 **행 × 열** 크기가 표시됩니다. 아무 셀이나 클릭하면 즉시 복사되며, \`ESC\`를 누르거나 북마클릿을 한 번 더 누르면 종료됩니다.
+4. 표 위에 마우스를 올리면 파란 테두리와 **행 × 열** 크기가 표시됩니다. 아무 셀이나 클릭하면 즉시 복사되며, 표 바깥을 클릭하거나 \`ESC\`를 누르면 선택 모드가 자동으로 취소됩니다.
 
 ## 자주 묻는 질문
 

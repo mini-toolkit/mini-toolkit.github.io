@@ -270,54 +270,99 @@
       about: "About {name}",
       readGuide: "Read the full {name} guide →",
       related: "Related {tag} & Utility Tools",
+      ctaLabel: "Ready to try {name}?",
+      ctaOpen: "Open {name} →",
+      blogRelatedTitle: "Related Tools & Guides",
+      chipGuide: "{name} Guide",
+      chipOpen: "Open {name}",
       tags: {}
     },
     zh: {
       about: "关于 {name}",
       readGuide: "查看 {name} 完整使用指南 →",
       related: "相关 {tag} 与实用工具",
+      ctaLabel: "准备好使用 {name} 了吗？",
+      ctaOpen: "打开 {name} →",
+      blogRelatedTitle: "相关工具与使用指南",
+      chipGuide: "{name} 指南",
+      chipOpen: "打开 {name}",
       tags: { Generator: "生成", Converter: "转换", Developer: "开发", Encoding: "编码", Text: "文本", Security: "安全", Design: "设计", Calculator: "计算", Productivity: "效率" }
     },
     hi: {
       about: "{name} के बारे में",
       readGuide: "{name} की पूरी गाइड पढ़ें →",
       related: "संबंधित {tag} और यूटिलिटी टूल्स",
+      ctaLabel: "क्या आप {name} आज़माने के लिए तैयार हैं?",
+      ctaOpen: "{name} खोलें →",
+      blogRelatedTitle: "संबंधित टूल्स और गाइड",
+      chipGuide: "{name} गाइड",
+      chipOpen: "{name} खोलें",
       tags: {}
     },
     es: {
       about: "Acerca de {name}",
       readGuide: "Leer la guía completa de {name} →",
       related: "Herramientas relacionadas de {tag}",
+      ctaLabel: "¿Listo para probar {name}?",
+      ctaOpen: "Abrir {name} →",
+      blogRelatedTitle: "Herramientas y guías relacionadas",
+      chipGuide: "Guía de {name}",
+      chipOpen: "Abrir {name}",
       tags: {}
     },
     fr: {
       about: "À propos de {name}",
       readGuide: "Lire le guide complet : {name} →",
       related: "Outils {tag} et utilitaires associés",
+      ctaLabel: "Prêt à essayer {name} ?",
+      ctaOpen: "Ouvrir {name} →",
+      blogRelatedTitle: "Outils et guides associés",
+      chipGuide: "Guide : {name}",
+      chipOpen: "Ouvrir {name}",
       tags: {}
     },
     ko: {
       about: "{name} 소개",
       readGuide: "{name} 전체 사용 가이드 보기 →",
       related: "관련 {tag} 및 유틸리티 툴",
+      ctaLabel: "{name}, 지금 바로 사용해 보시겠어요?",
+      ctaOpen: "{name} 열기 →",
+      blogRelatedTitle: "관련 툴 및 사용 가이드",
+      chipGuide: "{name} 가이드",
+      chipOpen: "{name} 열기",
       tags: { Generator: "생성기", Converter: "변환기", Developer: "개발", Encoding: "인코딩", Text: "텍스트", Security: "보안", Design: "디자인", Calculator: "계산기", Productivity: "생산성" }
     },
     ja: {
       about: "{name} について",
       readGuide: "{name} の詳細ガイドを読む →",
       related: "関連する {tag}・ユーティリティツール",
+      ctaLabel: "{name} を今すぐ使ってみますか？",
+      ctaOpen: "{name} を開く →",
+      blogRelatedTitle: "関連ツール・使い方ガイド",
+      chipGuide: "{name} ガイド",
+      chipOpen: "{name} を開く",
       tags: { Generator: "生成", Converter: "変換", Developer: "開発", Encoding: "エンコード", Text: "テキスト", Security: "セキュリティ", Design: "デザイン", Calculator: "計算", Productivity: "効率化" }
     },
     pt: {
       about: "Sobre {name}",
       readGuide: "Ler o guia completo de {name} →",
       related: "Ferramentas relacionadas de {tag}",
+      ctaLabel: "Pronto para usar {name}?",
+      ctaOpen: "Abrir {name} →",
+      blogRelatedTitle: "Ferramentas e guias relacionados",
+      chipGuide: "Guia: {name}",
+      chipOpen: "Abrir {name}",
       tags: {}
     },
     de: {
       about: "Über {name}",
       readGuide: "Vollständige Anleitung zu {name} lesen →",
       related: "Verwandte {tag}- & Hilfstools",
+      ctaLabel: "Bereit für {name}?",
+      ctaOpen: "{name} öffnen →",
+      blogRelatedTitle: "Verwandte Tools & Anleitungen",
+      chipGuide: "{name} Anleitung",
+      chipOpen: "{name} öffnen",
       tags: {}
     }
   };
@@ -413,6 +458,48 @@
     });
   }
 
+  function applyBlogPostSeoTranslations() {
+    const postId = document.body.getAttribute("data-post-id");
+    if (!postId) return;
+
+    const toolsList = Array.isArray(window.MINI_TOOLKIT_TOOLS) ? window.MINI_TOOLKIT_TOOLS : [];
+    const ui = SEO_CARD_UI[currentLang] || SEO_CARD_UI.en;
+    const toolFolder = document.body.getAttribute("data-tool-folder");
+    const tool = toolsList.find(
+      (item) => item.folder === toolFolder || "guide-" + item.id === postId
+    );
+
+    const ctaLabelEl = document.getElementById("cta-label");
+    const ctaLinkEl = document.getElementById("cta-link");
+    if (tool && tool.i18n) {
+      const loc = tool.i18n[currentLang] || tool.i18n.en;
+      const toolName = (loc && loc.name) || tool.i18n.en.name;
+      if (ctaLabelEl && ui.ctaLabel) ctaLabelEl.textContent = ui.ctaLabel.replace("{name}", toolName);
+      if (ctaLinkEl && ui.ctaOpen) ctaLinkEl.textContent = ui.ctaOpen.replace("{name}", toolName);
+    }
+
+    const relatedHeadingEl = document.getElementById("related-guides-heading");
+    if (relatedHeadingEl && ui.blogRelatedTitle) {
+      relatedHeadingEl.textContent = ui.blogRelatedTitle;
+    }
+
+    document.querySelectorAll(".related-chip[data-related-folder]").forEach((chip) => {
+      const folder = chip.getAttribute("data-related-folder");
+      const chipType = chip.getAttribute("data-chip-type");
+      const rt = toolsList.find((item) => item.folder === folder);
+      if (!rt || !rt.i18n) return;
+      const rLoc = rt.i18n[currentLang] || rt.i18n.en;
+      const rtName = (rLoc && rLoc.name) || rt.i18n.en.name;
+      if (chipType === "guide" && ui.chipGuide) {
+        chip.textContent = ui.chipGuide.replace("{name}", rtName);
+      } else if (chipType === "tool" && ui.chipOpen) {
+        chip.textContent = ui.chipOpen.replace("{name}", rtName);
+      } else {
+        chip.textContent = rtName;
+      }
+    });
+  }
+
   function applyTranslations() {
     document.documentElement.lang = currentLang;
 
@@ -441,6 +528,8 @@
         applyToolSeoTranslations(tool);
       }
     }
+
+    applyBlogPostSeoTranslations();
 
     const select = document.getElementById("langSelect");
     if (select && select.value !== currentLang) {

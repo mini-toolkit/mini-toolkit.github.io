@@ -559,6 +559,10 @@ ${guidesHtml}
   </script>`;
 
   html = html.replace(/<script>\s*\(function \(\) \{[\s\S]*?\}\)\(\);\s*<\/script>/i, clientScript);
+  html = html.replace(
+    /<script\s+src="\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
+    '<script src="./shared/i18n.js?v=20261213-3"></script>'
+  );
   fs.writeFileSync(indexPath, html, "utf8");
 }
 
@@ -681,7 +685,7 @@ ${itemsHtml}
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-3"></script>
   <script>
     (function () {
       "use strict";
@@ -804,8 +808,8 @@ function buildBlogPostPages(tools, posts) {
     const relatedHtml = relatedTools
       .map((rt) => {
         const rp = postByFolder.get(rt.folder);
-        return `        <a class="related-chip" href="../${escapeHtml(rp.slug)}/">${escapeHtml(rt.i18n.en.name)} Guide</a>
-        <a class="related-chip" href="../../${escapeHtml(rt.folder)}/">Open ${escapeHtml(rt.i18n.en.name)}</a>`;
+        return `        <a class="related-chip" href="../${escapeHtml(rp.slug)}/" data-related-folder="${escapeHtml(rt.folder)}" data-chip-type="guide">${escapeHtml(rt.i18n.en.name)} Guide</a>
+        <a class="related-chip" href="../../${escapeHtml(rt.folder)}/" data-related-folder="${escapeHtml(rt.folder)}" data-chip-type="tool">Open ${escapeHtml(rt.i18n.en.name)}</a>`;
       })
       .join("\n");
 
@@ -832,7 +836,7 @@ function buildBlogPostPages(tools, posts) {
   <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
   <link rel="stylesheet" href="../../shared/tool-common.css" />
 </head>
-<body data-post-id="${escapeHtml(post.id)}" data-post-slug="${escapeHtml(post.slug)}">
+<body data-post-id="${escapeHtml(post.id)}" data-post-slug="${escapeHtml(post.slug)}" data-tool-folder="${escapeHtml(post.folder)}">
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="../../">
@@ -887,7 +891,7 @@ ${relatedHtml}
   </footer>
 
   <script src="../../shared/tools-registry.js"></script>
-  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/i18n.js?v=20261213-3"></script>
   <script>
     (function () {
       "use strict";
@@ -1105,7 +1109,7 @@ ${relatedHtml}
 
     html = html.replace(
       /<script\s+src="\.\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
-      '<script src="../shared/i18n.js?v=20261213-2"></script>'
+      '<script src="../shared/i18n.js?v=20261213-3"></script>'
     );
 
     fs.writeFileSync(filePath, html, "utf8");

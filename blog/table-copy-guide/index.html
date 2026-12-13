@@ -21,7 +21,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mini-toolkit.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Web Table Copy Bookmarklet Guide","item":"https://mini-toolkit.github.io/blog/table-copy-guide/"}]}</script>
   <link rel="stylesheet" href="../../shared/tool-common.css" />
 </head>
-<body data-post-id="guide-table-copy" data-post-slug="table-copy-guide">
+<body data-post-id="guide-table-copy" data-post-slug="table-copy-guide" data-tool-folder="tableCopy">
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="../../">
@@ -68,7 +68,7 @@
 <li>Open the <strong><a href="../../tableCopy/">Web Table Copy Bookmarklet</a></strong> page, pick your <strong>Copy Format</strong> (<code>TSV</code>, <code>CSV</code>, or <code>Markdown</code>), and choose whether to exclude header rows.</li>
 <li>Drag the blue <strong>Copy Table</strong> button onto your browser bookmarks bar (press <code>Ctrl+Shift+B</code> on Windows/Linux or <code>Cmd+Shift+B</code> on macOS to reveal it), or expand the manual code box to paste the <code>javascript:</code> URL into a new bookmark.</li>
 <li>Navigate to any webpage containing a table and click the saved bookmark.</li>
-<li>Hover over the target table to verify the blue outline and data row × column badge, then click any cell inside it to copy immediately. Press <code>ESC</code> or click the bookmark again to cancel selection mode.</li>
+<li>Hover over the target table to verify the blue outline and data row × column badge, then click any cell inside it to copy immediately. Click anywhere outside a table (or press <code>ESC</code>) to cancel selection mode automatically.</li>
 </ol>
 <h2>Frequently Asked Questions</h2>
 <h3>Why does it copy plain text instead of styled HTML?</h3>
@@ -87,14 +87,14 @@
     <section class="panel tool-seo-card" aria-labelledby="related-guides-heading">
       <h2 id="related-guides-heading">Related Tools &amp; Guides</h2>
       <div class="related-links">
-        <a class="related-chip" href="../pomodoro-timer-guide/">Pomodoro Focus Timer Guide</a>
-        <a class="related-chip" href="../../pomodoroTimer/">Open Pomodoro Focus Timer</a>
-        <a class="related-chip" href="../stopwatch-timer-guide/">Stopwatch &amp; Countdown Timer Guide</a>
-        <a class="related-chip" href="../../stopwatchTimer/">Open Stopwatch &amp; Countdown Timer</a>
-        <a class="related-chip" href="../timezone-converter-guide/">World Timezone Converter Guide</a>
-        <a class="related-chip" href="../../timezoneConverter/">Open World Timezone Converter</a>
-        <a class="related-chip" href="../json-formatter-guide/">JSON Formatter &amp; Validator Guide</a>
-        <a class="related-chip" href="../../jsonFormatter/">Open JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../pomodoro-timer-guide/" data-related-folder="pomodoroTimer" data-chip-type="guide">Pomodoro Focus Timer Guide</a>
+        <a class="related-chip" href="../../pomodoroTimer/" data-related-folder="pomodoroTimer" data-chip-type="tool">Open Pomodoro Focus Timer</a>
+        <a class="related-chip" href="../stopwatch-timer-guide/" data-related-folder="stopwatchTimer" data-chip-type="guide">Stopwatch &amp; Countdown Timer Guide</a>
+        <a class="related-chip" href="../../stopwatchTimer/" data-related-folder="stopwatchTimer" data-chip-type="tool">Open Stopwatch &amp; Countdown Timer</a>
+        <a class="related-chip" href="../timezone-converter-guide/" data-related-folder="timezoneConverter" data-chip-type="guide">World Timezone Converter Guide</a>
+        <a class="related-chip" href="../../timezoneConverter/" data-related-folder="timezoneConverter" data-chip-type="tool">Open World Timezone Converter</a>
+        <a class="related-chip" href="../json-formatter-guide/" data-related-folder="jsonFormatter" data-chip-type="guide">JSON Formatter &amp; Validator Guide</a>
+        <a class="related-chip" href="../../jsonFormatter/" data-related-folder="jsonFormatter" data-chip-type="tool">Open JSON Formatter &amp; Validator</a>
       </div>
     </section>
   </main>
@@ -106,7 +106,7 @@
   </footer>
 
   <script src="../../shared/tools-registry.js"></script>
-  <script src="../../shared/i18n.js"></script>
+  <script src="../../shared/i18n.js?v=20261213-3"></script>
   <script>
     (function () {
       "use strict";
