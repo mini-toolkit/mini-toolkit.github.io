@@ -55,7 +55,7 @@
       <div id="he-status" class="status-bar" role="status"></div>
     </div>
     <!-- SEO-GUIDE-START -->
-    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="htmlEntityConverter" data-tool-tag="Encoding">
       <h2 id="tool-guide-title">About HTML Entity Encoder / Decoder</h2>
       <p class="tool-seo-summary">Escape HTML special characters (&lt;, &gt;, &amp;, quotes) into safe HTML entities or decode entities back to plain text locally.</p>
       <ul class="tool-seo-list">
@@ -64,13 +64,14 @@
         <li>Essential for embedding code snippets in HTML, preventing XSS in templates, and cleaning scraped text.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/html-entity-converter-guide/">Read the full HTML Entity Encoder / Decoder guide →</a>
-      <h3>Related Encoding &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Encoding &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../base64Converter/">Base64 Encoder / Decoder</a>
-        <a class="related-chip" href="../urlEncoder/">URL Encoder / Decoder</a>
-        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../base64Converter/" data-related-folder="base64Converter">Base64 Encoder / Decoder</a>
+        <a class="related-chip" href="../urlEncoder/" data-related-folder="urlEncoder">URL Encoder / Decoder</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"HTML 엔티티 인코더 / 디코더는 \u003c, >, &, 따옴표 같은 HTML 예약 문자를 안전한 엔티티(&lt;, &gt;, &amp;, &quot;, &#39;)로 이스케이프하거나, 엔티티로 인코딩된 문자열을 원래 문자로 복원하는 도구입니다.","highlights":["태그 및 따옴표 이스케이프: HTML 태그가 브라우저에서 실행되지 않고 텍스트 그대로 보이도록 안전하게 치환합니다.","엔티티 디코딩: &amp;, &nbsp;, &copy;, 숫자 엔티티 등을 읽기 쉬운 일반 문자열로 되돌립니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -91,7 +92,7 @@
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="./app.js"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>

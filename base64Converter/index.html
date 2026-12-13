@@ -61,7 +61,7 @@
       <div id="b64-status" class="status-bar" role="status"></div>
     </div>
     <!-- SEO-GUIDE-START -->
-    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="base64Converter" data-tool-tag="Encoding">
       <h2 id="tool-guide-title">About Base64 Encoder / Decoder</h2>
       <p class="tool-seo-summary">Encode UTF-8 text to Base64 or decode Base64 strings back to readable text safely in your browser, with full multi-byte Unicode support.</p>
       <ul class="tool-seo-list">
@@ -70,13 +70,14 @@
         <li>100% browser-based using TextEncoder/TextDecoder so tokens and strings stay private.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/base64-guide/">Read the full Base64 Encoder / Decoder guide →</a>
-      <h3>Related Encoding &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Encoding &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../urlEncoder/">URL Encoder / Decoder</a>
-        <a class="related-chip" href="../htmlEntityConverter/">HTML Entity Encoder / Decoder</a>
-        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../urlEncoder/" data-related-folder="urlEncoder">URL Encoder / Decoder</a>
+        <a class="related-chip" href="../htmlEntityConverter/" data-related-folder="htmlEntityConverter">HTML Entity Encoder / Decoder</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"Base64 인코더 / 디코더는 일반 문자열을 Base64 포맷으로 인코딩하거나 Base64 문자열을 원래 텍스트로 복원하는 도구입니다. 한글·일본어·이모지 같은 UTF-8 멀티바이트 문자도 깨짐 없이 안전하게 변환합니다.","highlights":["완벽한 UTF-8 다국어 지원: TextEncoder / TextDecoder 기반으로 한글 및 특수문자가 깨지지 않습니다.","양방향 즉시 변환: 인코딩 (Text → Base64)과 디코딩 (Base64 → Text) 버튼을 통해 즉시 변환합니다.","오류 진단: 잘못된 Base64 패딩이나 허용되지 않는 문자가 포함된 경우 상태 바로 오류를 안내합니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -97,7 +98,7 @@
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="./app.js"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>

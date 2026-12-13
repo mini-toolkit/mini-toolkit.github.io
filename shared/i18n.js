@@ -265,6 +265,154 @@
     return dict[key] || UI.en[key] || fallback || key;
   }
 
+  const SEO_CARD_UI = {
+    en: {
+      about: "About {name}",
+      readGuide: "Read the full {name} guide →",
+      related: "Related {tag} & Utility Tools",
+      tags: {}
+    },
+    zh: {
+      about: "关于 {name}",
+      readGuide: "查看 {name} 完整使用指南 →",
+      related: "相关 {tag} 与实用工具",
+      tags: { Generator: "生成", Converter: "转换", Developer: "开发", Encoding: "编码", Text: "文本", Security: "安全", Design: "设计", Calculator: "计算", Productivity: "效率" }
+    },
+    hi: {
+      about: "{name} के बारे में",
+      readGuide: "{name} की पूरी गाइड पढ़ें →",
+      related: "संबंधित {tag} और यूटिलिटी टूल्स",
+      tags: {}
+    },
+    es: {
+      about: "Acerca de {name}",
+      readGuide: "Leer la guía completa de {name} →",
+      related: "Herramientas relacionadas de {tag}",
+      tags: {}
+    },
+    fr: {
+      about: "À propos de {name}",
+      readGuide: "Lire le guide complet : {name} →",
+      related: "Outils {tag} et utilitaires associés",
+      tags: {}
+    },
+    ko: {
+      about: "{name} 소개",
+      readGuide: "{name} 전체 사용 가이드 보기 →",
+      related: "관련 {tag} 및 유틸리티 툴",
+      tags: { Generator: "생성기", Converter: "변환기", Developer: "개발", Encoding: "인코딩", Text: "텍스트", Security: "보안", Design: "디자인", Calculator: "계산기", Productivity: "생산성" }
+    },
+    ja: {
+      about: "{name} について",
+      readGuide: "{name} の詳細ガイドを読む →",
+      related: "関連する {tag}・ユーティリティツール",
+      tags: { Generator: "生成", Converter: "変換", Developer: "開発", Encoding: "エンコード", Text: "テキスト", Security: "セキュリティ", Design: "デザイン", Calculator: "計算", Productivity: "効率化" }
+    },
+    pt: {
+      about: "Sobre {name}",
+      readGuide: "Ler o guia completo de {name} →",
+      related: "Ferramentas relacionadas de {tag}",
+      tags: {}
+    },
+    de: {
+      about: "Über {name}",
+      readGuide: "Vollständige Anleitung zu {name} lesen →",
+      related: "Verwandte {tag}- & Hilfstools",
+      tags: {}
+    }
+  };
+
+  function applyToolSeoTranslations(tool) {
+    const card = document.querySelector(".tool-seo-card");
+    if (!card || !tool) return;
+
+    const titleEl = card.querySelector("#tool-guide-title");
+    const summaryEl = card.querySelector(".tool-seo-summary");
+    const listEl = card.querySelector(".tool-seo-list");
+    const guideLinkEl = card.querySelector(".tool-guide-link");
+    const relatedTitleEl = card.querySelector(".tool-related-title") || card.querySelector("h3");
+
+    if (!card._enSeoDefaults) {
+      card._enSeoDefaults = {
+        title: titleEl ? titleEl.textContent : "",
+        summary: summaryEl ? summaryEl.textContent : "",
+        highlights: listEl ? Array.from(listEl.querySelectorAll("li")).map((li) => li.textContent) : [],
+        guideLink: guideLinkEl ? guideLinkEl.textContent : "",
+        relatedTitle: relatedTitleEl ? relatedTitleEl.textContent : ""
+      };
+    }
+
+    if (!card._seoI18nData) {
+      let parsed = {};
+      const dataScript = card.querySelector("script.tool-seo-i18n");
+      if (dataScript && dataScript.textContent) {
+        try {
+          parsed = JSON.parse(dataScript.textContent);
+        } catch {}
+      }
+      card._seoI18nData = parsed;
+    }
+
+    const defaults = card._enSeoDefaults;
+    const seoI18nData = card._seoI18nData;
+    const loc = tool.i18n[currentLang] || tool.i18n.en;
+    const ui = SEO_CARD_UI[currentLang] || SEO_CARD_UI.en;
+    const toolName = (loc && loc.name) || tool.i18n.en.name;
+    const rawTag = card.getAttribute("data-tool-tag") || tool.tag || "";
+    const localizedTag = (ui.tags && ui.tags[rawTag]) || rawTag;
+
+    if (titleEl) {
+      titleEl.textContent = currentLang === "en" && defaults.title
+        ? defaults.title
+        : ui.about.replace("{name}", toolName);
+    }
+
+    if (summaryEl) {
+      const langData = seoI18nData[currentLang];
+      if (currentLang === "en") {
+        summaryEl.textContent = defaults.summary;
+      } else if (langData && langData.summary) {
+        summaryEl.textContent = langData.summary;
+      } else {
+        summaryEl.textContent = (loc && loc.desc) || defaults.summary;
+      }
+    }
+
+    if (listEl) {
+      const langData = seoI18nData[currentLang];
+      const items = currentLang === "en"
+        ? defaults.highlights
+        : (langData && Array.isArray(langData.highlights) && langData.highlights.length > 0 ? langData.highlights : defaults.highlights);
+      listEl.innerHTML = "";
+      items.forEach((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        listEl.appendChild(li);
+      });
+    }
+
+    if (guideLinkEl) {
+      guideLinkEl.textContent = currentLang === "en" && defaults.guideLink
+        ? defaults.guideLink
+        : ui.readGuide.replace("{name}", toolName);
+    }
+
+    if (relatedTitleEl) {
+      relatedTitleEl.textContent = currentLang === "en" && defaults.relatedTitle
+        ? defaults.relatedTitle
+        : ui.related.replace("{tag}", localizedTag);
+    }
+
+    const toolsList = Array.isArray(window.MINI_TOOLKIT_TOOLS) ? window.MINI_TOOLKIT_TOOLS : [];
+    card.querySelectorAll(".related-chip[data-related-folder]").forEach((chip) => {
+      const folder = chip.getAttribute("data-related-folder");
+      const rt = toolsList.find((item) => item.folder === folder);
+      if (!rt || !rt.i18n) return;
+      const rLoc = rt.i18n[currentLang] || rt.i18n.en;
+      if (rLoc && rLoc.name) chip.textContent = rLoc.name;
+    });
+  }
+
   function applyTranslations() {
     document.documentElement.lang = currentLang;
 
@@ -290,6 +438,7 @@
         if (titleEl && loc.name) titleEl.textContent = loc.name;
         if (descEl && loc.desc) descEl.textContent = loc.desc;
         if (loc.name) document.title = loc.name + " — Mini Toolkit";
+        applyToolSeoTranslations(tool);
       }
     }
 

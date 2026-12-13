@@ -377,7 +377,7 @@
       </section>
     </main>
     <!-- SEO-GUIDE-START -->
-    <section class="card tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="card tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="barcodeGen" data-tool-tag="Generator">
       <h2 id="tool-guide-title">About Barcode &amp; QR Code Generator</h2>
       <p class="tool-seo-summary">Create 1D retail or logistics barcodes (CODE128, EAN, UPC, CODE39, ITF14) and customizable QR codes locally in your browser with instant PNG and SVG export.</p>
       <ul class="tool-seo-list">
@@ -386,13 +386,14 @@
         <li>Instant vector SVG and crisp PNG downloads or direct clipboard image copy with zero server uploads.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/barcode-generator-guide/">Read the full Barcode &amp; QR Code Generator guide →</a>
-      <h3>Related Generator &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Generator &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../uuidGenerator/">UUID v4 Generator</a>
-        <a class="related-chip" href="../loremGenerator/">Lorem Ipsum Generator</a>
-        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../uuidGenerator/" data-related-folder="uuidGenerator">UUID v4 Generator</a>
+        <a class="related-chip" href="../loremGenerator/" data-related-folder="loremGenerator">Lorem Ipsum Generator</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"바코드 / QR코드 생성기는 별도 프로그램 설치 없이 웹 브라우저에서 1D 바코드와 2D QR코드를 즉시 생성하고 PNG·SVG 파일로 저장할 수 있는 무료 유틸리티입니다. 쇼핑몰 상품 라벨, 물류 재고 스티커, 명함·포스터용 URL QR코드 제작까지 실시간 미리보기를 보며 손쉽게 작업할 수 있습니다.","highlights":["16가지 1D 바코드 지원: CODE128 (auto/A/B/C), EAN-13, EAN-8, UPC, CODE39, ITF-14, ITF, MSI 계열, Pharmacode를 지원합니다.","GS1 FNC1 구분자 지원: 물류·유통 바코드에서 \\F를 입력해 FNC1 제어 문자를 손쉽게 삽입할 수 있습니다.","QR코드 세부 설정: 크기(100~500px), 여백, 오류 복원 등급(L 7%, M 15%, Q 25%, H 30%), 전경/배경 색상, 상·하단 안내 문구 추가까지 지원합니다.","다양한 내보내기: 인쇄용 벡터 SVG, 문서 첨부용 PNG 다운로드 및 클립보드 이미지 복사를 지원합니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -418,7 +419,7 @@
   <script src="lib/JsBarcode.all.min.js"></script>
   <script src="lib/qrcode.min.js"></script>
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="app.js"></script>
   <script type="module" src="comments.js"></script>
 </body>

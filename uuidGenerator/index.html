@@ -55,7 +55,7 @@
       <div id="ug-status" class="status-bar" role="status"></div>
     </div>
     <!-- SEO-GUIDE-START -->
-    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="uuidGenerator" data-tool-tag="Generator">
       <h2 id="tool-guide-title">About UUID v4 Generator</h2>
       <p class="tool-seo-summary">Generate bulk RFC 4122 Version 4 UUIDs using cryptographically secure randomness with options for uppercase and hyphenless formatting.</p>
       <ul class="tool-seo-list">
@@ -64,13 +64,14 @@
         <li>Copy all generated UUIDs as a newline-separated list directly to your clipboard.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/uuid-generator-guide/">Read the full UUID v4 Generator guide →</a>
-      <h3>Related Generator &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Generator &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../barcodeGen/">Barcode &amp; QR Code Generator</a>
-        <a class="related-chip" href="../loremGenerator/">Lorem Ipsum Generator</a>
-        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../barcodeGen/" data-related-folder="barcodeGen">Barcode &amp; QR Code Generator</a>
+        <a class="related-chip" href="../loremGenerator/" data-related-folder="loremGenerator">Lorem Ipsum Generator</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"UUID v4 생성기는 데이터베이스 기본 키(PK), 테스트용 더미 식별자, API 추적 ID 등에 쓰이는 표준 RFC 4122 버전 4 UUID를 한 번에 최대 100개까지 즉시 생성하는 도구입니다.","highlights":["대량 일괄 생성: 1개부터 최대 100개까지 원하는 개수만큼 한 번에 생성할 수 있습니다.","암호학적 난수 생성: 단순 Math.random()이 아닌 브라우저 Web Crypto API(crypto.randomUUID / crypto.getRandomValues)를 사용합니다.","포맷 옵션: 대문자(Uppercase) 및 하이픈(-) 제거(32자리 문자열) 옵션을 실시간으로 적용할 수 있습니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -91,7 +92,7 @@
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="./app.js"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>

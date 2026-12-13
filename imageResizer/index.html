@@ -64,7 +64,7 @@
       <div style="margin-top:14px;text-align:center;"><img id="ir-preview" style="max-width:100%;max-height:360px;border-radius:8px;display:none;border:1px solid var(--border);" alt="Preview" /></div>
     </div>
     <!-- SEO-GUIDE-START -->
-    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="imageResizer" data-tool-tag="Converter">
       <h2 id="tool-guide-title">About Image Resizer &amp; Compressor</h2>
       <p class="tool-seo-summary">Resize image pixel dimensions with optional aspect-ratio lock and export as compressed JPEG, PNG, or WebP files locally.</p>
       <ul class="tool-seo-list">
@@ -73,13 +73,14 @@
         <li>Live image preview and client-side Canvas processing—no image ever uploaded.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/image-resizer-guide/">Read the full Image Resizer &amp; Compressor guide →</a>
-      <h3>Related Converter &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Converter &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../imageToPdf/">Image to PDF Converter</a>
-        <a class="related-chip" href="../csvJsonConverter/">CSV ↔ JSON Converter</a>
-        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../imageToPdf/" data-related-folder="imageToPdf">Image to PDF Converter</a>
+        <a class="related-chip" href="../csvJsonConverter/" data-related-folder="csvJsonConverter">CSV ↔ JSON Converter</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"이미지 리사이저 & 압축기는 웹 업로드나 블로그 포스팅 전, 용량이 큰 사진의 가로·세로 픽셀 크기를 줄이고 JPEG, PNG, WebP 포맷으로 압축 저장할 수 있는 브라우저 기반 도구입니다.","highlights":["비율 고정 리사이징: 비율 고정(Lock Aspect Ratio) 옵션을 켜면 너비 또는 높이 중 하나만 입력해도 원본 비율에 맞춰 자동 계산됩니다.","포맷 변환 및 품질 조절: JPEG, PNG, WebP 변환과 0.1 ~ 1.0 압축 품질(기본 0.85) 설정을 지원합니다.","즉시 미리보기 & 다운로드: 원본 이미지를 확인한 뒤 바로 최적화된 파일을 저장할 수 있습니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -100,7 +101,7 @@
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="./app.js"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>

@@ -65,7 +65,7 @@
       <div id="md-status" class="status-bar" role="status"></div>
     </div>
     <!-- SEO-GUIDE-START -->
-    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="markdownPreview" data-tool-tag="Text">
       <h2 id="tool-guide-title">About Markdown Live Previewer</h2>
       <p class="tool-seo-summary">Write Markdown on the left and view rendered HTML headings, lists, blockquotes, links, and code blocks live on the right with HTML export.</p>
       <ul class="tool-seo-list">
@@ -74,13 +74,14 @@
         <li>One-click Copy HTML button to grab clean generated markup for CMS or documentation.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/markdown-preview-guide/">Read the full Markdown Live Previewer guide →</a>
-      <h3>Related Text &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Text &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../textCounter/">Word, Character &amp; Byte Counter</a>
-        <a class="related-chip" href="../caseConverter/">Text Case Converter</a>
-        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../textCounter/" data-related-folder="textCounter">Word, Character &amp; Byte Counter</a>
+        <a class="related-chip" href="../caseConverter/" data-related-folder="caseConverter">Text Case Converter</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"마크다운 미리보기 & HTML 변환은 왼쪽 창에 마크다운(Markdown) 문서를 작성하면 오른쪽 창에 서식이 적용된 결과를 실시간으로 보여주고, 변환된 HTML 코드까지 한 번에 복사할 수 있는 에디터입니다.","highlights":["실시간 좌우 분할 미리보기: 제목(#), 목록, 인용문(>), 강조(**), 인라인 코드(` ``), 링크 문법을 입력 즉시 렌더링합니다.","HTML 코드 복사: HTML 복사(Copy HTML) 버튼으로 블로그나 CMS에 바로 붙여넣을 수 있는 HTML 마크업을 가져올 수 있습니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -101,7 +102,7 @@
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="./app.js"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>

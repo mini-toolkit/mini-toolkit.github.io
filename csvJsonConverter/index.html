@@ -57,7 +57,7 @@ Bob,Designer,es</textarea></div>
       <div id="cj-status" class="status-bar" role="status"></div>
     </div>
     <!-- SEO-GUIDE-START -->
-    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="csvJsonConverter" data-tool-tag="Converter">
       <h2 id="tool-guide-title">About CSV ↔ JSON Converter</h2>
       <p class="tool-seo-summary">Convert CSV spreadsheets (with RFC 4180 quoted fields) into structured JSON arrays and convert JSON arrays back into downloadable CSV.</p>
       <ul class="tool-seo-list">
@@ -66,13 +66,14 @@ Bob,Designer,es</textarea></div>
         <li>Automatically builds consistent header columns when converting arrays of JSON objects to CSV.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/csv-json-converter-guide/">Read the full CSV ↔ JSON Converter guide →</a>
-      <h3>Related Converter &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Converter &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../imageToPdf/">Image to PDF Converter</a>
-        <a class="related-chip" href="../imageResizer/">Image Resizer &amp; Compressor</a>
-        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../imageToPdf/" data-related-folder="imageToPdf">Image to PDF Converter</a>
+        <a class="related-chip" href="../imageResizer/" data-related-folder="imageResizer">Image Resizer &amp; Compressor</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"CSV ↔ JSON 변환기는 엑셀이나 구글 시트에서 내보낸 CSV 데이터를 개발에 쓰기 좋은 JSON 객체 배열로 바꾸거나, 반대로 API 응답용 JSON 배열을 CSV 표 형식으로 변환해 주는 도구입니다.","highlights":["RFC 따옴표 셀 처리: 쉼표(,)나 큰따옴표가 포함된 CSV 셀도 깨지지 않고 정확히 파싱합니다.","JSON 배열 → CSV 자동 매핑: 객체 배열의 모든 키를 수집해 헤더 행을 구성하고 값들을 안전하게 이스케이프해 CSV로 변환합니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -93,7 +94,7 @@ Bob,Designer,es</textarea></div>
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="./app.js"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>

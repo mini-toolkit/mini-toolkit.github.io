@@ -57,7 +57,7 @@
       <div id="pg-status" class="status-bar" role="status"></div>
     </div>
     <!-- SEO-GUIDE-START -->
-    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="passwordGenerator" data-tool-tag="Security">
       <h2 id="tool-guide-title">About Strong Password Generator</h2>
       <p class="tool-seo-summary">Generate strong random passwords (4–128 characters) with customizable uppercase, lowercase, numbers, and symbol sets using Web Crypto randomness.</p>
       <ul class="tool-seo-list">
@@ -66,13 +66,14 @@
         <li>Powered by crypto.getRandomValues() entirely offline inside your browser.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/password-generator-guide/">Read the full Strong Password Generator guide →</a>
-      <h3>Related Security &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Security &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../hashGenerator/">SHA Hash Generator</a>
-        <a class="related-chip" href="../jwtDecoder/">JWT Token Decoder</a>
-        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../hashGenerator/" data-related-folder="hashGenerator">SHA Hash Generator</a>
+        <a class="related-chip" href="../jwtDecoder/" data-related-folder="jwtDecoder">JWT Token Decoder</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"강력한 비밀번호 생성기는 브라우저의 암호학적 난수 생성기(crypto.getRandomValues)를 사용해 예측 불가능한 고강도 비밀번호를 즉시 생성해 주는 보안 도구입니다.","highlights":["자유로운 길이 설정: 4자리부터 최대 128자리까지 원하는 길이로 생성할 수 있습니다.","문자 조합 제어: 대문자(A-Z), 소문자(a-z), 숫자(0-9), 특수문자(!@#$...) 포함 여부를 개별 선택할 수 있습니다.","강도 표시: 길이에 따라 Weak / Medium(10자 이상) / Strong(14자 이상) 강도 상태를 바로 확인할 수 있습니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -93,7 +94,7 @@
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="./app.js"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>

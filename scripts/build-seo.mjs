@@ -8,6 +8,50 @@ const ROOT = process.cwd();
 const SITE_URL = "https://mini-toolkit.github.io";
 const TODAY = new Date().toISOString().slice(0, 10);
 
+function stripInlineMarkdown(text) {
+  return String(text || "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractKoSeoCard(guide, tool) {
+  const koMd = String((guide && guide.ko) || "").replace(/\r\n/g, "\n");
+  const fallbackSummary = (tool.i18n.ko && tool.i18n.ko.desc) || tool.i18n.en.desc;
+
+  let summary = "";
+  const overviewMatch = koMd.match(/##\s+개요\s*\n+([\s\S]*?)(?=\n##\s|$)/);
+  if (overviewMatch) {
+    const firstPara = overviewMatch[1]
+      .split(/\n{2,}/)
+      .map((p) => p.trim())
+      .find((p) => p && !p.startsWith("#"));
+    if (firstPara) summary = stripInlineMarkdown(firstPara);
+  }
+  if (!summary) summary = fallbackSummary;
+
+  let highlights = [];
+  const bulletMatches = [...koMd.matchAll(/^- (.+)$/gm)].map((m) => stripInlineMarkdown(m[1]));
+  if (bulletMatches.length > 0) {
+    highlights = bulletMatches.slice(0, 4);
+  } else {
+    const sections = koMd.split(/\n(?=##\s+)/);
+    for (const sec of sections) {
+      if (/^##\s+(?:개요|사용\s*방법|자주\s*묻는\s*질문|보안)/.test(sec.trim())) continue;
+      const numItems = [...sec.matchAll(/^\d+\.\s+(.+)$/gm)].map((m) => stripInlineMarkdown(m[1]));
+      if (numItems.length > 0) {
+        highlights = numItems.slice(0, 4);
+        break;
+      }
+    }
+  }
+
+  return { summary, highlights };
+}
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -1027,21 +1071,24 @@ function enhanceToolPages(tools, posts) {
       .map((item) => `        <li>${escapeHtml(item)}</li>`)
       .join("\n");
     const relatedHtml = related
-      .map((rt) => `        <a class="related-chip" href="../${escapeHtml(rt.folder)}/">${escapeHtml(rt.i18n.en.name)}</a>`)
+      .map((rt) => `        <a class="related-chip" href="../${escapeHtml(rt.folder)}/" data-related-folder="${escapeHtml(rt.folder)}">${escapeHtml(rt.i18n.en.name)}</a>`)
       .join("\n");
+    const koSeoData = extractKoSeoCard(guide, tool);
+    const seoI18nJson = JSON.stringify({ ko: koSeoData }).replace(/</g, "\\u003c");
 
     const seoSection = `<!-- SEO-GUIDE-START -->
-    <section class="${cardClass}" aria-labelledby="tool-guide-title">
+    <section class="${cardClass}" aria-labelledby="tool-guide-title" data-tool-folder="${escapeHtml(tool.folder)}" data-tool-tag="${escapeHtml(tool.tag)}">
       <h2 id="tool-guide-title">About ${escapeHtml(enName)}</h2>
       <p class="tool-seo-summary">${escapeHtml(guide.toolSummary)}</p>
       <ul class="tool-seo-list">
 ${highlightsHtml}
       </ul>
       <a class="tool-guide-link" href="../blog/${escapeHtml(post.slug)}/">Read the full ${escapeHtml(enName)} guide →</a>
-      <h3>Related ${escapeHtml(tool.tag)} &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related ${escapeHtml(tool.tag)} &amp; Utility Tools</h3>
       <div class="related-links">
 ${relatedHtml}
       </div>
+      <script type="application/json" class="tool-seo-i18n">${seoI18nJson}</script>
     </section>
     <!-- SEO-GUIDE-END -->`;
 
@@ -1055,6 +1102,11 @@ ${relatedHtml}
       }
       html = html.replace(commentsRegex, `\n    ${seoSection}$1<section class="${tool.folder === "barcodeGen" ? "card" : "panel"} comments-card"`);
     }
+
+    html = html.replace(
+      /<script\s+src="\.\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
+      '<script src="../shared/i18n.js?v=20261213-2"></script>'
+    );
 
     fs.writeFileSync(filePath, html, "utf8");
   }

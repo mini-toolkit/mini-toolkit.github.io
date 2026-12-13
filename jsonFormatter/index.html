@@ -67,7 +67,7 @@
       <div id="jf-status" class="status-bar" role="status"></div>
     </div>
     <!-- SEO-GUIDE-START -->
-    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="jsonFormatter" data-tool-tag="Developer">
       <h2 id="tool-guide-title">About JSON Formatter &amp; Validator</h2>
       <p class="tool-seo-summary">Beautify, minify, and validate JSON payloads locally with selectable 2-space or 4-space indentation and instant syntax error diagnostics.</p>
       <ul class="tool-seo-list">
@@ -76,13 +76,14 @@
         <li>One-click Sample loader, Copy result button, and Clear action for fast API debugging.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/json-formatter-guide/">Read the full JSON Formatter &amp; Validator guide →</a>
-      <h3>Related Developer &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Developer &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
-        <a class="related-chip" href="../diffChecker/">Text Diff Checker</a>
-        <a class="related-chip" href="../regexTester/">Regex Tester</a>
-        <a class="related-chip" href="../numberBaseConverter/">Number Base Converter</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../diffChecker/" data-related-folder="diffChecker">Text Diff Checker</a>
+        <a class="related-chip" href="../regexTester/" data-related-folder="regexTester">Regex Tester</a>
+        <a class="related-chip" href="../numberBaseConverter/" data-related-folder="numberBaseConverter">Number Base Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"JSON 포맷터는 한 줄로 압축되어 읽기 어려운 JSON 데이터를 보기 좋게 들여쓰기 정렬하거나, 반대로 불필요한 공백을 제거해 압축(Minify)하고 문법 오류를 즉시 검증해 주는 개발자 도구입니다.","highlights":["가독성 정렬 (Format): 중첩된 객체와 배열을 2칸 또는 4칸 들여쓰기로 깔끔하게 정렬합니다.","한 줄 압축 (Minify): 환경 변수나 HTTP 요청 본문에 넣기 좋도록 공백과 줄바꿈을 모두 제거합니다.","문법 유효성 검사: 따옴표 누락, 괄호 불일치, 마지막 쉼표(Trailing Comma) 같은 JSON 문법 오류를 상태 바에 즉시 표시합니다.","편의 기능: 샘플 넣기, 결과 복사, 지우기 버튼으로 빠른 테스트가 가능합니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -103,7 +104,7 @@
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="./app.js"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>

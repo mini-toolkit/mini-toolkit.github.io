@@ -56,7 +56,7 @@
       <div id="case-status" class="status-bar" role="status"></div>
     </div>
     <!-- SEO-GUIDE-START -->
-    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="caseConverter" data-tool-tag="Text">
       <h2 id="tool-guide-title">About Text Case Converter</h2>
       <p class="tool-seo-summary">Transform English text and variable names across UPPERCASE, lowercase, Title Case, camelCase, snake_case, and kebab-case in one click.</p>
       <ul class="tool-seo-list">
@@ -65,13 +65,14 @@
         <li>One-click Copy button for fast editing of headings, CSS slugs, JSON keys, and database columns.</li>
       </ul>
       <a class="tool-guide-link" href="../blog/case-converter-guide/">Read the full Text Case Converter guide →</a>
-      <h3>Related Text &amp; Utility Tools</h3>
+      <h3 class="tool-related-title">Related Text &amp; Utility Tools</h3>
       <div class="related-links">
-        <a class="related-chip" href="../textCounter/">Word, Character &amp; Byte Counter</a>
-        <a class="related-chip" href="../markdownPreview/">Markdown Live Previewer</a>
-        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
-        <a class="related-chip" href="../timestampConverter/">Unix Timestamp Converter</a>
+        <a class="related-chip" href="../textCounter/" data-related-folder="textCounter">Word, Character &amp; Byte Counter</a>
+        <a class="related-chip" href="../markdownPreview/" data-related-folder="markdownPreview">Markdown Live Previewer</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestampConverter/" data-related-folder="timestampConverter">Unix Timestamp Converter</a>
       </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"영문 대소문자 & 케이스 변환기는 영어 문장이나 변수명, URL 슬러그를 UPPERCASE, lowercase, Title Case, camelCase, snake_case, kebab-case 6가지 스타일로 버튼 한 번에 변환해 주는 도구입니다.","highlights":["문서·제목 스타일: 전체 대문자(UPPERCASE), 소문자(lowercase), 단어 첫 글자 대문자(Title Case) 변환을 지원합니다.","개발자 네이밍 컨벤션: 변수명이나 DB 컬럼, URL 경로에 쓰는 camelCase, snake_case, kebab-case 변환을 지원합니다."]}}</script>
     </section>
     <!-- SEO-GUIDE-END -->
 
@@ -92,7 +93,7 @@
   </footer>
 
   <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n.js?v=20261213-2"></script>
   <script src="./app.js"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>
