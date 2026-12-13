@@ -2,14 +2,14 @@
 
 🌐 **Live Site:** https://mini-toolkit.github.io/
 
-A collection of **30 fast, privacy-friendly browser utilities** that run 100% locally in your browser using JavaScript — no server uploads required.
+A collection of **31 fast, privacy-friendly browser utilities** that run 100% locally in your browser using JavaScript — no server uploads required.
 
 ## Features
-- **30 Independent Web Tools**: Each tool has its own clean URL and works directly in the browser.
+- **31 Independent Web Tools**: Each tool has its own clean URL and works directly in the browser.
 - **9 Languages Supported**: English, 中文, हिन्दी, Español, Français, 日本語, Português, Deutsch, 한국어.
-- **Built-in Guides**: Usage guides for all 30 tools available in the Blog tab.
+- **Built-in Guides**: Usage guides for all 31 tools available in the Blog tab.
 
-## Tools Directory (30)
+## Tools Directory (31)
 
 | # | Tool | Korean | Category | Live URL |
 |---|---|---|---|---|
@@ -43,3 +43,4 @@ A collection of **30 fast, privacy-friendly browser utilities** that run 100% lo
 | 28 | Number Base Converter | 진법 변환기 (2·8·10·16진수) | Developer | [numberBaseConverter/](https://mini-toolkit.github.io/numberBaseConverter/) |
 | 29 | HTML Entity Encoder / Decoder | HTML 엔티티 인코더 / 디코더 | Encoding | [htmlEntityConverter/](https://mini-toolkit.github.io/htmlEntityConverter/) |
 | 30 | Aspect Ratio & Resolution Calculator | 화면 비율 & 해상도 계산기 | Design | [aspectRatioCalculator/](https://mini-toolkit.github.io/aspectRatioCalculator/) |
+| 31 | Web Table Copy Bookmarklet | 웹페이지 표 복사 북마클릿 | Productivity | [tableCopy/](https://mini-toolkit.github.io/tableCopy/) |

@@ -151,7 +151,8 @@ function main() {
   const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-  if (locs.length !== 62) errors.push(`sitemap.xml: expected 62 URLs, got ${locs.length}`);
+  const expectedUrls = 2 + tools.length + posts.length;
+  if (locs.length !== expectedUrls) errors.push(`sitemap.xml: expected ${expectedUrls} URLs, got ${locs.length}`);
   if (lastmods.some((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d))) errors.push("sitemap.xml: invalid lastmod format");
   for (const loc of locs) {
     if (!pageCanonicals.has(loc)) errors.push(`sitemap.xml: URL ${loc} does not match any page canonical`);

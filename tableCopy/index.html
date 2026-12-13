@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Table Copy Bookmarklet — Mini Toolkit</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/tableCopy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Web Table Copy Bookmarklet — Mini Toolkit" />
+  <meta property="og:description" content="Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/tableCopy/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Web Table Copy Bookmarklet — Mini Toolkit" />
+  <meta name="twitter:description" content="Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Web Table Copy Bookmarklet","alternateName":"웹페이지 표 복사 북마클릿","url":"https://mini-toolkit.github.io/tableCopy/","description":"Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Web Table Copy Bookmarklet","item":"https://mini-toolkit.github.io/tableCopy/"}]}</script>
+  <!-- /SEO Meta -->
+  <link rel="stylesheet" href="../shared/tool-common.css" />
+  <style>
+    .install-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--accent-soft);
+      border: 1px dashed #93c5fd;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .bookmarklet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+      cursor: grab;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .bookmarklet-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .install-guide {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .format-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .format-row .field-label {
+      margin-bottom: 0;
+    }
+
+    .tips-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tips-box h2,
+    .demo-panel h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .demo-panel h3 {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 18px 0 8px;
+    }
+
+    .tips-list {
+      margin: 8px 0 0 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .tips-list li {
+      margin-bottom: 6px;
+    }
+
+    details {
+      margin-top: 14px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    details textarea.code-area {
+      margin-top: 10px;
+    }
+
+    .demo-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.demo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+
+    table.demo-table th,
+    table.demo-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.demo-table th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+    }
+
+    .aria-table {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+
+    .aria-row {
+      display: table-row;
+    }
+
+    .aria-head,
+    .aria-cell {
+      display: table-cell;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .aria-head {
+      background: var(--surface-subtle);
+      font-weight: 600;
+    }
+
+    .paste-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 18px 0 8px;
+    }
+
+    .paste-head h3 {
+      margin: 0;
+    }
+  </style>
+</head>
+<body data-tool-id="table-copy">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
+    <div class="page-header">
+      <h1 class="page-title">Web Table Copy Bookmarklet</h1>
+      <p class="page-desc">Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click.</p>
+    </div>
+
+    <div class="panel">
+      <div class="install-box">
+        <a id="tc-bookmarklet-link" class="bookmarklet-btn" href="javascript:void(0)">Copy Table</a>
+        <div class="install-guide">
+          <strong data-tb-i18n="installLabel">How to install:</strong>
+          <span data-tb-i18n="installHint">Drag the blue button on the left to your browser's bookmarks bar (Ctrl+Shift+B / Cmd+Shift+B).</span>
+        </div>
+      </div>
+
+      <div class="format-row">
+        <label class="field-label" for="tc-format" data-tb-i18n="formatLabel">Copy Format</label>
+        <select id="tc-format" class="select-input">
+          <option value="both" data-tb-i18n="fmtBoth">TSV + HTML (Excel / Sheets / Notion)</option>
+          <option value="tsv" data-tb-i18n="fmtTsv">TSV (Plain Text)</option>
+          <option value="csv" data-tb-i18n="fmtCsv">CSV (Comma-Separated)</option>
+          <option value="md" data-tb-i18n="fmtMd">Markdown Table</option>
+        </select>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:0;">
+        <button class="btn btn-primary" id="tc-test-btn" type="button" data-tb-i18n="btnTest">Test on This Page Now</button>
+        <button class="btn" id="tc-copy-btn" type="button" data-tb-i18n="btnCopyCode">Copy Bookmarklet Code</button>
+      </div>
+
+      <div id="tc-status" class="status-bar" role="status"></div>
+
+      <details id="tc-code-details">
+        <summary data-tb-i18n="codeSummary">View bookmarklet code for manual setup (when drag fails)</summary>
+        <textarea id="tc-code" class="code-area" style="min-height:110px;" readonly aria-label="Bookmarklet code"></textarea>
+      </details>
+
+      <div class="tips-box">
+        <h2 data-tb-i18n="tipsTitle">Tips &amp; Notes</h2>
+        <ul class="tips-list">
+          <li data-tb-i18n="tip1">Click the bookmarklet to enter selection mode; hovering over any table highlights it with a blue border and row × column badge.</li>
+          <li data-tb-i18n="tip2">Click any cell inside a table to copy it to your clipboard immediately. Press ESC or click the bookmarklet again to exit.</li>
+          <li data-tb-i18n="tip3">Default mode saves both text/plain (tab-separated TSV) and text/html so pasting (Ctrl+V) adapts to Excel, Google Sheets, Notion, Word, or plain text editors.</li>
+          <li data-tb-i18n="tip4">Due to browser security rules, pages with strict Content-Security-Policy (CSP) headers or cross-origin &lt;iframe&gt; tables may block bookmarklets.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="panel demo-panel" style="margin-top:20px;" aria-labelledby="tc-demo-title">
+      <h2 id="tc-demo-title" data-tb-i18n="demoTitle">Live Demo Tables</h2>
+      <p class="page-desc" data-tb-i18n="demoDesc">Click "Test on This Page Now" above, then click any table below to copy it.</p>
+
+      <h3 data-tb-i18n="demo1Title">1. Standard Table (Commas, Quotes &amp; Line Breaks)</h3>
+      <div class="demo-table-wrap">
+        <table class="demo-table" id="tc-demo-1">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Description</th>
+              <th>Price (USD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mechanical Keyboard</td>
+              <td>Silent red switches, wireless</td>
+              <td>$149.00</td>
+            </tr>
+            <tr>
+              <td>Monitor Arm "Pro"</td>
+              <td>Supports up to 34-inch<br>Includes cable organizer</td>
+              <td>$89.50</td>
+            </tr>
+            <tr>
+              <td>Laptop Stand</td>
+              <td>Aluminum alloy / angle adjustable</td>
+              <td>$32.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 data-tb-i18n="demo2Title">2. Merged Cells (colspan / rowspan)</h3>
+      <div class="demo-table-wrap">
+        <table class="demo-table" id="tc-demo-2">
+          <thead>
+            <tr>
+              <th rowspan="2">Region</th>
+              <th colspan="2">H1 Revenue ($M)</th>
+              <th rowspan="2">Notes</th>
+            </tr>
+            <tr>
+              <th>Q1</th>
+              <th>Q2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2">North America</td>
+              <td>120</td>
+              <td>145</td>
+              <td>NYC HQ</td>
+            </tr>
+            <tr>
+              <td>98</td>
+              <td>110</td>
+              <td>SF Branch</td>
+            </tr>
+            <tr>
+              <td>Europe</td>
+              <td>76</td>
+              <td>84</td>
+              <td>London Hub</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 data-tb-i18n="demo3Title">3. Modern ARIA Table (div + role="table")</h3>
+      <div class="demo-table-wrap">
+        <div class="aria-table" id="tc-demo-3" role="table" aria-label="ARIA Demo Table">
+          <div class="aria-row" role="row">
+            <div class="aria-head" role="columnheader">Name</div>
+            <div class="aria-head" role="columnheader">Team</div>
+            <div class="aria-head" role="columnheader">Status</div>
+          </div>
+          <div class="aria-row" role="row">
+            <div class="aria-cell" role="cell">Alice Kim</div>
+            <div class="aria-cell" role="cell">Data Analytics</div>
+            <div class="aria-cell" role="cell">Active</div>
+          </div>
+          <div class="aria-row" role="row">
+            <div class="aria-cell" role="cell">David Park</div>
+            <div class="aria-cell" role="cell">Platform Eng</div>
+            <div class="aria-cell" role="cell">On Leave</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paste-head">
+        <h3 data-tb-i18n="pasteTitle">Paste Test Area</h3>
+        <button class="btn" id="tc-paste-clear" type="button" data-tb-i18n="clearBtn">Clear</button>
+      </div>
+      <textarea id="tc-paste-area" class="code-area" style="min-height:110px;" data-tb-placeholder="pastePlaceholder" placeholder="After clicking a table, press Ctrl+V (or Cmd+V) here to inspect the pasted text..." aria-label="Paste test area"></textarea>
+    </section>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title">
+      <h2 id="tool-guide-title">About Web Table Copy Bookmarklet</h2>
+      <p class="tool-seo-summary">Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies it directly to your clipboard as TSV + HTML, CSV, or Markdown.</p>
+      <ul class="tool-seo-list">
+        <li>Interactive hover picker with live row × column badge highlights standard &lt;table&gt; elements and ARIA role=&quot;table&quot;/&quot;grid&quot;/&quot;treegrid&quot; structures.</li>
+        <li>Accurately preserves colspan, rowspan (including rowspan=&quot;0&quot;), and embedded form controls (inputs, checkboxes, selects) while filtering nested tables.</li>
+        <li>Copies dual TSV + HTML MIME types for seamless pasting into Excel, Google Sheets, Notion, or Word, with optional CSV and Markdown output.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/table-copy-guide/">Read the full Web Table Copy Bookmarklet guide →</a>
+      <h3>Related Productivity &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../pomodoroTimer/">Pomodoro Focus Timer</a>
+        <a class="related-chip" href="../stopwatchTimer/">Stopwatch &amp; Countdown Timer</a>
+        <a class="related-chip" href="../timezoneConverter/">World Timezone Converter</a>
+        <a class="related-chip" href="../jsonFormatter/">JSON Formatter &amp; Validator</a>
+      </div>
+    </section>
+    <!-- SEO-GUIDE-END -->
+
+    <section class="panel comments-card" aria-labelledby="comments-title">
+      <div class="comments-header">
+        <h2 id="comments-title" data-i18n="comments.title">Comments</h2>
+        <p data-i18n="comments.desc">Share feedback, bug reports, or feature requests.</p>
+      </div>
+      <div id="comments" data-tool-id="table-copy"></div>
+      <div id="comments-setup" class="comments-setup" hidden></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../shared/tools-registry.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="./app.js"></script>
+  <script type="module" src="../barcodeGen/comments.js"></script>
+</body>
+</html>

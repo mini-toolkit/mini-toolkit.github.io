@@ -28,7 +28,8 @@ export const POST_SLUGS = {
   timezoneConverter: "timezone-converter-guide",
   numberBaseConverter: "number-base-converter-guide",
   htmlEntityConverter: "html-entity-converter-guide",
-  aspectRatioCalculator: "aspect-ratio-calculator-guide"
+  aspectRatioCalculator: "aspect-ratio-calculator-guide",
+  tableCopy: "table-copy-guide"
 };
 
 export const GUIDES_CONTENT = {
@@ -2001,5 +2002,76 @@ All ratio math executes immediately inside your browser.`,
 ## 보안 및 로컬 처리
 
 모든 계산은 브라우저 내부에서 즉시 실행됩니다.`
+  },
+
+  tableCopy: {
+    toolSummary: "Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies it directly to your clipboard as TSV + HTML, CSV, or Markdown.",
+    highlights: [
+      "Interactive hover picker with live row × column badge highlights standard <table> elements and ARIA role=\"table\"/\"grid\"/\"treegrid\" structures.",
+      "Accurately preserves colspan, rowspan (including rowspan=\"0\"), and embedded form controls (inputs, checkboxes, selects) while filtering nested tables.",
+      "Copies dual TSV + HTML MIME types for seamless pasting into Excel, Google Sheets, Notion, or Word, with optional CSV and Markdown output."
+    ],
+    en: `# Web Table Copy Bookmarklet Guide
+
+## Overview
+
+The **[Web Table Copy Bookmarklet](./tableCopy/)** lets you extract tables from almost any webpage without installing browser extensions. Drag the generated bookmarklet button onto your bookmarks bar once, then click it whenever you need to grab structured tabular data from documentation, dashboards, wikis, or reports.
+
+## Supported Table Types & Clipboard Formats
+
+- **HTML & Modern ARIA Grids**: Recognizes native \`<table>\` markup as well as accessible \`role="table"\`, \`role="grid"\`, and \`role="treegrid"\` layouts built with \`<div>\` elements.
+- **Merged Cells & Form Controls**: Expands \`colspan\`, \`rowspan\`, and \`rowspan="0"\` placeholders cleanly into rectangular grids, and reads values from nested \`<input>\`, \`<textarea>\`, \`<select>\`, and checkbox controls.
+- **TSV + HTML Dual Clipboard (Default)**: Writes both \`text/plain\` (tab-separated values) and \`text/html\` (\`<table>\` markup) simultaneously so spreadsheets (Excel, Google Sheets) and rich editors (Notion, Word) format columns cleanly while plain text editors receive clean TSV.
+- **CSV & Markdown Presets**: Switch the format selector before dragging or copying the bookmarklet code to generate a dedicated CSV or Markdown table bookmarklet.
+
+## How to Install & Use
+
+1. Open the **[Web Table Copy Bookmarklet](./tableCopy/)** page and choose your preferred **Copy Format**.
+2. Drag the blue **Copy Table** button onto your browser bookmarks bar (press \`Ctrl+Shift+B\` on Windows/Linux or \`Cmd+Shift+B\` on macOS to reveal it), or expand the manual code box to paste the \`javascript:\` URL into a new bookmark.
+3. Navigate to any webpage containing a table and click the saved bookmark.
+4. Hover over the target table to verify the blue outline and row × column badge, then click any cell inside it to copy immediately. Press \`ESC\` or click the bookmark again to cancel selection mode.
+
+## Frequently Asked Questions
+
+### Why does pasting into Excel and Notepad produce different layouts?
+
+In the default **TSV + HTML** mode, the bookmarklet places two representations on the system clipboard at the same time. Spreadsheets and rich-text apps consume \`text/html\` to preserve table cells, while code editors and terminals fall back to \`text/plain\` TSV.
+
+### When might the bookmarklet fail on an external website?
+
+Pages that enforce a strict \`Content-Security-Policy\` (\`script-src\` blocking inline bookmarklets) or tables embedded inside a cross-origin \`<iframe>\` prevent injected scripts from accessing their DOM for browser security reasons.
+
+## Privacy & Local Execution
+
+Everything runs inside your active browser tab using native DOM and Clipboard APIs—no external network requests, tracking pixels, or server relays are ever involved.`,
+    ko: `# 웹페이지 표 복사 북마클릿 사용 가이드
+
+## 개요
+
+**[웹페이지 표 복사 북마클릿](./tableCopy/)**은 별도의 브라우저 확장 프로그램을 설치하지 않고도 웹페이지의 표를 클릭 한 번으로 클립보드에 복사할 수 있는 경량 도구입니다. 한 번만 북마크 바에 등록해 두면 위키, 관리자 대시보드, 문서, 쇼핑몰 상세 페이지 등의 표를 즉시 복사해 엑셀·구글 시트·노션에 붙여넣을 수 있습니다.
+
+## 지원 표 구조 및 복사 형식
+
+- **표준 HTML 표 & ARIA 그리드**: 일반 \`<table>\`은 물론 모던 웹 프레임워크에서 \`<div>\`로 만든 \`role="table"\`, \`role="grid"\`, \`role="treegrid"\` 구조까지 인식합니다.
+- **셀 병합 및 입력 컨트롤 추출**: \`colspan\`, \`rowspan\`, \`rowspan="0"\` 병합 구조를 사각형 격자로 정확히 펼쳐주며, 셀 안의 \`<input>\`, \`<textarea>\`, \`<select>\`, 체크박스 값까지 함께 읽어옵니다.
+- **TSV + HTML 동시 저장 (기본값)**: 클립보드에 \`text/plain\`(탭 구분 TSV)과 \`text/html\`(HTML 표)을 함께 저장하여 엑셀·구글 시트·노션에서는 서식 있는 표로, 메모장·에디터에서는 깔끔한 TSV로 붙여넣어집니다.
+- **CSV / Markdown 전용 프리셋**: 상단 **복사 형식**에서 CSV 또는 Markdown 표를 선택해 용도에 맞는 북마클릿을 생성할 수 있습니다.
+
+## 설치 및 사용 방법
+
+1. **[웹페이지 표 복사 북마클릿](./tableCopy/)** 페이지에서 원하는 **복사 형식**을 선택합니다.
+2. 파란 **표 복사** 버튼을 브라우저 북마크 바(\`Ctrl+Shift+B\` / \`Cmd+Shift+B\`)로 드래그합니다. 드래그가 어렵다면 **수동 등록용 북마클릿 코드 보기**를 열어 \`javascript:\` URL을 복사해 새 북마크 URL에 붙여넣으세요.
+3. 표를 복사하고 싶은 웹페이지에서 저장한 북마크를 클릭합니다.
+4. 표 위에 마우스를 올리면 파란 테두리와 **행 × 열** 크기가 표시됩니다. 아무 셀이나 클릭하면 즉시 복사되며, \`ESC\`를 누르거나 북마클릿을 한 번 더 누르면 종료됩니다.
+
+## 자주 묻는 질문
+
+### 일부 사이트에서 북마클릿이 동작하지 않는 이유는 무엇인가요?
+
+보안 정책(CSP, Content-Security-Policy)이 매우 엄격한 사이트나 다른 도메인(cross-origin)의 \`<iframe>\` 내부에 있는 표는 브라우저 보안 정책상 북마클릿 스크립트 접근이 제한됩니다.
+
+## 보안 및 로컬 처리
+
+생성된 북마클릿과 데모 페이지는 100% 브라우저 내부 DOM 및 클립보드 API로만 동작하며 외부 서버로 데이터를 전송하지 않습니다.`
   }
 };

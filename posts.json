@@ -1618,5 +1618,59 @@
         "content": "# Seitenverhältnis-Rechner\n\n## Überblick\n\nBerechnen Sie proportionale Breiten/Höhen und Seitenverhältnisse.\n\n## Anleitung\n\n1. Öffnen Sie **[Seitenverhältnis-Rechner](./aspectRatioCalculator/)** im Tool-Dashboard.\n2. Geben Sie Ihre Daten ein oder wählen Sie eine Datei direkt im Browser.\n3. Passen Sie bei Bedarf Optionen an und kopieren oder laden Sie das Ergebnis herunter.\n\n## Datenschutz & Tempo\n\nDie gesamte Verarbeitung läuft zu 100 % lokal per JavaScript in Ihrem Browser."
       }
     }
+  },
+  {
+    "id": "guide-table-copy",
+    "slug": "table-copy-guide",
+    "date": "2026-12-13",
+    "tag": "Productivity",
+    "folder": "tableCopy",
+    "i18n": {
+      "en": {
+        "title": "Web Table Copy Bookmarklet",
+        "summary": "Install a zero-extension bookmarklet that highlights any HTML or ARIA table on a webpage and copies it directly to your clipboard as TSV + HTML, CSV, or Markdown.",
+        "content": "# Web Table Copy Bookmarklet Guide\n\n## Overview\n\nThe **[Web Table Copy Bookmarklet](./tableCopy/)** lets you extract tables from almost any webpage without installing browser extensions. Drag the generated bookmarklet button onto your bookmarks bar once, then click it whenever you need to grab structured tabular data from documentation, dashboards, wikis, or reports.\n\n## Supported Table Types & Clipboard Formats\n\n- **HTML & Modern ARIA Grids**: Recognizes native `<table>` markup as well as accessible `role=\"table\"`, `role=\"grid\"`, and `role=\"treegrid\"` layouts built with `<div>` elements.\n- **Merged Cells & Form Controls**: Expands `colspan`, `rowspan`, and `rowspan=\"0\"` placeholders cleanly into rectangular grids, and reads values from nested `<input>`, `<textarea>`, `<select>`, and checkbox controls.\n- **TSV + HTML Dual Clipboard (Default)**: Writes both `text/plain` (tab-separated values) and `text/html` (`<table>` markup) simultaneously so spreadsheets (Excel, Google Sheets) and rich editors (Notion, Word) format columns cleanly while plain text editors receive clean TSV.\n- **CSV & Markdown Presets**: Switch the format selector before dragging or copying the bookmarklet code to generate a dedicated CSV or Markdown table bookmarklet.\n\n## How to Install & Use\n\n1. Open the **[Web Table Copy Bookmarklet](./tableCopy/)** page and choose your preferred **Copy Format**.\n2. Drag the blue **Copy Table** button onto your browser bookmarks bar (press `Ctrl+Shift+B` on Windows/Linux or `Cmd+Shift+B` on macOS to reveal it), or expand the manual code box to paste the `javascript:` URL into a new bookmark.\n3. Navigate to any webpage containing a table and click the saved bookmark.\n4. Hover over the target table to verify the blue outline and row × column badge, then click any cell inside it to copy immediately. Press `ESC` or click the bookmark again to cancel selection mode.\n\n## Frequently Asked Questions\n\n### Why does pasting into Excel and Notepad produce different layouts?\n\nIn the default **TSV + HTML** mode, the bookmarklet places two representations on the system clipboard at the same time. Spreadsheets and rich-text apps consume `text/html` to preserve table cells, while code editors and terminals fall back to `text/plain` TSV.\n\n### When might the bookmarklet fail on an external website?\n\nPages that enforce a strict `Content-Security-Policy` (`script-src` blocking inline bookmarklets) or tables embedded inside a cross-origin `<iframe>` prevent injected scripts from accessing their DOM for browser security reasons.\n\n## Privacy & Local Execution\n\nEverything runs inside your active browser tab using native DOM and Clipboard APIs—no external network requests, tracking pixels, or server relays are ever involved."
+      },
+      "zh": {
+        "title": "网页表格复制小书签",
+        "summary": "一键将网页中的 HTML 或 ARIA 表格复制为 TSV + HTML、CSV 或 Markdown 格式。",
+        "content": "# 网页表格复制小书签\n\n## 工具简介\n\n一键将网页中的 HTML 或 ARIA 表格复制为 TSV + HTML、CSV 或 Markdown 格式。\n\n## 使用方法\n\n1. 在工具导航中打开 **[网页表格复制小书签](./tableCopy/)**。\n2. 将蓝色按钮拖到书签栏或复制代码手动保存为书签。\n3. 在任意网页点击该书签并点击目标表格即可复制到剪贴板。\n\n## 隐私与速度\n\n所有逻辑均在浏览器本地执行，不会上传任何网页数据。"
+      },
+      "hi": {
+        "title": "वेब टेबल कॉपी बुकमार्कलेट",
+        "summary": "एक क्लिक में किसी भी HTML या ARIA वेब टेबल को TSV + HTML, CSV या Markdown के रूप में कॉपी करें।",
+        "content": "# वेब टेबल कॉपी बुकमार्कलेट\n\n## परिचय\n\nएक क्लिक में किसी भी HTML या ARIA वेब टेबल को TSV + HTML, CSV या Markdown के रूप में कॉपी करें।\n\n## उपयोग कैसे करें\n\n1. टूल्स डैशबोर्ड से **[वेब टेबल कॉपी बुकमार्कलेट](./tableCopy/)** खोलें।\n2. नीले बटन को बुकमार्क बार में ड्रैग करें या कोड कॉपी करें।\n3. किसी भी पेज पर बुकमार्क पर क्लिक करें और टेबल चुनें।\n\n## गोपनीयता और गति\n\nसभी प्रक्रियाएं 100% आपके ब्राउज़र में लोकल रूप से चलती हैं।"
+      },
+      "es": {
+        "title": "Bookmarklet Copiar Tablas Web",
+        "summary": "Copia cualquier tabla web HTML o ARIA al portapapeles como TSV + HTML, CSV o Markdown en un clic.",
+        "content": "# Bookmarklet Copiar Tablas Web\n\n## Descripción\n\nCopia cualquier tabla web HTML o ARIA al portapapeles como TSV + HTML, CSV o Markdown en un clic.\n\n## Cómo usar\n\n1. Abre **[Bookmarklet Copiar Tablas Web](./tableCopy/)** desde el panel de herramientas.\n2. Arrastra el botón azul a tu barra de marcadores o copia el código.\n3. Haz clic en el marcador sobre cualquier página y selecciona la tabla.\n\n## Privacidad y Velocidad\n\nTodo el procesamiento se realiza 100% de forma local en tu navegador."
+      },
+      "fr": {
+        "title": "Bookmarklet Copier Tableau Web",
+        "summary": "Copiez tout tableau HTML ou ARIA en un clic au format TSV + HTML, CSV ou Markdown.",
+        "content": "# Bookmarklet Copier Tableau Web\n\n## Présentation\n\nCopiez tout tableau HTML ou ARIA en un clic au format TSV + HTML, CSV ou Markdown.\n\n## Mode d'emploi\n\n1. Ouvrez **[Bookmarklet Copier Tableau Web](./tableCopy/)** depuis le tableau des outils.\n2. Glissez le bouton bleu dans votre barre de favoris ou copiez le code.\n3. Cliquez sur le favori sur n'importe quelle page puis sur un tableau.\n\n## Confidentialité et Rapidité\n\nTout le traitement s'effectue 100% localement dans votre navigateur."
+      },
+      "ko": {
+        "title": "웹페이지 표 복사 북마클릿",
+        "summary": "클릭 한 번으로 웹페이지의 HTML·ARIA 표를 클립보드(TSV + HTML, CSV, Markdown)에 복사합니다.",
+        "content": "# 웹페이지 표 복사 북마클릿 사용 가이드\n\n## 개요\n\n**[웹페이지 표 복사 북마클릿](./tableCopy/)**은 별도의 브라우저 확장 프로그램을 설치하지 않고도 웹페이지의 표를 클릭 한 번으로 클립보드에 복사할 수 있는 경량 도구입니다. 한 번만 북마크 바에 등록해 두면 위키, 관리자 대시보드, 문서, 쇼핑몰 상세 페이지 등의 표를 즉시 복사해 엑셀·구글 시트·노션에 붙여넣을 수 있습니다.\n\n## 지원 표 구조 및 복사 형식\n\n- **표준 HTML 표 & ARIA 그리드**: 일반 `<table>`은 물론 모던 웹 프레임워크에서 `<div>`로 만든 `role=\"table\"`, `role=\"grid\"`, `role=\"treegrid\"` 구조까지 인식합니다.\n- **셀 병합 및 입력 컨트롤 추출**: `colspan`, `rowspan`, `rowspan=\"0\"` 병합 구조를 사각형 격자로 정확히 펼쳐주며, 셀 안의 `<input>`, `<textarea>`, `<select>`, 체크박스 값까지 함께 읽어옵니다.\n- **TSV + HTML 동시 저장 (기본값)**: 클립보드에 `text/plain`(탭 구분 TSV)과 `text/html`(HTML 표)을 함께 저장하여 엑셀·구글 시트·노션에서는 서식 있는 표로, 메모장·에디터에서는 깔끔한 TSV로 붙여넣어집니다.\n- **CSV / Markdown 전용 프리셋**: 상단 **복사 형식**에서 CSV 또는 Markdown 표를 선택해 용도에 맞는 북마클릿을 생성할 수 있습니다.\n\n## 설치 및 사용 방법\n\n1. **[웹페이지 표 복사 북마클릿](./tableCopy/)** 페이지에서 원하는 **복사 형식**을 선택합니다.\n2. 파란 **표 복사** 버튼을 브라우저 북마크 바(`Ctrl+Shift+B` / `Cmd+Shift+B`)로 드래그합니다. 드래그가 어렵다면 **수동 등록용 북마클릿 코드 보기**를 열어 `javascript:` URL을 복사해 새 북마크 URL에 붙여넣으세요.\n3. 표를 복사하고 싶은 웹페이지에서 저장한 북마크를 클릭합니다.\n4. 표 위에 마우스를 올리면 파란 테두리와 **행 × 열** 크기가 표시됩니다. 아무 셀이나 클릭하면 즉시 복사되며, `ESC`를 누르거나 북마클릿을 한 번 더 누르면 종료됩니다.\n\n## 자주 묻는 질문\n\n### 일부 사이트에서 북마클릿이 동작하지 않는 이유는 무엇인가요?\n\n보안 정책(CSP, Content-Security-Policy)이 매우 엄격한 사이트나 다른 도메인(cross-origin)의 `<iframe>` 내부에 있는 표는 브라우저 보안 정책상 북마클릿 스크립트 접근이 제한됩니다.\n\n## 보안 및 로컬 처리\n\n생성된 북마클릿과 데모 페이지는 100% 브라우저 내부 DOM 및 클립보드 API로만 동작하며 외부 서버로 데이터를 전송하지 않습니다."
+      },
+      "ja": {
+        "title": "Web表コピー ブックマークレット",
+        "summary": "WebページのHTML・ARIAテーブルをワンクリックでTSV + HTML、CSV、Markdown形式でコピーします。",
+        "content": "# Web表コピー ブックマークレット\n\n## 概要\n\nWebページのHTML・ARIAテーブルをワンクリックでTSV + HTML、CSV、Markdown形式でコピーします。\n\n## 使い方\n\n1. ツール一覧から **[Web表コピー ブックマークレット](./tableCopy/)** を開きます。\n2. 青いボタンをブックマークバーへドラッグするか、コードをコピーして登録します。\n3. 任意のページでブックマークをクリックし、表を選択してコピーします。\n\n## プライバシーと速度\n\nすべての処理はブラウザ内で完結するため安全です。"
+      },
+      "pt": {
+        "title": "Bookmarklet Copiar Tabela Web",
+        "summary": "Copie qualquer tabela web HTML ou ARIA para a área de transferência como TSV + HTML, CSV ou Markdown.",
+        "content": "# Bookmarklet Copiar Tabela Web\n\n## Visão Geral\n\nCopie qualquer tabela web HTML ou ARIA para a área de transferência como TSV + HTML, CSV ou Markdown.\n\n## Como Usar\n\n1. Abra **[Bookmarklet Copiar Tabela Web](./tableCopy/)** no painel de ferramentas.\n2. Arraste o botão azul para a barra de favoritos ou copie o código.\n3. Clique no favorito em qualquer página e escolha a tabela.\n\n## Privacidade e Velocidade\n\nTodo o processamento ocorre 100% localmente no seu navegador."
+      },
+      "de": {
+        "title": "Web-Tabellen-Kopier-Bookmarklet",
+        "summary": "Kopieren Sie beliebige HTML- oder ARIA-Webtabellen mit einem Klick als TSV + HTML, CSV oder Markdown.",
+        "content": "# Web-Tabellen-Kopier-Bookmarklet\n\n## Überblick\n\nKopieren Sie beliebige HTML- oder ARIA-Webtabellen mit einem Klick als TSV + HTML, CSV oder Markdown.\n\n## Anleitung\n\n1. Öffnen Sie **[Web-Tabellen-Kopier-Bookmarklet](./tableCopy/)** im Tool-Dashboard.\n2. Ziehen Sie den blauen Button in die Lesezeichenleiste oder kopieren Sie den Code.\n3. Klicken Sie auf das Lesezeichen und wählen Sie eine Tabelle aus.\n\n## Datenschutz & Tempo\n\nDie gesamte Verarbeitung läuft zu 100 % lokal in Ihrem Browser."
+      }
+    }
   }
 ]

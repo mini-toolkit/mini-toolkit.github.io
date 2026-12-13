@@ -189,8 +189,8 @@ function buildHomeHtml(tools, posts) {
     slugMap[p.slug] = p.slug;
   }
 
-  const homeTitle = "Mini Toolkit — 30 Free Online Web Utilities &amp; Guides";
-  const homeDesc = "30 free browser-based web utilities including Barcode & QR Generator, Image to PDF, JSON Formatter, Base64, Unit & Finance Calculators — fast and local.";
+  const homeTitle = `Mini Toolkit — ${tools.length} Free Online Web Utilities &amp; Guides`;
+  const homeDesc = `${tools.length} free browser-based web utilities including Barcode & QR Generator, Image to PDF, JSON Formatter, Base64, Unit & Finance Calculators — fast and local.`;
 
   const websiteSchema = {
     "@context": "https://schema.org",
@@ -275,10 +275,10 @@ function buildHomeHtml(tools, posts) {
     <section class="view" id="tools-view">
       <div class="page-header">
         <h1 class="page-title" data-i18n="dash.title">Tools Dashboard</h1>
-        <p class="page-desc" data-i18n="dash.intro">30 free, fast web utilities that run 100% locally in your browser — no sign-up or server uploads.</p>
+        <p class="page-desc" data-i18n="dash.intro">${tools.length} free, fast web utilities that run 100% locally in your browser — no sign-up or server uploads.</p>
       </div>
       <div class="dash-controls">
-        <input id="dash-search" class="dash-search" type="search" value="" placeholder="Search 30 tools..." data-i18n-placeholder="dash.search" aria-label="Search 30 tools" />
+        <input id="dash-search" class="dash-search" type="search" value="" placeholder="Search ${tools.length} tools..." data-i18n-placeholder="dash.search" aria-label="Search ${tools.length} tools" />
         <div class="cat-pills" id="cat-pills">
 ${pillsHtml}
         </div>
@@ -291,7 +291,7 @@ ${cardsHtml}
     <section class="home-guides" id="home-guides" aria-labelledby="home-guides-title">
       <div class="home-guides-head">
         <h2 id="home-guides-title" data-i18n="dash.guidesTitle">Tool Usage Guides</h2>
-        <a class="home-guides-all" href="./blog/" data-i18n="dash.guidesAll">View all 30 guides →</a>
+        <a class="home-guides-all" href="./blog/" data-i18n="dash.guidesAll">View all ${tools.length} guides →</a>
       </div>
       <div class="home-guides-grid" id="home-guides-grid">
 ${guidesHtml}
@@ -425,7 +425,7 @@ ${guidesHtml}
 
       function renderToolsDashboard() {
         const lang = i18n.getLang();
-        document.title = "Mini Toolkit — 30 Free Online Web Utilities & Guides";
+        document.title = "Mini Toolkit — ${tools.length} Free Online Web Utilities & Guides";
 
         if (!isHydrated && document.getElementById("tools-grid")) {
           bindStaticControls();
@@ -523,7 +523,7 @@ function buildBlogIndex(tools, posts) {
   fs.mkdirSync(blogDir, { recursive: true });
 
   const title = "Blog &amp; Tool Guides — Mini Toolkit";
-  const desc = "Step-by-step usage guides, format tips, and FAQs for all 30 browser-based utilities on Mini Toolkit.";
+  const desc = `Step-by-step usage guides, format tips, and FAQs for all ${tools.length} browser-based utilities on Mini Toolkit.`;
   const canonical = `${SITE_URL}/blog/`;
   const categories = ["ALL", ...Array.from(new Set(posts.map((p) => p.tag || "Guide")))];
 
@@ -1073,7 +1073,7 @@ function updateCoupangRobotsMeta() {
   }
 }
 
-function build404Html() {
+function build404Html(tools) {
   const out = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1100,9 +1100,9 @@ function build404Html() {
   <main class="container">
     <section class="panel" style="text-align:center;padding:42px 24px;">
       <h1 class="page-title">404 — Page Not Found</h1>
-      <p class="page-desc" style="margin:10px auto 22px;max-width:480px;">The page or tool URL you requested could not be found. Browse all 30 utilities or read our usage guides below.</p>
+      <p class="page-desc" style="margin:10px auto 22px;max-width:480px;">The page or tool URL you requested could not be found. Browse all ${tools.length} utilities or read our usage guides below.</p>
       <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-        <a class="btn btn-primary" href="/" style="text-decoration:none;">Browse All 30 Tools</a>
+        <a class="btn btn-primary" href="/" style="text-decoration:none;">Browse All ${tools.length} Tools</a>
         <a class="btn" href="/blog/" style="text-decoration:none;">Read Tool Guides</a>
       </div>
     </section>
@@ -1176,7 +1176,7 @@ function main() {
   buildBlogPostPages(tools, posts);
   enhanceToolPages(tools, posts);
   updateCoupangRobotsMeta();
-  build404Html();
+  build404Html(tools);
   const urlCount = buildSitemapXml(tools, posts);
   console.log(`SEO static build complete: ${tools.length} tools, ${posts.length} blog posts, ${urlCount} sitemap URLs.`);
 }

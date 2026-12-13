@@ -1318,5 +1318,49 @@ window.MINI_TOOLKIT_TOOLS = [
         "desc": "Berechnen Sie proportionale Breiten/Höhen und Seitenverhältnisse."
       }
     }
+  },
+  {
+    "id": "table-copy",
+    "folder": "tableCopy",
+    "icon": "TBL",
+    "tag": "Productivity",
+    "i18n": {
+      "en": {
+        "name": "Web Table Copy Bookmarklet",
+        "desc": "Copy any HTML or ARIA web table to clipboard as TSV + HTML, CSV, or Markdown with a single click."
+      },
+      "zh": {
+        "name": "网页表格复制小书签",
+        "desc": "一键将网页中的 HTML 或 ARIA 表格复制为 TSV + HTML、CSV 或 Markdown 格式。"
+      },
+      "hi": {
+        "name": "वेब टेबल कॉपी बुकमार्कलेट",
+        "desc": "एक क्लिक में किसी भी HTML या ARIA वेब टेबल को TSV + HTML, CSV या Markdown के रूप में कॉपी करें।"
+      },
+      "es": {
+        "name": "Bookmarklet Copiar Tablas Web",
+        "desc": "Copia cualquier tabla web HTML o ARIA al portapapeles como TSV + HTML, CSV o Markdown en un clic."
+      },
+      "fr": {
+        "name": "Bookmarklet Copier Tableau Web",
+        "desc": "Copiez tout tableau HTML ou ARIA en un clic au format TSV + HTML, CSV ou Markdown."
+      },
+      "ko": {
+        "name": "웹페이지 표 복사 북마클릿",
+        "desc": "클릭 한 번으로 웹페이지의 HTML·ARIA 표를 클립보드(TSV + HTML, CSV, Markdown)에 복사합니다."
+      },
+      "ja": {
+        "name": "Web表コピー ブックマークレット",
+        "desc": "WebページのHTML・ARIAテーブルをワンクリックでTSV + HTML、CSV、Markdown形式でコピーします。"
+      },
+      "pt": {
+        "name": "Bookmarklet Copiar Tabela Web",
+        "desc": "Copie qualquer tabela web HTML ou ARIA para a área de transferência como TSV + HTML, CSV ou Markdown."
+      },
+      "de": {
+        "name": "Web-Tabellen-Kopier-Bookmarklet",
+        "desc": "Kopieren Sie beliebige HTML- oder ARIA-Webtabellen mit einem Klick als TSV + HTML, CSV oder Markdown."
+      }
+    }
   }
 ];
