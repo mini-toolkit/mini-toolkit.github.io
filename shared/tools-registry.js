@@ -1,5 +1,49 @@
 window.MINI_TOOLKIT_TOOLS = [
   {
+    "id": "stock-average-calculator",
+    "folder": "stockAverageCalculator",
+    "icon": "AVG",
+    "tag": "Calculator",
+    "i18n": {
+      "en": {
+        "name": "Stock Average & Target Price Calculator",
+        "desc": "Calculate new average buy price after averaging down, break-even price, expected ROI, and shares needed for a target average."
+      },
+      "zh": {
+        "name": "股票补仓平摊成本计算器",
+        "desc": "计算多次加仓或补仓后的平均买入单价、保本价、预期收益率，并支持反推达到目标均价所需的买入股数。"
+      },
+      "hi": {
+        "name": "स्टॉक एवरेज और टारगेट प्राइस कैलकुलेटर",
+        "desc": "अतिरिक्त शेयर खरीदने के बाद नया औसत मूल्य, ब्रेक-ईवन प्राइस, संभावित लाभ और लक्ष्य औसत के लिए आवश्यक शेयरों की गणना करें।"
+      },
+      "es": {
+        "name": "Calculadora de Precio Promedio de Acciones",
+        "desc": "Calcula el nuevo precio promedio al promediar a la baja, el punto de equilibrio, el rendimiento esperado y las acciones necesarias."
+      },
+      "fr": {
+        "name": "Calculateur de Prix Moyen d'Action",
+        "desc": "Calculez votre nouveau prix de revient moyen après renforcement, seuil de rentabilité, gain estimé et titres nécessaires."
+      },
+      "ko": {
+        "name": "주식 물타기·평단가 계산기",
+        "desc": "추가 매수(물타기·불타기) 후 새로운 평균 단가, 목표 매도가 기준 예상 수익률, 목표 평단가 달성에 필요한 수량을 즉시 계산합니다."
+      },
+      "ja": {
+        "name": "株式ナンピン・平均取得単価計算機",
+        "desc": "買い増し（ナンピン）後の平均取得単価、損益分岐点、目標売値での予想損益、目標単価に必要な株数を即座に計算します。"
+      },
+      "pt": {
+        "name": "Calculadora de Preço Médio de Ações",
+        "desc": "Calcule o novo preço médio após novos aportes, ponto de equilíbrio, retorno esperado e quantidade necessária para o preço-alvo."
+      },
+      "de": {
+        "name": "Aktien-Durchschnittskurs-Rechner",
+        "desc": "Berechnen Sie neuen Einstandspreis nach Nachkauf, Break-Even-Kurs, erwartete Rendite und benötigte Stückzahl für Ihr Kursziel."
+      }
+    }
+  },
+  {
     "id": "salary-calculator",
     "folder": "salaryCalculator",
     "icon": "PAY",

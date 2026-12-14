@@ -1,5 +1,59 @@
 [
   {
+    "id": "guide-stock-average-calculator",
+    "slug": "stock-average-calculator-guide",
+    "date": "2026-12-15",
+    "tag": "Calculator",
+    "folder": "stockAverageCalculator",
+    "i18n": {
+      "en": {
+        "title": "Stock Average & Target Price Calculator",
+        "summary": "Calculate your new average cost basis across multiple additional purchases, estimate break-even sell price after fees, and find the exact shares needed to reach a target average.",
+        "content": "# Stock Average & Target Price Calculator Guide\n\n## Overview\n\nThe **[Stock Average & Target Price Calculator](./stockAverageCalculator/)** helps investors evaluate how additional purchases change their average buy price before placing an order. Whether you are averaging down during a market pullback or adding to a winning position, you can verify your new cost basis, break-even threshold, and expected return in seconds.\n\n## Key Features\n\n- **Multi-Lot Averaging Simulator**: Enter your current holding and add up to ten planned purchase lots to see the resulting average price, total shares, and capital allocation weight for every entry.\n- **Break-Even & Profit Estimate**: Include selling fees and transaction taxes to calculate your true break-even price alongside expected net profit and return at any target sell price.\n- **Target Average Finder**: Switch to reverse mode when you already have a target average price in mind to discover how many shares and how much additional budget you need at the current market price.\n- **One-Click Copy & Table Export**: Copy a formatted calculation summary or copy the purchase breakdown table as clean plain text for your investment journal or spreadsheet.\n\n## How to Use\n\n1. Open the **[Stock Average & Target Price Calculator](./stockAverageCalculator/)** and choose **Average Down & Profit** or **Target Average Finder**.\n2. Enter your **Current Average Price** and **Current Shares / Quantity**.\n3. Fill in one or more **Additional Purchases**, adjust your **Target Sell Price** and **Sell Fee & Tax Rate (%)**, and review the updated metrics immediately.\n4. In **Target Average Finder** mode, enter your **Planned Buy Price** and **Desired Target Average Price**, then click **Apply to Simulator** if you want to test profit scenarios.\n\n## Frequently Asked Questions\n\n### How is the new average buy price calculated?\n\nThe calculator multiplies each purchase price by its share quantity to find total invested capital, then divides that total by the combined share count across your existing holding and all new purchases.\n\n### Why is the break-even price slightly higher than the average price?\n\nSelling commissions and transaction taxes reduce your final proceeds when closing a position, so the break-even price adjusts upward to cover the fee rate you selected.\n\n## Privacy & Instant Calculation\n\nAll portfolio numbers stay strictly inside your browser session with zero external transmission or account sign-up required."
+      },
+      "zh": {
+        "title": "股票补仓平摊成本计算器",
+        "summary": "计算多次加仓或补仓后的平均买入单价、保本价、预期收益率，并支持反推达到目标均价所需的买入股数。",
+        "content": "# 股票补仓平摊成本计算器\n\n## 工具简介\n\n在追加买入前预先测算新的持仓平均成本、考虑卖出手续费与税费后的保本卖出价，以及目标卖出价下的预期净收益，并支持反推达到目标均价所需买入的股数与资金。\n\n## 使用方法\n\n1. 打开 **[股票补仓平摊成本计算器](./stockAverageCalculator/)**。\n2. 选择**补仓摊薄与收益计算**或**目标均价反推**模式。\n3. 填写当前持仓均价、持股数量以及计划补仓明细，即可实时查看结果并复制摘要。\n\n## 隐私保护\n\n所有持仓与交易计算均在您的浏览器中完成，不会保存或外传任何个人投资记录。"
+      },
+      "hi": {
+        "title": "स्टॉक एवरेज और टारगेट प्राइस कैलकुलेटर",
+        "summary": "अतिरिक्त शेयर खरीदने के बाद नया औसत मूल्य, ब्रेक-ईवन प्राइस, संभावित लाभ और लक्ष्य औसत के लिए आवश्यक शेयरों की गणना करें।",
+        "content": "# स्टॉक एवरेज और टारगेट प्राइस कैलकुलेटर\n\n## परिचय\n\nनए शेयर खरीदने से पहले अपना नया औसत खरीद मूल्य, शुल्क सहित ब्रेक-ईवन मूल्य, अनुमानित लाभ और लक्ष्य औसत तक पहुँचने के लिए आवश्यक शेयरों की संख्या तुरंत जानें।\n\n## उपयोग कैसे करें\n\n1. **[स्टॉक एवरेज और टारगेट प्राइस कैलकुलेटर](./stockAverageCalculator/)** खोलें।\n2. **एवरेज और लाभ** या **लक्ष्य औसत कैलकुलेटर** मोड चुनें।\n3. अपनी वर्तमान होल्डिंग और नई खरीद दर्ज करके तुरंत परिणाम देखें।\n\n## गोपनीयता\n\nआपका पोर्टफोलियो डेटा पूरी तरह निजी रहता है और केवल आपके डिवाइस पर ही गणना होती है।"
+      },
+      "es": {
+        "title": "Calculadora de Precio Promedio de Acciones",
+        "summary": "Calcula el nuevo precio promedio al promediar a la baja, el punto de equilibrio, el rendimiento esperado y las acciones necesarias.",
+        "content": "# Calculadora de Precio Promedio de Acciones\n\n## Descripción\n\nCalcula al instante cómo cambian tu precio medio de compra, el punto de equilibrio tras comisiones y el rendimiento esperado al añadir nuevas órdenes, o calcula cuántas acciones necesitas para alcanzar un precio objetivo.\n\n## Cómo usar\n\n1. Abre **[Calculadora de Precio Promedio de Acciones](./stockAverageCalculator/)**.\n2. Elige entre **Promedio y Ganancia** o **Calculadora de Meta**.\n3. Introduce tu posición actual y las compras previstas para ver el desglose completo.\n\n## Privacidad\n\nTodos los cálculos permanecen privados dentro de tu navegador sin registro ni envíos externos."
+      },
+      "fr": {
+        "title": "Calculateur de Prix Moyen d'Action",
+        "summary": "Calculez votre nouveau prix de revient moyen après renforcement, seuil de rentabilité, gain estimé et titres nécessaires.",
+        "content": "# Calculateur de Prix Moyen d'Action\n\n## Présentation\n\nEstimez votre nouveau prix moyen pondéré après plusieurs achats complémentaires, le seuil de rentabilité frais inclus et le nombre d'actions nécessaires pour atteindre votre objectif de prix moyen.\n\n## Mode d'emploi\n\n1. Ouvrez **[Calculateur de Prix Moyen d'Action](./stockAverageCalculator/)**.\n2. Sélectionnez **Prix Moyen & Gain** ou **Objectif de Prix Moyen**.\n3. Renseignez votre position actuelle et vos achats prévus puis copiez le résumé.\n\n## Confidentialité\n\nVos chiffres d'investissement restent strictement confidentiels dans votre navigateur."
+      },
+      "ko": {
+        "title": "주식 물타기·평단가 계산기",
+        "summary": "추가 매수(물타기·불타기) 후 새로운 평균 단가, 목표 매도가 기준 예상 수익률, 목표 평단가 달성에 필요한 수량을 즉시 계산합니다.",
+        "content": "# 주식 물타기·평단가 계산기 사용 가이드\n\n## 개요\n\n**[주식 물타기·평단가 계산기](./stockAverageCalculator/)**는 보유 중인 주식이나 상장지수펀드(ETF)를 추가 매수하기 전에 새로운 평균 단가와 손익분기점, 예상 수익률을 미리 계산해 볼 수 있는 투자 계산 도구입니다. 하락장에서 비중을 늘리는 물타기뿐만 아니라 상승장에서 비중을 더하는 불타기 시나리오도 한 화면에서 손쉽게 비교할 수 있습니다.\n\n## 주요 기능\n\n- **다회차 추가 매수 시뮬레이션**: 현재 보유 수량과 평단가에 최대 10회차까지 분할 매수 계획을 추가해 최종 평단가와 회차별 자금 비중을 실시간으로 확인합니다.\n- **수수료·세금 반영 손익분기 매도가 계산**: 매도 수수료와 거래세를 반영해 실제 손실이 나지 않는 최소 매도가와 목표 매도가 기준 예상 순손익·수익률을 함께 산출합니다.\n- **목표 평단가 역산 모드**: 원하는 목표 평단가와 추가 매수 예정 단가를 입력하면 몇 주를 얼마만큼 더 매수해야 하는지 즉시 역산하고, 결과를 시뮬레이터로 바로 넘겨 수익 시나리오를 이어서 확인할 수 있습니다.\n- **요약 및 표 데이터 간편 복사**: 계산 요약 또는 회차별 매수 내역 표를 서식 없는 순수 텍스트로 복사해 매매일지나 가계부에 바로 붙여넣을 수 있습니다.\n\n## 사용 방법\n\n1. **[주식 물타기·평단가 계산기](./stockAverageCalculator/)** 상단에서 **물타기 · 수익률 계산** 또는 **목표 평단가 역산** 모드를 선택합니다.\n2. **현재 평균 단가**와 **보유 수량**을 입력합니다.\n3. **추가 매수 계획**의 단가와 수량을 입력하고, 필요 시 **+ 추가 매수 회차 추가** 버튼으로 분할 매수 계획을 더 넣습니다.\n4. **목표 매도 단가**와 **매도 수수료·세금 합계(%)**를 조정해 예상 최종 평단가와 순손익을 확인하세요.\n\n## 자주 묻는 질문\n\n### 정수 주수로 매수할 때는 평단가가 조금 달라지나요?\n\n네. 목표 평단가 역산 결과에서는 소수점 단위 이론 수량과 함께 실제 주식 거래에 바로 쓸 수 있는 정수 올림 수량 및 그에 따른 실제 예상 평단가도 함께 보여줍니다.\n\n### 입력한 보유 종목 정보는 안전하게 보호되나요?\n\n네. 모든 계산은 사용자의 브라우저 안에서만 즉시 처리되므로 투자 금액이나 보유 수량 정보가 외부로 저장되거나 전송되지 않습니다.\n\n## 개인정보 및 안심 계산\n\n회원가입 없이 국내외 주식, 가상자산, 원자재 등 단가와 수량으로 관리하는 모든 투자 계획에 자유롭게 활용해 보세요."
+      },
+      "ja": {
+        "title": "株式ナンピン・平均取得単価計算機",
+        "summary": "買い増し（ナンピン）後の平均取得単価、損益分岐点、目標売値での予想損益、目標単価に必要な株数を即座に計算します。",
+        "content": "# 株式ナンピン・平均取得単価計算機\n\n## 概要\n\n追加購入後の新しい平均取得単価、売却手数料や税金を考慮した損益分岐点、目標売却単価での予想損益に加え、目標平均単価を達成するために必要な株数と追加資金を逆算できます。\n\n## 使い方\n\n1. **[株式ナンピン・平均取得単価計算機](./stockAverageCalculator/)** を開きます。\n2. **ナンピン・損益計算** または **目標単価の逆算** モードを選びます。\n3. 現在の保有状況と追加購入予定を入力し、結果や内訳表を確認します。\n\n## プライバシー\n\n入力された保有株数や価格データは外部に送信されません。"
+      },
+      "pt": {
+        "title": "Calculadora de Preço Médio de Ações",
+        "summary": "Calcule o novo preço médio após novos aportes, ponto de equilíbrio, retorno esperado e quantidade necessária para o preço-alvo.",
+        "content": "# Calculadora de Preço Médio de Ações\n\n## Visão Geral\n\nDescubra rapidamente seu novo preço médio ponderado após novos aportes, o ponto de equilíbrio descontando taxas e o número exato de ações necessárias para atingir o preço médio desejado.\n\n## Como Usar\n\n1. Abra **[Calculadora de Preço Médio de Ações](./stockAverageCalculator/)**.\n2. Escolha entre **Preço Médio e Lucro** ou **Simulador de Preço-Alvo**.\n3. Preencha sua posição atual e os novos aportes para ver os resultados.\n\n## Privacidade\n\nSeus valores de investimento ficam exclusivamente no seu navegador."
+      },
+      "de": {
+        "title": "Aktien-Durchschnittskurs-Rechner",
+        "summary": "Berechnen Sie neuen Einstandspreis nach Nachkauf, Break-Even-Kurs, erwartete Rendite und benötigte Stückzahl für Ihr Kursziel.",
+        "content": "# Aktien-Durchschnittskurs-Rechner\n\n## Überblick\n\nBerechnen Sie Ihren neuen durchschnittlichen Einstandskurs nach einem oder mehreren Nachkäufen, den gebührenbereinigten Break-Even-Kurs sowie die benötigte Stückzahl für einen gewünschten Zieleinstand.\n\n## Anleitung\n\n1. Öffnen Sie **[Aktien-Durchschnittskurs-Rechner](./stockAverageCalculator/)**.\n2. Wählen Sie **Einstandskurs & Gewinn** oder **Zielkurs-Rechner**.\n3. Geben Sie Ihren Bestand und geplante Käufe ein und kopieren Sie die Übersicht.\n\n## Datenschutz\n\nAlle Depotangaben werden ausschließlich in Ihrem Browser verarbeitet."
+      }
+    }
+  },
+  {
     "id": "guide-salary-calculator",
     "slug": "salary-calculator-guide",
     "date": "2026-12-14",

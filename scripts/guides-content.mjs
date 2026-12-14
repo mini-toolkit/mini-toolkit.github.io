@@ -1,4 +1,5 @@
 export const POST_SLUGS = {
+  stockAverageCalculator: "stock-average-calculator-guide",
   salaryCalculator: "salary-calculator-guide",
   profitMarginCalculator: "profit-margin-calculator-guide",
   compoundInterestCalculator: "compound-interest-calculator-guide",
@@ -37,6 +38,81 @@ export const POST_SLUGS = {
 };
 
 export const GUIDES_CONTENT = {
+  stockAverageCalculator: {
+    toolSummary: "Calculate your new average cost basis across multiple additional purchases, estimate break-even sell price after fees, and find the exact shares needed to reach a target average.",
+    highlights: [
+      "Supports multi-lot averaging down or averaging up simulations with real-time weight breakdown.",
+      "Calculates fee-adjusted break-even price, expected net profit, and return percentage at your target sell price.",
+      "Includes a Target Average Finder mode to reverse-calculate the exact shares and capital needed."
+    ],
+    en: `# Stock Average & Target Price Calculator Guide
+
+## Overview
+
+The **[Stock Average & Target Price Calculator](./stockAverageCalculator/)** helps investors evaluate how additional purchases change their average buy price before placing an order. Whether you are averaging down during a market pullback or adding to a winning position, you can verify your new cost basis, break-even threshold, and expected return in seconds.
+
+## Key Features
+
+- **Multi-Lot Averaging Simulator**: Enter your current holding and add up to ten planned purchase lots to see the resulting average price, total shares, and capital allocation weight for every entry.
+- **Break-Even & Profit Estimate**: Include selling fees and transaction taxes to calculate your true break-even price alongside expected net profit and return at any target sell price.
+- **Target Average Finder**: Switch to reverse mode when you already have a target average price in mind to discover how many shares and how much additional budget you need at the current market price.
+- **One-Click Copy & Table Export**: Copy a formatted calculation summary or copy the purchase breakdown table as clean plain text for your investment journal or spreadsheet.
+
+## How to Use
+
+1. Open the **[Stock Average & Target Price Calculator](./stockAverageCalculator/)** and choose **Average Down & Profit** or **Target Average Finder**.
+2. Enter your **Current Average Price** and **Current Shares / Quantity**.
+3. Fill in one or more **Additional Purchases**, adjust your **Target Sell Price** and **Sell Fee & Tax Rate (%)**, and review the updated metrics immediately.
+4. In **Target Average Finder** mode, enter your **Planned Buy Price** and **Desired Target Average Price**, then click **Apply to Simulator** if you want to test profit scenarios.
+
+## Frequently Asked Questions
+
+### How is the new average buy price calculated?
+
+The calculator multiplies each purchase price by its share quantity to find total invested capital, then divides that total by the combined share count across your existing holding and all new purchases.
+
+### Why is the break-even price slightly higher than the average price?
+
+Selling commissions and transaction taxes reduce your final proceeds when closing a position, so the break-even price adjusts upward to cover the fee rate you selected.
+
+## Privacy & Instant Calculation
+
+All portfolio numbers stay strictly inside your browser session with zero external transmission or account sign-up required.`,
+    ko: `# 주식 물타기·평단가 계산기 사용 가이드
+
+## 개요
+
+**[주식 물타기·평단가 계산기](./stockAverageCalculator/)**는 보유 중인 주식이나 상장지수펀드(ETF)를 추가 매수하기 전에 새로운 평균 단가와 손익분기점, 예상 수익률을 미리 계산해 볼 수 있는 투자 계산 도구입니다. 하락장에서 비중을 늘리는 물타기뿐만 아니라 상승장에서 비중을 더하는 불타기 시나리오도 한 화면에서 손쉽게 비교할 수 있습니다.
+
+## 주요 기능
+
+- **다회차 추가 매수 시뮬레이션**: 현재 보유 수량과 평단가에 최대 10회차까지 분할 매수 계획을 추가해 최종 평단가와 회차별 자금 비중을 실시간으로 확인합니다.
+- **수수료·세금 반영 손익분기 매도가 계산**: 매도 수수료와 거래세를 반영해 실제 손실이 나지 않는 최소 매도가와 목표 매도가 기준 예상 순손익·수익률을 함께 산출합니다.
+- **목표 평단가 역산 모드**: 원하는 목표 평단가와 추가 매수 예정 단가를 입력하면 몇 주를 얼마만큼 더 매수해야 하는지 즉시 역산하고, 결과를 시뮬레이터로 바로 넘겨 수익 시나리오를 이어서 확인할 수 있습니다.
+- **요약 및 표 데이터 간편 복사**: 계산 요약 또는 회차별 매수 내역 표를 서식 없는 순수 텍스트로 복사해 매매일지나 가계부에 바로 붙여넣을 수 있습니다.
+
+## 사용 방법
+
+1. **[주식 물타기·평단가 계산기](./stockAverageCalculator/)** 상단에서 **물타기 · 수익률 계산** 또는 **목표 평단가 역산** 모드를 선택합니다.
+2. **현재 평균 단가**와 **보유 수량**을 입력합니다.
+3. **추가 매수 계획**의 단가와 수량을 입력하고, 필요 시 **+ 추가 매수 회차 추가** 버튼으로 분할 매수 계획을 더 넣습니다.
+4. **목표 매도 단가**와 **매도 수수료·세금 합계(%)**를 조정해 예상 최종 평단가와 순손익을 확인하세요.
+
+## 자주 묻는 질문
+
+### 정수 주수로 매수할 때는 평단가가 조금 달라지나요?
+
+네. 목표 평단가 역산 결과에서는 소수점 단위 이론 수량과 함께 실제 주식 거래에 바로 쓸 수 있는 정수 올림 수량 및 그에 따른 실제 예상 평단가도 함께 보여줍니다.
+
+### 입력한 보유 종목 정보는 안전하게 보호되나요?
+
+네. 모든 계산은 사용자의 브라우저 안에서만 즉시 처리되므로 투자 금액이나 보유 수량 정보가 외부로 저장되거나 전송되지 않습니다.
+
+## 개인정보 및 안심 계산
+
+회원가입 없이 국내외 주식, 가상자산, 원자재 등 단가와 수량으로 관리하는 모든 투자 계획에 자유롭게 활용해 보세요.`
+  },
+
   salaryCalculator: {
     toolSummary: "Estimate monthly take-home pay, income tax, and social insurance deductions from annual or monthly pre-tax salary with non-taxable allowance and dependent support.",
     highlights: [

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Average &amp; Target Price Calculator — Mini Toolkit</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Calculate new average buy price after averaging down, break-even price, expected ROI, and shares needed for a target average." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/stockAverageCalculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Stock Average &amp; Target Price Calculator — Mini Toolkit" />
+  <meta property="og:description" content="Calculate new average buy price after averaging down, break-even price, expected ROI, and shares needed for a target average." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/stockAverageCalculator/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Stock Average &amp; Target Price Calculator — Mini Toolkit" />
+  <meta name="twitter:description" content="Calculate new average buy price after averaging down, break-even price, expected ROI, and shares needed for a target average." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Stock Average & Target Price Calculator","alternateName":"주식 물타기·평단가 계산기","url":"https://mini-toolkit.github.io/stockAverageCalculator/","description":"Calculate new average buy price after averaging down, break-even price, expected ROI, and shares needed for a target average.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Stock Average & Target Price Calculator","item":"https://mini-toolkit.github.io/stockAverageCalculator/"}]}</script>
+  <!-- /SEO Meta -->
+  <link rel="stylesheet" href="../shared/tool-common.css" />
+  <style>
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: #a1a1aa;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .section-block {
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .lots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lot-row {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr) minmax(110px, 0.9fr) auto;
+      gap: 10px;
+      align-items: end;
+      padding: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .lot-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 9px;
+      white-space: nowrap;
+    }
+
+    .lot-subtotal-box {
+      padding-bottom: 8px;
+      text-align: right;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .lot-subtotal-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .lot-remove-btn {
+      height: 38px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .lot-remove-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .lot-remove-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      border-color: var(--border);
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+
+    .fee-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .fee-presets-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .stat-value.is-accent {
+      color: var(--accent);
+    }
+
+    .stat-value.is-positive {
+      color: var(--success);
+    }
+
+    .stat-value.is-negative {
+      color: var(--danger);
+    }
+
+    .stat-sub {
+      margin-top: 3px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .avg-table-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .avg-table-head h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .avg-table-opts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avg-header-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .avg-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.avg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: var(--surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.avg-table th,
+    table.avg-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    table.avg-table th:first-child,
+    table.avg-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    table.avg-table th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    table.avg-table tbody tr.is-total-row td {
+      border-bottom: none;
+      font-weight: 700;
+      background: var(--accent-soft);
+    }
+
+    .reverse-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .reverse-note.is-warning {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .lot-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .lot-badge {
+        grid-column: 1 / -1;
+        padding-bottom: 0;
+      }
+
+      .lot-subtotal-box {
+        text-align: left;
+        padding-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body data-tool-id="stock-average-calculator">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
+    <div class="page-header">
+      <h1 class="page-title">Stock Average &amp; Target Price Calculator</h1>
+      <p class="page-desc">Calculate new average buy price after averaging down, break-even price, expected ROI, and shares needed for a target average.</p>
+    </div>
+
+    <div class="panel">
+      <div class="mode-tabs" id="avg-modes">
+        <button type="button" class="mode-tab active" data-mode="simulate" data-tool-i18n="modeSimulate">Average Down &amp; Profit</button>
+        <button type="button" class="mode-tab" data-mode="reverse" data-tool-i18n="modeReverse">Target Average Finder</button>
+      </div>
+
+      <div id="avg-panel-simulate">
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-title" data-tool-i18n="secCurrent">Current Holding</span>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="avg-cur-price" data-tool-i18n="lblCurPrice">Current Average Price</label>
+              <input id="avg-cur-price" type="number" class="text-input-box" min="0" step="any" value="50000" />
+            </div>
+            <div>
+              <label class="field-label" for="avg-cur-qty" data-tool-i18n="lblCurQty">Current Shares / Quantity</label>
+              <input id="avg-cur-qty" type="number" class="text-input-box" min="0" step="any" value="100" />
+            </div>
+            <div>
+              <label class="field-label" data-tool-i18n="lblCurAmount">Current Invested Amount</label>
+              <div class="text-input-box" id="avg-cur-total" style="display:flex;align-items:center;background:var(--surface-subtle);font-variant-numeric:tabular-nums;font-weight:600;">5,000,000</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-title" data-tool-i18n="secAdditional">Additional Purchases</span>
+            <button type="button" class="btn btn-sm" id="avg-add-lot-btn" data-tool-i18n="btnAddLot">+ Add Purchase Lot</button>
+          </div>
+          <div class="lots-list" id="avg-lots-list"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-title" data-tool-i18n="secTarget">Target Sell &amp; Fee Settings</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="avg-sell-price" data-tool-i18n="lblTargetSell">Target Sell Price</label>
+              <input id="avg-sell-price" type="number" class="text-input-box" min="0" step="any" value="46000" />
+            </div>
+            <div>
+              <label class="field-label" for="avg-fee-rate" data-tool-i18n="lblFeeRate">Sell Fee &amp; Tax Rate (%)</label>
+              <input id="avg-fee-rate" type="number" class="text-input-box" min="0" max="99" step="0.01" value="0.25" />
+            </div>
+          </div>
+          <div class="fee-presets" id="avg-fee-presets">
+            <span class="fee-presets-label" data-tool-i18n="feePresetLabel">Quick Fee Rate:</span>
+            <button type="button" class="cat-pill" data-fee="0" data-tool-i18n="feeZero">No Fee (0%)</button>
+            <button type="button" class="cat-pill" data-fee="0.1" data-tool-i18n="feeUs">0.10%</button>
+            <button type="button" class="cat-pill active" data-fee="0.25" data-tool-i18n="feeKr">0.25%</button>
+            <button type="button" class="cat-pill" data-fee="0.5" data-tool-i18n="feeHalf">0.50%</button>
+          </div>
+        </div>
+
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" class="btn btn-primary" id="avg-copy-btn" data-tool-i18n="btnCopySummary">Copy Summary</button>
+          <button type="button" class="btn" id="avg-reset-btn" data-tool-i18n="btnReset">Reset</button>
+        </div>
+        <div id="avg-status" class="status-bar" role="status"></div>
+
+        <div class="stats-row" style="margin-top:16px;">
+          <div class="stat-box">
+            <div class="stat-value is-accent" id="avg-res-new">-</div>
+            <div class="stat-label" data-tool-i18n="kpiNewAvg">New Average Price</div>
+            <div class="stat-sub" id="avg-res-diff">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="avg-res-shares">-</div>
+            <div class="stat-label" data-tool-i18n="kpiTotalShares">Total Shares</div>
+            <div class="stat-sub" id="avg-res-invested">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="avg-res-breakeven">-</div>
+            <div class="stat-label" data-tool-i18n="kpiBreakEven">Break-Even Price</div>
+            <div class="stat-sub" id="avg-res-fee-note">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="avg-res-profit">-</div>
+            <div class="stat-label" data-tool-i18n="kpiNetProfit">Expected Net Profit</div>
+            <div class="stat-sub" id="avg-res-roi">-</div>
+          </div>
+        </div>
+
+        <div class="avg-table-head">
+          <h2 data-tool-i18n="tableTitle">Purchase Breakdown</h2>
+          <div class="avg-table-opts">
+            <label class="avg-header-opt">
+              <input type="checkbox" id="avg-include-header" />
+              <span data-tool-i18n="optIncludeHeaders">Include header row</span>
+            </label>
+            <button type="button" class="btn btn-sm" id="avg-copy-table-btn" data-tool-i18n="btnCopyTable">Copy Table (Text)</button>
+          </div>
+        </div>
+        <div class="avg-table-wrap">
+          <table class="avg-table" id="avg-table">
+            <thead>
+              <tr>
+                <th data-tool-i18n="colLot">Lot</th>
+                <th data-tool-i18n="colPrice">Buy Price</th>
+                <th data-tool-i18n="colShares">Shares</th>
+                <th data-tool-i18n="colAmount">Amount</th>
+                <th data-tool-i18n="colWeight">Weight</th>
+              </tr>
+            </thead>
+            <tbody id="avg-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="avg-panel-reverse" hidden>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="rev-cur-price" data-tool-i18n="lblCurPrice">Current Average Price</label>
+            <input id="rev-cur-price" type="number" class="text-input-box" min="0" step="any" value="50000" />
+          </div>
+          <div>
+            <label class="field-label" for="rev-cur-qty" data-tool-i18n="lblCurQty">Current Shares / Quantity</label>
+            <input id="rev-cur-qty" type="number" class="text-input-box" min="0" step="any" value="100" />
+          </div>
+          <div>
+            <label class="field-label" for="rev-buy-price" data-tool-i18n="lblPlannedBuy">Planned Buy Price</label>
+            <input id="rev-buy-price" type="number" class="text-input-box" min="0" step="any" value="35000" />
+          </div>
+          <div>
+            <label class="field-label" for="rev-target-avg" data-tool-i18n="lblTargetAvg">Desired Target Average Price</label>
+            <input id="rev-target-avg" type="number" class="text-input-box" min="0" step="any" value="40000" />
+          </div>
+        </div>
+
+        <div class="toolbar" style="margin-top:16px;margin-bottom:0;">
+          <button type="button" class="btn btn-primary" id="rev-copy-btn" data-tool-i18n="btnCopySummary">Copy Summary</button>
+          <button type="button" class="btn" id="rev-apply-btn" data-tool-i18n="btnApplySim">Apply to Simulator</button>
+          <button type="button" class="btn" id="rev-reset-btn" data-tool-i18n="btnReset">Reset</button>
+        </div>
+        <div id="rev-status" class="status-bar" role="status"></div>
+
+        <div class="stats-row" style="margin-top:16px;">
+          <div class="stat-box">
+            <div class="stat-value is-accent" id="rev-res-shares">-</div>
+            <div class="stat-label" data-tool-i18n="kpiNeededShares">Shares to Buy</div>
+            <div class="stat-sub" id="rev-res-shares-ceil">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="rev-res-cost">-</div>
+            <div class="stat-label" data-tool-i18n="kpiNeededBudget">Additional Capital Needed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="rev-res-total-shares">-</div>
+            <div class="stat-label" data-tool-i18n="kpiFinalShares">Total Shares After Buy</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="rev-res-total-invested">-</div>
+            <div class="stat-label" data-tool-i18n="kpiFinalInvested">Total Invested After Buy</div>
+          </div>
+        </div>
+
+        <div class="reverse-note" id="rev-note"></div>
+      </div>
+    </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="stockAverageCalculator" data-tool-tag="Calculator">
+      <h2 id="tool-guide-title">About Stock Average &amp; Target Price Calculator</h2>
+      <p class="tool-seo-summary">Calculate your new average cost basis across multiple additional purchases, estimate break-even sell price after fees, and find the exact shares needed to reach a target average.</p>
+      <ul class="tool-seo-list">
+        <li>Supports multi-lot averaging down or averaging up simulations with real-time weight breakdown.</li>
+        <li>Calculates fee-adjusted break-even price, expected net profit, and return percentage at your target sell price.</li>
+        <li>Includes a Target Average Finder mode to reverse-calculate the exact shares and capital needed.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/stock-average-calculator-guide/">Read the full Stock Average &amp; Target Price Calculator guide →</a>
+      <h3 class="tool-related-title">Related Calculator &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../salaryCalculator/" data-related-folder="salaryCalculator">Net Salary &amp; Take-Home Pay Calculator</a>
+        <a class="related-chip" href="../profitMarginCalculator/" data-related-folder="profitMarginCalculator">Profit Margin &amp; ROAS Calculator</a>
+        <a class="related-chip" href="../compoundInterestCalculator/" data-related-folder="compoundInterestCalculator">Compound Interest Calculator</a>
+        <a class="related-chip" href="../vatTaxCalculator/" data-related-folder="vatTaxCalculator">VAT &amp; Sales Tax Calculator</a>
+      </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"주식 물타기·평단가 계산기는 보유 중인 주식이나 상장지수펀드(ETF)를 추가 매수하기 전에 새로운 평균 단가와 손익분기점, 예상 수익률을 미리 계산해 볼 수 있는 투자 계산 도구입니다. 하락장에서 비중을 늘리는 물타기뿐만 아니라 상승장에서 비중을 더하는 불타기 시나리오도 한 화면에서 손쉽게 비교할 수 있습니다.","highlights":["다회차 추가 매수 시뮬레이션: 현재 보유 수량과 평단가에 최대 10회차까지 분할 매수 계획을 추가해 최종 평단가와 회차별 자금 비중을 실시간으로 확인합니다.","수수료·세금 반영 손익분기 매도가 계산: 매도 수수료와 거래세를 반영해 실제 손실이 나지 않는 최소 매도가와 목표 매도가 기준 예상 순손익·수익률을 함께 산출합니다.","목표 평단가 역산 모드: 원하는 목표 평단가와 추가 매수 예정 단가를 입력하면 몇 주를 얼마만큼 더 매수해야 하는지 즉시 역산하고, 결과를 시뮬레이터로 바로 넘겨 수익 시나리오를 이어서 확인할 수 있습니다.","요약 및 표 데이터 간편 복사: 계산 요약 또는 회차별 매수 내역 표를 서식 없는 순수 텍스트로 복사해 매매일지나 가계부에 바로 붙여넣을 수 있습니다."]}}</script>
+    </section>
+    <!-- SEO-GUIDE-END -->
+
+    <section class="panel comments-card" aria-labelledby="comments-title">
+      <div class="comments-header">
+        <h2 id="comments-title" data-i18n="comments.title">Comments</h2>
+        <p data-i18n="comments.desc">Share feedback, bug reports, or feature requests.</p>
+      </div>
+      <div id="comments" data-tool-id="stock-average-calculator"></div>
+      <div id="comments-setup" class="comments-setup" hidden></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../shared/tools-registry.js?v=20261215-1"></script>
+  <script src="../shared/i18n.js?v=20261215-1"></script>
+  <script src="./app.js?v=20261215-1"></script>
+  <script type="module" src="../barcodeGen/comments.js"></script>
+</body>
+</html>
