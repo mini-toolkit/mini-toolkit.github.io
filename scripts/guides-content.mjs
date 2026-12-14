@@ -1,4 +1,5 @@
 export const POST_SLUGS = {
+  salaryCalculator: "salary-calculator-guide",
   profitMarginCalculator: "profit-margin-calculator-guide",
   compoundInterestCalculator: "compound-interest-calculator-guide",
   vatTaxCalculator: "vat-tax-calculator-guide",
@@ -36,6 +37,81 @@ export const POST_SLUGS = {
 };
 
 export const GUIDES_CONTENT = {
+  salaryCalculator: {
+    toolSummary: "Estimate monthly take-home pay, income tax, and social insurance deductions from annual or monthly pre-tax salary with non-taxable allowance and dependent support.",
+    highlights: [
+      "Supports both Annual Salary and Monthly Salary input modes with automatic conversion.",
+      "Includes Korea Standard deduction mode (National Pension, Health, Long-Term Care, Employment, Income & Local Tax) and Custom Rate mode.",
+      "Accounts for monthly non-taxable allowances and dependent count, with one-click summary copying."
+    ],
+    en: `# Net Salary & Take-Home Pay Calculator Guide
+
+## Overview
+
+The **[Net Salary & Take-Home Pay Calculator](./salaryCalculator/)** estimates how much money actually lands in your bank account each month after income taxes and mandatory insurance contributions. Whether you are evaluating a new job offer, negotiating an annual salary, or checking monthly payslip deductions, you can see your net pay and full breakdown immediately.
+
+## Key Features
+
+- **Annual & Monthly Modes**: Switch seamlessly between entering an annual salary package or a monthly base salary without manually dividing or multiplying by twelve.
+- **Standard & Custom Deduction Presets**: Use the **Korea Standard** preset to calculate National Pension, Health Insurance, Long-Term Care, Employment Insurance, progressive Income Tax, and Local Income Tax—or switch to **Custom Tax & Insurance (%)** for any country or contract type.
+- **Non-Taxable Allowance & Dependents**: Subtract monthly tax-free allowances (such as meal stipends) and include your dependent count before estimating income tax.
+- **Clear Deduction Breakdown**: View Monthly Take-Home Pay, Total Monthly Deductions, Annual Take-Home Pay, and Effective Deduction Rate alongside every line item.
+
+## How to Use
+
+1. Open the **[Net Salary & Take-Home Pay Calculator](./salaryCalculator/)** and choose **Annual Salary** or **Monthly Salary**.
+2. Select **Korea Standard** or **Custom Tax & Insurance (%)**.
+3. Enter your pre-tax salary, monthly non-taxable allowance, and number of dependents (including yourself).
+4. Review your estimated monthly take-home pay and click **Copy Summary** if you want to save or share the breakdown.
+
+## Frequently Asked Questions
+
+### Why does a higher non-taxable allowance increase take-home pay?
+
+Non-taxable allowances such as meal or childcare stipends are excluded from taxable income and social insurance calculation bases, reducing monthly deductions and raising net pay.
+
+### Is my salary information stored anywhere?
+
+No. Every calculation happens strictly inside your browser session, so your compensation details stay completely private.
+
+## Privacy & Instant Calculation
+
+You can compare multiple salary offers safely with zero sign-up or external data transmission.`,
+    ko: `# 연봉·월급 실수령액 계산기 사용 가이드
+
+## 개요
+
+**[연봉·월급 실수령액 계산기](./salaryCalculator/)**는 이직·연봉 협상·취업 준비 시 세전 연봉이나 월급에서 4대보험과 소득세를 공제한 뒤 실제로 통장에 들어오는 월 실수령액을 빠르게 확인하는 급여 계산 도구입니다. 비과세 식대 수당과 부양가족 수까지 반영해 현실적인 수령액을 가늠할 수 있습니다.
+
+## 주요 기능
+
+- **연봉 기준 / 월급 기준 양방향 전환**: 세전 연봉을 입력하거나 월 급여를 입력하면 상호 자동 환산되어 편리하게 비교할 수 있습니다.
+- **한국 4대보험·근로소득세 및 직접 입력 모드**: 국민연금, 건강보험, 장기요양보험, 고용보험, 근로소득세, 지방소득세를 한 번에 산출하며, 프리랜서나 해외 급여처럼 공제율을 직접 입력해 계산하는 모드도 지원합니다.
+- **비과세 수당 및 부양가족 반영**: 월 비과세 수당(식대 등)과 본인 포함 부양가족 수에 따른 공제 차이를 즉시 확인할 수 있습니다.
+- **월 공제 상세 내역 및 결과 복사**: 실효 공제율과 항목별 월 공제 금액을 정리해 보여주며 버튼 한 번으로 결과를 복사할 수 있습니다.
+
+## 사용 방법
+
+1. **[연봉·월급 실수령액 계산기](./salaryCalculator/)** 상단에서 **연봉 기준** 또는 **월급 기준**을 선택합니다.
+2. 공제 기준(**한국 4대보험·근로소득세 기준** 또는 **공제율 직접 입력**)을 고릅니다.
+3. 세전 금액, 월 비과세 수당, 부양가족 수를 입력하면 월 실수령액과 공제 상세 내역이 즉시 표시됩니다.
+4. 필요 시 **계산 결과 복사** 버튼을 눌러 연봉 비교 메모에 붙여넣으세요.
+
+## 자주 묻는 질문
+
+### 비과세 수당을 넣으면 왜 실수령액이 올라가나요?
+
+식대 등 비과세 항목은 세금과 4대보험 산정 기준에서 제외되므로, 같은 세전 연봉이라도 비과세 수당이 포함되면 공제액이 줄어들어 월 실수령액이 늘어납니다.
+
+### 입력한 연봉 정보가 외부로 저장되나요?
+
+아니요. 모든 계산은 브라우저 안에서만 처리되므로 연봉이나 급여 정보가 외부로 전송되지 않습니다.
+
+## 개인정보 및 안심 계산
+
+회원가입 없이 연봉 협상 시뮬레이션과 급여 명세 확인에 자유롭게 활용해 보세요.`
+  },
+
   profitMarginCalculator: {
     toolSummary: "Calculate unit net profit, net margin rate, break-even ROAS, and required monthly sales volume across Smart Store, Coupang, delivery apps, Amazon, and Shopify.",
     highlights: [

@@ -1,5 +1,59 @@
 [
   {
+    "id": "guide-salary-calculator",
+    "slug": "salary-calculator-guide",
+    "date": "2026-12-14",
+    "tag": "Calculator",
+    "folder": "salaryCalculator",
+    "i18n": {
+      "en": {
+        "title": "Net Salary & Take-Home Pay Calculator",
+        "summary": "Estimate monthly take-home pay, income tax, and social insurance deductions from annual or monthly pre-tax salary with non-taxable allowance and dependent support.",
+        "content": "# Net Salary & Take-Home Pay Calculator Guide\n\n## Overview\n\nThe **[Net Salary & Take-Home Pay Calculator](./salaryCalculator/)** estimates how much money actually lands in your bank account each month after income taxes and mandatory insurance contributions. Whether you are evaluating a new job offer, negotiating an annual salary, or checking monthly payslip deductions, you can see your net pay and full breakdown immediately.\n\n## Key Features\n\n- **Annual & Monthly Modes**: Switch seamlessly between entering an annual salary package or a monthly base salary without manually dividing or multiplying by twelve.\n- **Standard & Custom Deduction Presets**: Use the **Korea Standard** preset to calculate National Pension, Health Insurance, Long-Term Care, Employment Insurance, progressive Income Tax, and Local Income Tax—or switch to **Custom Tax & Insurance (%)** for any country or contract type.\n- **Non-Taxable Allowance & Dependents**: Subtract monthly tax-free allowances (such as meal stipends) and include your dependent count before estimating income tax.\n- **Clear Deduction Breakdown**: View Monthly Take-Home Pay, Total Monthly Deductions, Annual Take-Home Pay, and Effective Deduction Rate alongside every line item.\n\n## How to Use\n\n1. Open the **[Net Salary & Take-Home Pay Calculator](./salaryCalculator/)** and choose **Annual Salary** or **Monthly Salary**.\n2. Select **Korea Standard** or **Custom Tax & Insurance (%)**.\n3. Enter your pre-tax salary, monthly non-taxable allowance, and number of dependents (including yourself).\n4. Review your estimated monthly take-home pay and click **Copy Summary** if you want to save or share the breakdown.\n\n## Frequently Asked Questions\n\n### Why does a higher non-taxable allowance increase take-home pay?\n\nNon-taxable allowances such as meal or childcare stipends are excluded from taxable income and social insurance calculation bases, reducing monthly deductions and raising net pay.\n\n### Is my salary information stored anywhere?\n\nNo. Every calculation happens strictly inside your browser session, so your compensation details stay completely private.\n\n## Privacy & Instant Calculation\n\nYou can compare multiple salary offers safely with zero sign-up or external data transmission."
+      },
+      "zh": {
+        "title": "税后年薪与月薪实发计算器",
+        "summary": "根据税前年薪或月薪、免税补贴与扶养人数，快速估算每月实发工资、所得税及各项保险扣除明细。",
+        "content": "# 税后年薪与月薪实发计算器\n\n## 工具简介\n\n输入税前年薪或月薪、每月免税补贴及扶养人数，即可快速测算每月实发工资、税后年收入、综合扣除率及各项税费与社保明细。\n\n## 使用方法\n\n1. 打开 **[税后年薪与月薪实发计算器](./salaryCalculator/)**。\n2. 选择按年薪或按月薪计算，并选择标准或自定义扣除比例。\n3. 填写薪资与免税额后即可查看并复制实发结果。\n\n## 隐私保护\n\n您的薪资数字仅在浏览器内部计算，不会上传至任何外部位置。"
+      },
+      "hi": {
+        "title": "नेट सैलरी और इन-हैंड वेतन कैलकुलेटर",
+        "summary": "वार्षिक या मासिक वेतन से आयकर और बीमा कटौती के बाद मासिक इन-हैंड सैलरी की तुरंत गणना करें।",
+        "content": "# नेट सैलरी और इन-हैंड वेतन कैलकुलेटर\n\n## परिचय\n\nसकल वार्षिक या मासिक वेतन, कर-मुक्त भत्ता और आश्रितों की संख्या दर्ज करके मासिक इन-हैंड वेतन, कुल कटौती और कर विवरण तुरंत देखें।\n\n## उपयोग कैसे करें\n\n1. **[नेट सैलरी और इन-हैंड वेतन कैलकुलेटर](./salaryCalculator/)** खोलें।\n2. वार्षिक या मासिक विकल्प चुनें और मानक या कस्टम दर सेट करें।\n3. वेतन दर्ज करें और सारांश कॉपी करें।\n\n## गोपनीयता\n\nआपकी वेतन जानकारी पूरी तरह निजी रहती है।"
+      },
+      "es": {
+        "title": "Calculadora de Salario Neto",
+        "summary": "Calcula tu sueldo neto mensual, retenciones de impuestos y seguridad social desde tu salario anual o mensual.",
+        "content": "# Calculadora de Salario Neto\n\n## Descripción\n\nCalcula cuánto recibirás realmente cada mes después de descontar impuestos y seguros sociales a partir de tu salario bruto anual o mensual.\n\n## Cómo usar\n\n1. Abre **[Calculadora de Salario Neto](./salaryCalculator/)**.\n2. Elige salario anual o mensual y selecciona el estándar o tasas personalizadas.\n3. Introduce tu salario bruto, importe exento y dependientes.\n\n## Privacidad\n\nTus datos salariales se calculan al instante sin enviarse fuera de tu navegador."
+      },
+      "fr": {
+        "title": "Calculateur de Salaire Net",
+        "summary": "Estimez votre salaire net mensuel, l'impôt sur le revenu et les cotisations à partir du salaire brut annuel ou mensuel.",
+        "content": "# Calculateur de Salaire Net\n\n## Présentation\n\nEstimez votre revenu net mensuel et annuel après prélèvement des cotisations sociales et de l'impôt sur le revenu.\n\n## Mode d'emploi\n\n1. Ouvrez **[Calculateur de Salaire Net](./salaryCalculator/)**.\n2. Choisissez le mode annuel ou mensuel et le barème souhaité.\n3. Saisissez votre salaire brut et vos paramètres puis copiez le résumé.\n\n## Confidentialité\n\nVos informations de rémunération restent strictement privées."
+      },
+      "ko": {
+        "title": "연봉·월급 실수령액 계산기",
+        "summary": "세전 연봉 또는 월급과 비과세액, 부양가족 수를 입력하면 4대보험·소득세 공제 후 월 실수령액을 즉시 계산합니다.",
+        "content": "# 연봉·월급 실수령액 계산기 사용 가이드\n\n## 개요\n\n**[연봉·월급 실수령액 계산기](./salaryCalculator/)**는 이직·연봉 협상·취업 준비 시 세전 연봉이나 월급에서 4대보험과 소득세를 공제한 뒤 실제로 통장에 들어오는 월 실수령액을 빠르게 확인하는 급여 계산 도구입니다. 비과세 식대 수당과 부양가족 수까지 반영해 현실적인 수령액을 가늠할 수 있습니다.\n\n## 주요 기능\n\n- **연봉 기준 / 월급 기준 양방향 전환**: 세전 연봉을 입력하거나 월 급여를 입력하면 상호 자동 환산되어 편리하게 비교할 수 있습니다.\n- **한국 4대보험·근로소득세 및 직접 입력 모드**: 국민연금, 건강보험, 장기요양보험, 고용보험, 근로소득세, 지방소득세를 한 번에 산출하며, 프리랜서나 해외 급여처럼 공제율을 직접 입력해 계산하는 모드도 지원합니다.\n- **비과세 수당 및 부양가족 반영**: 월 비과세 수당(식대 등)과 본인 포함 부양가족 수에 따른 공제 차이를 즉시 확인할 수 있습니다.\n- **월 공제 상세 내역 및 결과 복사**: 실효 공제율과 항목별 월 공제 금액을 정리해 보여주며 버튼 한 번으로 결과를 복사할 수 있습니다.\n\n## 사용 방법\n\n1. **[연봉·월급 실수령액 계산기](./salaryCalculator/)** 상단에서 **연봉 기준** 또는 **월급 기준**을 선택합니다.\n2. 공제 기준(**한국 4대보험·근로소득세 기준** 또는 **공제율 직접 입력**)을 고릅니다.\n3. 세전 금액, 월 비과세 수당, 부양가족 수를 입력하면 월 실수령액과 공제 상세 내역이 즉시 표시됩니다.\n4. 필요 시 **계산 결과 복사** 버튼을 눌러 연봉 비교 메모에 붙여넣으세요.\n\n## 자주 묻는 질문\n\n### 비과세 수당을 넣으면 왜 실수령액이 올라가나요?\n\n식대 등 비과세 항목은 세금과 4대보험 산정 기준에서 제외되므로, 같은 세전 연봉이라도 비과세 수당이 포함되면 공제액이 줄어들어 월 실수령액이 늘어납니다.\n\n### 입력한 연봉 정보가 외부로 저장되나요?\n\n아니요. 모든 계산은 브라우저 안에서만 처리되므로 연봉이나 급여 정보가 외부로 전송되지 않습니다.\n\n## 개인정보 및 안심 계산\n\n회원가입 없이 연봉 협상 시뮬레이션과 급여 명세 확인에 자유롭게 활용해 보세요."
+      },
+      "ja": {
+        "title": "手取り年収・月給計算機",
+        "summary": "額面年収や月給、非課税手当、扶養人数から税金・社会保険料を差し引いた手取り月収を即座に計算します。",
+        "content": "# 手取り年収・月給計算機\n\n## 概要\n\n額面年収または月給、非課税手当、扶養家族数を入力するだけで、社会保険料と所得税を差し引いた手取り額と控除内訳をすぐに確認できます。\n\n## 使い方\n\n1. **[手取り年収・月給計算機](./salaryCalculator/)** を開きます。\n2. 年俸ベース／月給ベースと控除基準を選択します。\n3. 金額を入力して手取り月収と詳細を確認します。\n\n## プライバシー\n\n入力した給与データは外部へ送信されません。"
+      },
+      "pt": {
+        "title": "Calculadora de Salário Líquido",
+        "summary": "Calcule o salário líquido mensal, imposto de renda e descontos previdenciários a partir do valor bruto anual ou mensal.",
+        "content": "# Calculadora de Salário Líquido\n\n## Visão Geral\n\nDescubra quanto cai na sua conta todo mês após descontar impostos e previdência a partir do salário bruto anual ou mensal.\n\n## Como Usar\n\n1. Abra **[Calculadora de Salário Líquido](./salaryCalculator/)**.\n2. Selecione cálculo anual ou mensal e o padrão de descontos.\n3. Informe seu salário bruto e copie o resumo.\n\n## Privacidade\n\nSeus dados salariais ficam apenas no seu navegador."
+      },
+      "de": {
+        "title": "Nettogehalt- & Abgabenrechner",
+        "summary": "Berechnen Sie monatliches Nettogehalt, Einkommensteuer und Sozialabgaben aus Brutto-Jahres- oder Monatsgehalt.",
+        "content": "# Nettogehalt- & Abgabenrechner\n\n## Überblick\n\nBerechnen Sie Ihr monatliches und jährliches Nettoeinkommen nach Steuern und Sozialabgaben aus Ihrem Bruttogehalt.\n\n## Anleitung\n\n1. Öffnen Sie **[Nettogehalt- & Abgabenrechner](./salaryCalculator/)**.\n2. Wählen Sie Jahres- oder Monatsgehalt sowie den gewünschten Abzugsstandard.\n3. Geben Sie Ihr Gehalt ein und kopieren Sie die Übersicht.\n\n## Datenschutz\n\nIhre Gehaltsangaben bleiben vollständig auf Ihrem Gerät."
+      }
+    }
+  },
+  {
     "id": "guide-profit-margin-calculator",
     "slug": "profit-margin-calculator-guide",
     "date": "2026-12-14",

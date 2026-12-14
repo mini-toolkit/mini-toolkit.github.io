@@ -1,5 +1,49 @@
 window.MINI_TOOLKIT_TOOLS = [
   {
+    "id": "salary-calculator",
+    "folder": "salaryCalculator",
+    "icon": "PAY",
+    "tag": "Calculator",
+    "i18n": {
+      "en": {
+        "name": "Net Salary & Take-Home Pay Calculator",
+        "desc": "Calculate monthly take-home pay, income tax, and social insurance deductions from annual or monthly salary."
+      },
+      "zh": {
+        "name": "税后年薪与月薪实发计算器",
+        "desc": "根据税前年薪或月薪、免税补贴与扶养人数，快速估算每月实发工资、所得税及各项保险扣除明细。"
+      },
+      "hi": {
+        "name": "नेट सैलरी और इन-हैंड वेतन कैलकुलेटर",
+        "desc": "वार्षिक या मासिक वेतन से आयकर और बीमा कटौती के बाद मासिक इन-हैंड सैलरी की तुरंत गणना करें।"
+      },
+      "es": {
+        "name": "Calculadora de Salario Neto",
+        "desc": "Calcula tu sueldo neto mensual, retenciones de impuestos y seguridad social desde tu salario anual o mensual."
+      },
+      "fr": {
+        "name": "Calculateur de Salaire Net",
+        "desc": "Estimez votre salaire net mensuel, l'impôt sur le revenu et les cotisations à partir du salaire brut annuel ou mensuel."
+      },
+      "ko": {
+        "name": "연봉·월급 실수령액 계산기",
+        "desc": "세전 연봉 또는 월급과 비과세액, 부양가족 수를 입력하면 4대보험·소득세 공제 후 월 실수령액을 즉시 계산합니다."
+      },
+      "ja": {
+        "name": "手取り年収・月給計算機",
+        "desc": "額面年収や月給、非課税手当、扶養人数から税金・社会保険料を差し引いた手取り月収を即座に計算します。"
+      },
+      "pt": {
+        "name": "Calculadora de Salário Líquido",
+        "desc": "Calcule o salário líquido mensal, imposto de renda e descontos previdenciários a partir do valor bruto anual ou mensal."
+      },
+      "de": {
+        "name": "Nettogehalt- & Abgabenrechner",
+        "desc": "Berechnen Sie monatliches Nettogehalt, Einkommensteuer und Sozialabgaben aus Brutto-Jahres- oder Monatsgehalt."
+      }
+    }
+  },
+  {
     "id": "profit-margin-calculator",
     "folder": "profitMarginCalculator",
     "icon": "MGN",

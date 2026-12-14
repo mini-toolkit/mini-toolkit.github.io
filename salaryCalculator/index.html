@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Net Salary &amp; Take-Home Pay Calculator — Mini Toolkit</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Calculate monthly take-home pay, income tax, and social insurance deductions from annual or monthly salary." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/salaryCalculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Net Salary &amp; Take-Home Pay Calculator — Mini Toolkit" />
+  <meta property="og:description" content="Calculate monthly take-home pay, income tax, and social insurance deductions from annual or monthly salary." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/salaryCalculator/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Net Salary &amp; Take-Home Pay Calculator — Mini Toolkit" />
+  <meta name="twitter:description" content="Calculate monthly take-home pay, income tax, and social insurance deductions from annual or monthly salary." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Net Salary & Take-Home Pay Calculator","alternateName":"연봉·월급 실수령액 계산기","url":"https://mini-toolkit.github.io/salaryCalculator/","description":"Calculate monthly take-home pay, income tax, and social insurance deductions from annual or monthly salary.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Net Salary & Take-Home Pay Calculator","item":"https://mini-toolkit.github.io/salaryCalculator/"}]}</script>
+  <!-- /SEO Meta -->
+  <link rel="stylesheet" href="../shared/tool-common.css" />
+  <style>
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: #a1a1aa;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .preset-section {
+      margin-bottom: 16px;
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .custom-rate-row {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .custom-rate-row.show {
+      display: grid;
+    }
+
+    .sal-breakdown {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sal-breakdown-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .sal-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+    }
+
+    .sal-kv-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .sal-kv-label {
+      color: var(--text-muted);
+    }
+
+    .sal-kv-val {
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .stat-value.is-accent {
+      color: var(--accent);
+    }
+
+    .stat-value.is-negative {
+      color: var(--danger);
+    }
+
+    @media (max-width: 720px) {
+      .mode-tabs,
+      .sal-kv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-tool-id="salary-calculator">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
+    <div class="page-header">
+      <h1 class="page-title">Net Salary &amp; Take-Home Pay Calculator</h1>
+      <p class="page-desc">Calculate monthly take-home pay, income tax, and social insurance deductions from annual or monthly salary.</p>
+    </div>
+
+    <div class="panel">
+      <div class="mode-tabs" id="sal-modes">
+        <button type="button" class="mode-tab active" data-mode="annual" data-tool-i18n="modeAnnual">Annual Salary</button>
+        <button type="button" class="mode-tab" data-mode="monthly" data-tool-i18n="modeMonthly">Monthly Salary</button>
+      </div>
+
+      <div class="preset-section">
+        <span class="field-label" data-tool-i18n="taxPresetLabel">Deduction Standard</span>
+        <div class="preset-pills" id="sal-presets">
+          <button type="button" class="cat-pill active" data-preset="kr" data-tool-i18n="presetKr">Korea Standard (4 Insurances + Tax)</button>
+          <button type="button" class="cat-pill" data-preset="custom" data-tool-i18n="presetCustom">Custom Tax &amp; Insurance (%)</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="sal-amount" id="sal-amount-label" data-tool-i18n="lblAnnualAmount">Annual Pre-Tax Salary</label>
+          <input id="sal-amount" type="number" class="text-input-box" min="0" step="100000" value="50000000" />
+        </div>
+        <div>
+          <label class="field-label" for="sal-nontax" data-tool-i18n="lblNonTax">Monthly Non-Taxable Allowance</label>
+          <input id="sal-nontax" type="number" class="text-input-box" min="0" step="10000" value="200000" />
+        </div>
+        <div id="sal-dep-wrap">
+          <label class="field-label" for="sal-dependents" data-tool-i18n="lblDependents">Dependents (Incl. Self)</label>
+          <input id="sal-dependents" type="number" class="text-input-box" min="1" max="11" step="1" value="1" />
+        </div>
+      </div>
+
+      <div class="grid-2 custom-rate-row" id="sal-custom-row">
+        <div>
+          <label class="field-label" for="sal-custom-tax" data-tool-i18n="lblCustomTax">Income Tax Rate (%)</label>
+          <input id="sal-custom-tax" type="number" class="text-input-box" min="0" max="100" step="0.1" value="15" />
+        </div>
+        <div>
+          <label class="field-label" for="sal-custom-ins" data-tool-i18n="lblCustomIns">Social / Insurance Rate (%)</label>
+          <input id="sal-custom-ins" type="number" class="text-input-box" min="0" max="100" step="0.1" value="9" />
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:16px;margin-bottom:0;">
+        <button type="button" class="btn btn-primary" id="sal-copy-btn" data-tool-i18n="btnCopySummary">Copy Summary</button>
+        <button type="button" class="btn" id="sal-reset-btn" data-tool-i18n="btnReset">Reset</button>
+      </div>
+      <div id="sal-status" class="status-bar" role="status"></div>
+
+      <div class="stats-row" style="margin-top:16px;">
+        <div class="stat-box">
+          <div class="stat-value is-accent" id="sal-res-net">-</div>
+          <div class="stat-label" data-tool-i18n="kpiMonthlyNet">Monthly Take-Home Pay</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value is-negative" id="sal-res-ded">-</div>
+          <div class="stat-label" data-tool-i18n="kpiMonthlyDed">Total Monthly Deductions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="sal-res-annual-net">-</div>
+          <div class="stat-label" data-tool-i18n="kpiAnnualNet">Annual Take-Home Pay</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="sal-res-rate">-</div>
+          <div class="stat-label" data-tool-i18n="kpiEffRate">Effective Deduction Rate</div>
+        </div>
+      </div>
+
+      <div class="sal-breakdown">
+        <div class="sal-breakdown-title" data-tool-i18n="breakdownTitle">Monthly Deduction Breakdown</div>
+        <div class="sal-kv-grid" id="sal-kv-grid"></div>
+      </div>
+    </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="salaryCalculator" data-tool-tag="Calculator">
+      <h2 id="tool-guide-title">About Net Salary &amp; Take-Home Pay Calculator</h2>
+      <p class="tool-seo-summary">Estimate monthly take-home pay, income tax, and social insurance deductions from annual or monthly pre-tax salary with non-taxable allowance and dependent support.</p>
+      <ul class="tool-seo-list">
+        <li>Supports both Annual Salary and Monthly Salary input modes with automatic conversion.</li>
+        <li>Includes Korea Standard deduction mode (National Pension, Health, Long-Term Care, Employment, Income &amp; Local Tax) and Custom Rate mode.</li>
+        <li>Accounts for monthly non-taxable allowances and dependent count, with one-click summary copying.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/salary-calculator-guide/">Read the full Net Salary &amp; Take-Home Pay Calculator guide →</a>
+      <h3 class="tool-related-title">Related Calculator &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../profitMarginCalculator/" data-related-folder="profitMarginCalculator">Profit Margin &amp; ROAS Calculator</a>
+        <a class="related-chip" href="../compoundInterestCalculator/" data-related-folder="compoundInterestCalculator">Compound Interest Calculator</a>
+        <a class="related-chip" href="../vatTaxCalculator/" data-related-folder="vatTaxCalculator">VAT &amp; Sales Tax Calculator</a>
+        <a class="related-chip" href="../unitConverter/" data-related-folder="unitConverter">Universal Unit Converter</a>
+      </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"연봉·월급 실수령액 계산기는 이직·연봉 협상·취업 준비 시 세전 연봉이나 월급에서 4대보험과 소득세를 공제한 뒤 실제로 통장에 들어오는 월 실수령액을 빠르게 확인하는 급여 계산 도구입니다. 비과세 식대 수당과 부양가족 수까지 반영해 현실적인 수령액을 가늠할 수 있습니다.","highlights":["연봉 기준 / 월급 기준 양방향 전환: 세전 연봉을 입력하거나 월 급여를 입력하면 상호 자동 환산되어 편리하게 비교할 수 있습니다.","한국 4대보험·근로소득세 및 직접 입력 모드: 국민연금, 건강보험, 장기요양보험, 고용보험, 근로소득세, 지방소득세를 한 번에 산출하며, 프리랜서나 해외 급여처럼 공제율을 직접 입력해 계산하는 모드도 지원합니다.","비과세 수당 및 부양가족 반영: 월 비과세 수당(식대 등)과 본인 포함 부양가족 수에 따른 공제 차이를 즉시 확인할 수 있습니다.","월 공제 상세 내역 및 결과 복사: 실효 공제율과 항목별 월 공제 금액을 정리해 보여주며 버튼 한 번으로 결과를 복사할 수 있습니다."]}}</script>
+    </section>
+    <!-- SEO-GUIDE-END -->
+
+    <section class="panel comments-card" aria-labelledby="comments-title">
+      <div class="comments-header">
+        <h2 id="comments-title" data-i18n="comments.title">Comments</h2>
+        <p data-i18n="comments.desc">Share feedback, bug reports, or feature requests.</p>
+      </div>
+      <div id="comments" data-tool-id="salary-calculator"></div>
+      <div id="comments-setup" class="comments-setup" hidden></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../shared/tools-registry.js?v=20261214-2"></script>
+  <script src="../shared/i18n.js?v=20261214-2"></script>
+  <script src="./app.js?v=20261214-2"></script>
+  <script type="module" src="../barcodeGen/comments.js"></script>
+</body>
+</html>
