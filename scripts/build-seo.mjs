@@ -560,8 +560,12 @@ ${guidesHtml}
 
   html = html.replace(/<script>\s*\(function \(\) \{[\s\S]*?\}\)\(\);\s*<\/script>/i, clientScript);
   html = html.replace(
+    /<script\s+src="\.\/shared\/tools-registry\.js(?:\?[^"]*)?"\s*><\/script>/i,
+    '<script src="./shared/tools-registry.js?v=20261214-1"></script>'
+  );
+  html = html.replace(
     /<script\s+src="\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
-    '<script src="./shared/i18n.js?v=20261213-3"></script>'
+    '<script src="./shared/i18n.js?v=20261214-1"></script>'
   );
   fs.writeFileSync(indexPath, html, "utf8");
 }
@@ -684,8 +688,8 @@ ${itemsHtml}
     </div>
   </footer>
 
-  <script src="../shared/tools-registry.js"></script>
-  <script src="../shared/i18n.js?v=20261213-3"></script>
+  <script src="../shared/tools-registry.js?v=20261214-1"></script>
+  <script src="../shared/i18n.js?v=20261214-1"></script>
   <script>
     (function () {
       "use strict";
@@ -890,8 +894,8 @@ ${relatedHtml}
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js"></script>
-  <script src="../../shared/i18n.js?v=20261213-3"></script>
+  <script src="../../shared/tools-registry.js?v=20261214-1"></script>
+  <script src="../../shared/i18n.js?v=20261214-1"></script>
   <script>
     (function () {
       "use strict";
@@ -1108,8 +1112,12 @@ ${relatedHtml}
     }
 
     html = html.replace(
+      /<script\s+src="\.\.\/shared\/tools-registry\.js(?:\?[^"]*)?"\s*><\/script>/i,
+      '<script src="../shared/tools-registry.js?v=20261214-1"></script>'
+    );
+    html = html.replace(
       /<script\s+src="\.\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
-      '<script src="../shared/i18n.js?v=20261213-3"></script>'
+      '<script src="../shared/i18n.js?v=20261214-1"></script>'
     );
 
     fs.writeFileSync(filePath, html, "utf8");

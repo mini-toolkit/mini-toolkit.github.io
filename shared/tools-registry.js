@@ -1,5 +1,137 @@
 window.MINI_TOOLKIT_TOOLS = [
   {
+    "id": "profit-margin-calculator",
+    "folder": "profitMarginCalculator",
+    "icon": "MGN",
+    "tag": "Calculator",
+    "i18n": {
+      "en": {
+        "name": "Profit Margin & ROAS Calculator",
+        "desc": "Calculate unit net profit, margin rate, break-even ROAS, and monthly sales target across e-commerce platforms."
+      },
+      "zh": {
+        "name": "电商利润率与 ROAS 盈亏平衡计算器",
+        "desc": "输入售价、进货成本、平台佣金、支付手续费、运费、广告费和税率，立即算出单件净利润、净利率、盈亏平衡 ROAS 及目标销量。"
+      },
+      "hi": {
+        "name": "प्रॉफ़िट मार्जिन और ROAS कैलकुलेटर",
+        "desc": "ई-कॉमर्स विक्रेताओं के लिए प्रति यूनिट शुद्ध लाभ, मार्जिन %, ब्रेक-ईवन ROAS और मासिक बिक्री लक्ष्य की तुरंत गणना करें।"
+      },
+      "es": {
+        "name": "Calculadora de Margen y ROAS",
+        "desc": "Calcula el beneficio neto por unidad, margen %, ROAS de equilibrio y ventas mensuales necesarias en tu tienda online."
+      },
+      "fr": {
+        "name": "Calculateur de Marge & ROAS",
+        "desc": "Calculez le bénéfice net unitaire, le taux de marge, le ROAS d'équilibre et l'objectif de ventes mensuelles e-commerce."
+      },
+      "ko": {
+        "name": "마진·수수료·ROAS 계산기",
+        "desc": "판매가, 매입원가, 플랫폼·결제 수수료, 배송비, 광고비, 부가세를 반영해 개당 순수익, 마진율, 손익분기 ROAS, 목표 판매량을 계산합니다."
+      },
+      "ja": {
+        "name": "利益率・手数料・ROAS計算機",
+        "desc": "販売価格・仕入原価・各種手数料・送料・広告費・消費税から、1個あたり純利益・利益率・損益分岐ROAS・必要販売数を即座に算出します。"
+      },
+      "pt": {
+        "name": "Calculadora de Margem e ROAS",
+        "desc": "Calcule lucro líquido por unidade, margem %, ROAS de equilíbrio e meta mensal de vendas para e-commerce e delivery."
+      },
+      "de": {
+        "name": "Margen-, Gebühren- & ROAS-Rechner",
+        "desc": "Berechnen Sie Stückgewinn, Nettomarge, Break-Even-ROAS und benötigte Monatsverkäufe inklusive Marktplatz- und Werbekosten."
+      }
+    }
+  },
+  {
+    "id": "compound-interest-calculator",
+    "folder": "compoundInterestCalculator",
+    "icon": "CMP",
+    "tag": "Calculator",
+    "i18n": {
+      "en": {
+        "name": "Compound Interest Calculator",
+        "desc": "Calculate compound interest, after-tax investment returns, and year-by-year asset growth with monthly deposits."
+      },
+      "zh": {
+        "name": "复利与定投收益计算器",
+        "desc": "输入初始资金、每月定投、年化收益率、投资年限、复利周期与利息税率，即时计算税前/税后收益并生成年度增长表。"
+      },
+      "hi": {
+        "name": "चक्रवृद्धि ब्याज और निवेश कैलकुलेटर",
+        "desc": "प्रारंभिक निवेश, मासिक जमा, वार्षिक रिटर्न, कर दर और मासिक/वार्षिक चक्रवृद्धि के आधार पर कुल शुद्ध राशि और वार्षिक वृद्धि देखें।"
+      },
+      "es": {
+        "name": "Calculadora de Interés Compuesto",
+        "desc": "Simula el crecimiento de tus ahorros e inversiones con aportes mensuales, capitalización mensual o anual, impuestos y tabla año a año."
+      },
+      "fr": {
+        "name": "Calculateur d'Intérêts Composés",
+        "desc": "Estimez le capital versé, les intérêts bruts et nets d'impôt, le montant final et l'évolution annuelle avec épargne mensuelle."
+      },
+      "ko": {
+        "name": "복리·적금·투자 수익 계산기",
+        "desc": "초기 투자금, 매월 추가 납입액, 연 수익률, 복리 주기, 이자소득세를 반영해 세전·세후 수익과 연도별 자산 성장표를 계산합니다."
+      },
+      "ja": {
+        "name": "複利・積立・投資リターン計算機",
+        "desc": "初期投資額・毎月積立・年利・運用年数・複利周期・税率から、元本合計・税引前後利益・最終金額と年別推移表を計算します。"
+      },
+      "pt": {
+        "name": "Calculadora de Juros Compostos",
+        "desc": "Calcule o total investido, juros brutos e líquidos após imposto, saldo final e tabela anual com aportes mensais."
+      },
+      "de": {
+        "name": "Zinseszins- & Sparplanrechner",
+        "desc": "Berechnen Sie eingezahltes Kapital, Zinsen vor und nach Steuern sowie das Endvermögen inklusive jährlicher Wachstumstabelle."
+      }
+    }
+  },
+  {
+    "id": "vat-tax-calculator",
+    "folder": "vatTaxCalculator",
+    "icon": "VAT",
+    "tag": "Calculator",
+    "i18n": {
+      "en": {
+        "name": "VAT & Sales Tax Calculator",
+        "desc": "Calculate VAT and total price forward or extract supply price and tax backwards with country tax rate presets."
+      },
+      "zh": {
+        "name": "增值税 (VAT) 正向与反算计算器",
+        "desc": "支持“不含税价→含税总额”及“含税总额→不含税价与税额”双向即时计算，内置多国常用税率快捷按钮与一键复制。"
+      },
+      "hi": {
+        "name": "VAT और बिक्री कर कैलकुलेटर",
+        "desc": "आपूर्ति मूल्य से कुल राशि या कुल राशि से मूल मूल्य और VAT दोनों दिशाओं में तुरंत गणना करें और एक क्लिक में कॉपी करें।"
+      },
+      "es": {
+        "name": "Calculadora de IVA e Impuestos",
+        "desc": "Calcula el IVA desde la base imponible o extrae base e impuesto desde el total con botones de tasas rápidas y copia en un clic."
+      },
+      "fr": {
+        "name": "Calculateur de TVA HT / TTC",
+        "desc": "Calculez la TVA du HT au TTC ou inversement du TTC au HT avec taux rapides par pays et copie instantanée."
+      },
+      "ko": {
+        "name": "부가세·VAT 역산 계산기",
+        "desc": "공급가액 기준 부가세 합산과 합계 금액(VAT 포함) 기준 공급가액·부가세 역산을 양방향 지원하며 결과를 원클릭 복사합니다."
+      },
+      "ja": {
+        "name": "消費税・VAT 逆算計算機",
+        "desc": "税抜価格からの加算と税込合計からの逆算を双方向に計算。主要税率ボタンとワンクリックコピーに対応しています。"
+      },
+      "pt": {
+        "name": "Calculadora de IVA e Impostos",
+        "desc": "Calcule o imposto a partir do valor base ou faça o cálculo reverso a partir do total com alíquotas rápidas e cópia em um clique."
+      },
+      "de": {
+        "name": "Mehrwertsteuer- & Netto-Brutto-Rechner",
+        "desc": "Berechnen Sie Netto zu Brutto sowie rückwärts Brutto zu Netto & MwSt. mit Schnellwahl-Steuersätzen und Ein-Klick-Kopie."
+      }
+    }
+  },
+  {
     "id": "table-copy",
     "folder": "tableCopy",
     "icon": "TBL",

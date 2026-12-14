@@ -2,45 +2,48 @@
 
 🌐 **Live Site:** https://mini-toolkit.github.io/
 
-A collection of **31 fast, privacy-friendly browser utilities** that run 100% locally in your browser using JavaScript — no server uploads required.
+A collection of **34 fast, privacy-friendly browser utilities** that run 100% locally in your browser using JavaScript — no server uploads required.
 
 ## Features
-- **31 Independent Web Tools**: Each tool has its own clean URL and works directly in the browser.
+- **34 Independent Web Tools**: Each tool has its own clean URL and works directly in the browser.
 - **9 Languages Supported**: English, 中文, हिन्दी, Español, Français, 日本語, Português, Deutsch, 한국어.
-- **Built-in Guides**: Usage guides for all 31 tools available in the Blog tab.
+- **Built-in Guides**: Usage guides for all 34 tools available in the Blog tab.
 
-## Tools Directory (31)
+## Tools Directory (34)
 
 | # | Tool | Korean | Category | Live URL |
 |---|---|---|---|---|
-| 1 | Web Table Copy Bookmarklet | 웹페이지 표 복사 북마클릿 | Productivity | [tableCopy/](https://mini-toolkit.github.io/tableCopy/) |
-| 2 | Barcode & QR Code Generator | 바코드 / QR코드 생성기 | Generator | [barcodeGen/](https://mini-toolkit.github.io/barcodeGen/) |
-| 3 | Image to PDF Converter | 이미지 → PDF 변환기 | Converter | [imageToPdf/](https://mini-toolkit.github.io/imageToPdf/) |
-| 4 | JSON Formatter & Validator | JSON 포맷터 | Developer | [jsonFormatter/](https://mini-toolkit.github.io/jsonFormatter/) |
-| 5 | Base64 Encoder / Decoder | Base64 인코더 / 디코더 | Encoding | [base64Converter/](https://mini-toolkit.github.io/base64Converter/) |
-| 6 | Word, Character & Byte Counter | 글자수 & 바이트 계산기 | Text | [textCounter/](https://mini-toolkit.github.io/textCounter/) |
-| 7 | URL Encoder / Decoder | URL 인코더 / 디코더 | Encoding | [urlEncoder/](https://mini-toolkit.github.io/urlEncoder/) |
-| 8 | UUID v4 Generator | UUID v4 생성기 | Generator | [uuidGenerator/](https://mini-toolkit.github.io/uuidGenerator/) |
-| 9 | Strong Password Generator | 강력한 비밀번호 생성기 | Security | [passwordGenerator/](https://mini-toolkit.github.io/passwordGenerator/) |
-| 10 | SHA Hash Generator | SHA 해시 생성기 | Security | [hashGenerator/](https://mini-toolkit.github.io/hashGenerator/) |
-| 11 | Unix Timestamp Converter | Unix 타임스탬프 변환기 | Developer | [timestampConverter/](https://mini-toolkit.github.io/timestampConverter/) |
-| 12 | Color Converter & Picker | 색상 코드 변환기 | Design | [colorConverter/](https://mini-toolkit.github.io/colorConverter/) |
-| 13 | Image Resizer & Compressor | 이미지 리사이저 & 압축기 | Converter | [imageResizer/](https://mini-toolkit.github.io/imageResizer/) |
-| 14 | Text Case Converter | 영문 대소문자 & 케이스 변환기 | Text | [caseConverter/](https://mini-toolkit.github.io/caseConverter/) |
-| 15 | Text Diff Checker | 텍스트 비교기 (Diff) | Developer | [diffChecker/](https://mini-toolkit.github.io/diffChecker/) |
-| 16 | Regex Tester | 정규식 테스터 (Regex) | Developer | [regexTester/](https://mini-toolkit.github.io/regexTester/) |
-| 17 | Markdown Live Previewer | 마크다운 미리보기 & HTML 변환 | Text | [markdownPreview/](https://mini-toolkit.github.io/markdownPreview/) |
-| 18 | CSV ↔ JSON Converter | CSV ↔ JSON 변환기 | Converter | [csvJsonConverter/](https://mini-toolkit.github.io/csvJsonConverter/) |
-| 19 | JWT Token Decoder | JWT 토큰 디코더 | Security | [jwtDecoder/](https://mini-toolkit.github.io/jwtDecoder/) |
-| 20 | Lorem Ipsum Generator | Lorem Ipsum 더미 텍스트 생성기 | Generator | [loremGenerator/](https://mini-toolkit.github.io/loremGenerator/) |
-| 21 | Universal Unit Converter | 만능 단위 변환기 | Calculator | [unitConverter/](https://mini-toolkit.github.io/unitConverter/) |
-| 22 | BMI & Calorie Calculator | BMI & 일일 칼로리 계산기 | Calculator | [bmiCalculator/](https://mini-toolkit.github.io/bmiCalculator/) |
-| 23 | Percentage Calculator | 퍼센트(%) 계산기 | Calculator | [percentageCalculator/](https://mini-toolkit.github.io/percentageCalculator/) |
-| 24 | Loan & EMI Calculator | 대출 이자 & 월 상환금 계산기 | Calculator | [loanCalculator/](https://mini-toolkit.github.io/loanCalculator/) |
-| 25 | Age & Date Difference Calculator | 만 나이 & 날짜 차이 계산기 | Calculator | [ageCalculator/](https://mini-toolkit.github.io/ageCalculator/) |
-| 26 | Pomodoro Focus Timer | 뽀모도로 집중 타이머 | Productivity | [pomodoroTimer/](https://mini-toolkit.github.io/pomodoroTimer/) |
-| 27 | Stopwatch & Countdown Timer | 스톱워치 & 카운트다운 | Productivity | [stopwatchTimer/](https://mini-toolkit.github.io/stopwatchTimer/) |
-| 28 | World Timezone Converter | 세계 시간 & 타임존 변환기 | Productivity | [timezoneConverter/](https://mini-toolkit.github.io/timezoneConverter/) |
-| 29 | Number Base Converter | 진법 변환기 (2·8·10·16진수) | Developer | [numberBaseConverter/](https://mini-toolkit.github.io/numberBaseConverter/) |
-| 30 | HTML Entity Encoder / Decoder | HTML 엔티티 인코더 / 디코더 | Encoding | [htmlEntityConverter/](https://mini-toolkit.github.io/htmlEntityConverter/) |
-| 31 | Aspect Ratio & Resolution Calculator | 화면 비율 & 해상도 계산기 | Design | [aspectRatioCalculator/](https://mini-toolkit.github.io/aspectRatioCalculator/) |
+| 1 | Profit Margin & ROAS Calculator | 마진·수수료·ROAS 계산기 | Calculator | [profitMarginCalculator/](https://mini-toolkit.github.io/profitMarginCalculator/) |
+| 2 | Compound Interest Calculator | 복리·적금·투자 수익 계산기 | Calculator | [compoundInterestCalculator/](https://mini-toolkit.github.io/compoundInterestCalculator/) |
+| 3 | VAT & Sales Tax Calculator | 부가세·VAT 역산 계산기 | Calculator | [vatTaxCalculator/](https://mini-toolkit.github.io/vatTaxCalculator/) |
+| 4 | Web Table Copy Bookmarklet | 웹페이지 표 복사 북마클릿 | Productivity | [tableCopy/](https://mini-toolkit.github.io/tableCopy/) |
+| 5 | Barcode & QR Code Generator | 바코드 / QR코드 생성기 | Generator | [barcodeGen/](https://mini-toolkit.github.io/barcodeGen/) |
+| 6 | Image to PDF Converter | 이미지 → PDF 변환기 | Converter | [imageToPdf/](https://mini-toolkit.github.io/imageToPdf/) |
+| 7 | JSON Formatter & Validator | JSON 포맷터 | Developer | [jsonFormatter/](https://mini-toolkit.github.io/jsonFormatter/) |
+| 8 | Base64 Encoder / Decoder | Base64 인코더 / 디코더 | Encoding | [base64Converter/](https://mini-toolkit.github.io/base64Converter/) |
+| 9 | Word, Character & Byte Counter | 글자수 & 바이트 계산기 | Text | [textCounter/](https://mini-toolkit.github.io/textCounter/) |
+| 10 | URL Encoder / Decoder | URL 인코더 / 디코더 | Encoding | [urlEncoder/](https://mini-toolkit.github.io/urlEncoder/) |
+| 11 | UUID v4 Generator | UUID v4 생성기 | Generator | [uuidGenerator/](https://mini-toolkit.github.io/uuidGenerator/) |
+| 12 | Strong Password Generator | 강력한 비밀번호 생성기 | Security | [passwordGenerator/](https://mini-toolkit.github.io/passwordGenerator/) |
+| 13 | SHA Hash Generator | SHA 해시 생성기 | Security | [hashGenerator/](https://mini-toolkit.github.io/hashGenerator/) |
+| 14 | Unix Timestamp Converter | Unix 타임스탬프 변환기 | Developer | [timestampConverter/](https://mini-toolkit.github.io/timestampConverter/) |
+| 15 | Color Converter & Picker | 색상 코드 변환기 | Design | [colorConverter/](https://mini-toolkit.github.io/colorConverter/) |
+| 16 | Image Resizer & Compressor | 이미지 리사이저 & 압축기 | Converter | [imageResizer/](https://mini-toolkit.github.io/imageResizer/) |
+| 17 | Text Case Converter | 영문 대소문자 & 케이스 변환기 | Text | [caseConverter/](https://mini-toolkit.github.io/caseConverter/) |
+| 18 | Text Diff Checker | 텍스트 비교기 (Diff) | Developer | [diffChecker/](https://mini-toolkit.github.io/diffChecker/) |
+| 19 | Regex Tester | 정규식 테스터 (Regex) | Developer | [regexTester/](https://mini-toolkit.github.io/regexTester/) |
+| 20 | Markdown Live Previewer | 마크다운 미리보기 & HTML 변환 | Text | [markdownPreview/](https://mini-toolkit.github.io/markdownPreview/) |
+| 21 | CSV ↔ JSON Converter | CSV ↔ JSON 변환기 | Converter | [csvJsonConverter/](https://mini-toolkit.github.io/csvJsonConverter/) |
+| 22 | JWT Token Decoder | JWT 토큰 디코더 | Security | [jwtDecoder/](https://mini-toolkit.github.io/jwtDecoder/) |
+| 23 | Lorem Ipsum Generator | Lorem Ipsum 더미 텍스트 생성기 | Generator | [loremGenerator/](https://mini-toolkit.github.io/loremGenerator/) |
+| 24 | Universal Unit Converter | 만능 단위 변환기 | Calculator | [unitConverter/](https://mini-toolkit.github.io/unitConverter/) |
+| 25 | BMI & Calorie Calculator | BMI & 일일 칼로리 계산기 | Calculator | [bmiCalculator/](https://mini-toolkit.github.io/bmiCalculator/) |
+| 26 | Percentage Calculator | 퍼센트(%) 계산기 | Calculator | [percentageCalculator/](https://mini-toolkit.github.io/percentageCalculator/) |
+| 27 | Loan & EMI Calculator | 대출 이자 & 월 상환금 계산기 | Calculator | [loanCalculator/](https://mini-toolkit.github.io/loanCalculator/) |
+| 28 | Age & Date Difference Calculator | 만 나이 & 날짜 차이 계산기 | Calculator | [ageCalculator/](https://mini-toolkit.github.io/ageCalculator/) |
+| 29 | Pomodoro Focus Timer | 뽀모도로 집중 타이머 | Productivity | [pomodoroTimer/](https://mini-toolkit.github.io/pomodoroTimer/) |
+| 30 | Stopwatch & Countdown Timer | 스톱워치 & 카운트다운 | Productivity | [stopwatchTimer/](https://mini-toolkit.github.io/stopwatchTimer/) |
+| 31 | World Timezone Converter | 세계 시간 & 타임존 변환기 | Productivity | [timezoneConverter/](https://mini-toolkit.github.io/timezoneConverter/) |
+| 32 | Number Base Converter | 진법 변환기 (2·8·10·16진수) | Developer | [numberBaseConverter/](https://mini-toolkit.github.io/numberBaseConverter/) |
+| 33 | HTML Entity Encoder / Decoder | HTML 엔티티 인코더 / 디코더 | Encoding | [htmlEntityConverter/](https://mini-toolkit.github.io/htmlEntityConverter/) |
+| 34 | Aspect Ratio & Resolution Calculator | 화면 비율 & 해상도 계산기 | Design | [aspectRatioCalculator/](https://mini-toolkit.github.io/aspectRatioCalculator/) |

@@ -1,4 +1,7 @@
 export const POST_SLUGS = {
+  profitMarginCalculator: "profit-margin-calculator-guide",
+  compoundInterestCalculator: "compound-interest-calculator-guide",
+  vatTaxCalculator: "vat-tax-calculator-guide",
   barcodeGen: "barcode-generator-guide",
   imageToPdf: "image-to-pdf-guide",
   jsonFormatter: "json-formatter-guide",
@@ -33,6 +36,231 @@ export const POST_SLUGS = {
 };
 
 export const GUIDES_CONTENT = {
+  profitMarginCalculator: {
+    toolSummary: "Calculate unit net profit, net margin rate, break-even ROAS, and required monthly sales volume across Smart Store, Coupang, delivery apps, Amazon, and Shopify.",
+    highlights: [
+      "One-click platform fee presets for Smart Store, Coupang, Delivery Apps, Amazon, and Shopify, plus custom fee editing.",
+      "Computes unit net profit, net margin percentage, break-even ROAS, and estimated net VAT together in real time.",
+      "Shows the exact monthly unit sales needed to reach your monthly net profit goal."
+    ],
+    en: `# Profit Margin & ROAS Calculator Guide
+
+## Overview
+
+The **[Profit Margin & ROAS Calculator](./profitMarginCalculator/)** helps online sellers, marketplace merchants, and small business owners verify whether a product actually leaves a healthy profit after every deduction. Instead of guessing from simple markup numbers, you can factor in product cost, marketplace commissions, payment gateway fees, shipping and packaging costs, ad spend per order, and value-added tax in one screen.
+
+## Key Features
+
+- **One-Click Platform Presets**: Switch instantly between Smart Store, Coupang, Delivery App, Amazon, Shopify, or Custom fee structures without looking up commission tables manually.
+- **Break-Even ROAS & Ad Efficiency**: Compare your current advertising ROAS against the break-even ROAS threshold so you know the exact return on ad spend required before losing money on an order.
+- **Monthly Income Goal Planner**: Enter your desired monthly net profit to see how many units you need to sell each month and the projected monthly revenue required.
+- **Detailed Unit Breakdown**: Inspect platform commission amount, payment fee amount, estimated net VAT, and total unit cost side by side, and copy a clean summary with one click.
+
+## How to Use
+
+1. Open the **[Profit Margin & ROAS Calculator](./profitMarginCalculator/)** and pick a platform preset (or select **Custom** to type your own fee percentages).
+2. Enter your **Selling Price**, **Product Cost**, **Shipping & Packaging**, and **Ad Cost per Unit**.
+3. Adjust the **VAT Rate (%)** and your **Target Monthly Net Profit**.
+4. Review the four headline cards—**Net Profit per Unit**, **Net Margin (%)**, **Break-Even ROAS**, and **Required Monthly Sales**—and click **Copy Summary** to save the figures.
+
+## Frequently Asked Questions
+
+### What does Break-Even ROAS mean?
+
+Break-even ROAS is the minimum return on ad spend needed so that your profit before ads covers your ad spend. For example, if your break-even ROAS is 250%, any campaign running above 250% generates net profit, while anything below 250% loses money per order.
+
+### How is VAT handled in the calculation?
+
+The calculator estimates net VAT on your remaining value-added margin after deductible costs, helping you avoid overstating take-home profit when comparing selling prices.
+
+## Privacy & Instant Calculation
+
+All pricing, margin, and sales-goal numbers stay strictly in your browser—your supplier costs and ad metrics are never sent to any external server.`,
+    ko: `# 마진·수수료·ROAS 계산기 사용 가이드
+
+## 개요
+
+**[마진·수수료·ROAS 계산기](./profitMarginCalculator/)**는 스마트스토어·쿠팡·배달앱·자사몰을 운영하는 이커머스 셀러와 소상공인이 상품 판매 시 실제로 남는 순수익을 한눈에 파악할 수 있도록 만든 수익성 분석 도구입니다. 판매가에서 매입원가만 빼고 마진을 계산했다가 수수료와 광고비 때문에 적자를 보는 일을 막아줍니다.
+
+## 주요 기능
+
+- **원클릭 플랫폼 수수료 프리셋**: 스마트스토어, 쿠팡, 배달앱, Amazon, Shopify 프리셋을 한 번만 누르면 플랫폼 수수료와 결제 수수료가 자동 입력되며, 직접 입력도 지원합니다.
+- **개당 순수익·마진율·손익분기 ROAS 즉시 계산**: 판매가, 매입원가, 배송·포장비, 개당 광고비, 부가세를 모두 반영해 개당 순수익과 순마진율, 광고 집행 시 손해를 보지 않는 최소 ROAS 기준을 계산합니다.
+- **목표 월 순수익 달성 판매량 역산**: 원하는 월 순수익 목표를 입력하면 매달 몇 개를 판매해야 하는지와 예상 월 매출 규모를 바로 확인할 수 있습니다.
+- **개당 비용 상세 내역 및 요약 복사**: 플랫폼·결제 수수료 금액과 예상 납부 부가세, 개당 총 비용을 정리해 보여주고 버튼 한 번으로 결과를 복사할 수 있습니다.
+
+## 사용 방법
+
+1. **[마진·수수료·ROAS 계산기](./profitMarginCalculator/)** 상단에서 판매 중인 마켓(스마트스토어, 쿠팡, 배달앱 등) 프리셋을 선택합니다.
+2. **판매가**, **매입원가**, **배송·포장비**, **개당 광고비**, **부가세율(%)**을 입력합니다.
+3. **목표 월 순수익**을 입력하면 상단 카드에 개당 순수익, 순마진율, 손익분기 ROAS, 필요 판매량이 즉시 표시됩니다.
+4. **결과 요약 복사** 버튼을 눌러 상품 기획 시트나 메모장에 바로 붙여넣으세요.
+
+## 자주 묻는 질문
+
+### 손익분기 ROAS는 어떻게 활용하나요?
+
+손익분기 ROAS는 광고비를 뺀 나머지 마진으로 광고비를 겨우 충당하는 기준점입니다. 예를 들어 손익분기 ROAS가 300%로 나온다면 실제 광고 효율(ROAS)이 300%보다 높아야 순수익이 남고, 그보다 낮으면 팔수록 손해가 발생합니다.
+
+### 입력한 원가나 마진 정보가 외부로 저장되나요?
+
+아니요. 모든 수익 계산은 사용자의 브라우저 안에서만 즉시 처리되므로 매입원가와 수수료 조건이 외부로 전송되거나 저장되지 않습니다.
+
+## 개인정보 및 안심 계산
+
+회원가입이나 로그인 없이 바로 사용할 수 있으며 민감한 사업 원가 데이터를 안전하게 비공개로 계산할 수 있습니다.`
+  },
+
+  compoundInterestCalculator: {
+    toolSummary: "Simulate compound interest growth with initial capital, recurring monthly deposits, monthly or annual compounding, interest tax deductions, and a year-by-year table.",
+    highlights: [
+      "Calculates Total Principal, Pre-Tax Interest, After-Tax Interest, and Final After-Tax Amount simultaneously.",
+      "Supports both monthly and annual compounding frequencies plus quick interest tax presets (0%, 9.9%, 15.4%, 20%).",
+      "Visualizes principal vs. interest share and generates a copyable year-by-year asset growth table."
+    ],
+    en: `# Compound Interest Calculator Guide
+
+## Overview
+
+The **[Compound Interest Calculator](./compoundInterestCalculator/)** models how your savings, fixed deposits, or long-term investments grow over time when returns compound alongside regular monthly contributions. By including interest income tax right inside the projection, you see the real take-home balance rather than an inflated pre-tax estimate.
+
+## Key Features
+
+- **Lump Sum + Monthly Deposits**: Combine a starting principal with steady monthly contributions to simulate savings plans, index funds, or retirement accounts.
+- **Monthly vs. Annual Compounding**: Toggle between monthly compounding and annual compounding to match how different financial products credit returns.
+- **After-Tax Return Breakdown**: Apply standard, preferential, or tax-free rates (with quick buttons for 0%, 9.9%, 15.4%, and 20%) to compare pre-tax interest against net after-tax interest.
+- **Year-by-Year Growth Table**: Inspect cumulative principal, pre-tax interest, after-tax interest, and final balance for every year, and copy the table data cleanly into spreadsheets.
+
+## How to Use
+
+1. Open the **[Compound Interest Calculator](./compoundInterestCalculator/)** and enter your **Initial Investment** and **Monthly Contribution**.
+2. Set the expected **Annual Return Rate (%)** and **Investment Period (Years)**.
+3. Choose **Monthly** or **Annually** for compounding frequency and pick or enter the **Interest Tax Rate (%)**.
+4. Review the four summary cards, the principal-vs-interest bar, and the yearly growth table below.
+
+## Frequently Asked Questions
+
+### How much difference does monthly vs. annual compounding make?
+
+Monthly compounding credits returns 12 times per year instead of once per year, so interest starts earning interest sooner. Over multi-year horizons, monthly compounding produces a higher final balance at the same nominal annual rate.
+
+### Why include an interest tax rate?
+
+Savings accounts, bonds, and taxable investment accounts deduct tax on earned interest. Including the tax rate helps you plan realistic post-tax financial goals.
+
+## Privacy & Instant Calculation
+
+All portfolio assumptions and savings targets remain completely private inside your browser with zero external data transmission.`,
+    ko: `# 복리·적금·투자 수익 계산기 사용 가이드
+
+## 개요
+
+**[복리·적금·투자 수익 계산기](./compoundInterestCalculator/)**는 초기 투자금과 매월 꾸준한 적립식 납입금이 시간이 지남에 따라 복리로 얼마나 불어나는지 시뮬레이션해 주는 금융 계산기입니다. 세전 이자뿐만 아니라 이자소득세를 제외한 실제 세후 수령액과 연도별 자산 성장 추이를 한 화면에서 확인할 수 있습니다.
+
+## 주요 기능
+
+- **거치식 + 적립식 동시 계산**: 초기 목돈 투자와 매월 추가 납입액을 함께 입력해 예·적금, 연금, 장기 투자 계획을 현실적으로 시뮬레이션합니다.
+- **월 복리 / 연 복리 주기 선택**: 금융 상품 구조에 맞게 월 복리와 연 복리를 자유롭게 전환해 수익 차이를 비교할 수 있습니다.
+- **세전·세후 이자 자동 비교**: 비과세(0%), 세금우대(9.9%), 일반과세(15.4%), 20% 빠른 세율 버튼과 직접 입력으로 실제 손에 쥐는 세후 수익을 확인합니다.
+- **원금·수익 비중 막대 및 연도별 표**: 납입원금과 세후 이자 비중을 직관적인 그래프로 보여주고, 연차별 누적 원금·이자·평가금액 표를 순수 텍스트로 복사할 수 있습니다.
+
+## 사용 방법
+
+1. **[복리·적금·투자 수익 계산기](./compoundInterestCalculator/)**에서 **초기 투자금**과 **매월 추가 납입액**을 입력합니다.
+2. 예상 **연 수익률(%)**과 **투자 기간(년)**을 설정합니다.
+3. **복리 주기**(월 복리 또는 연 복리)를 고르고 **이자소득세(%)**를 선택합니다.
+4. 상단 4개 결과 카드와 하단 연도별 성장 요약 표를 확인하고 필요 시 **요약 복사** 또는 **표 데이터 복사**를 활용합니다.
+
+## 자주 묻는 질문
+
+### 월 복리와 연 복리는 결과가 얼마나 다른가요?
+
+같은 연 수익률이라도 월 복리는 매달 발생한 이자가 원금에 합산되어 다음 달 이자를 낳기 때문에 투자 기간이 길어질수록 연 복리보다 최종 수령액이 커집니다.
+
+### 이자소득세 15.4%는 무엇인가요?
+
+일반 예금·적금이나 과세 계좌에서 이자·배당 소득이 발생할 때 원천징수되는 표준 세율(소득세 14% + 지방소득세 1.4%)입니다. 비과세나 절세 계좌를 계산할 때는 0% 또는 9.9% 버튼을 선택하면 됩니다.
+
+## 개인정보 및 안심 계산
+
+입력하신 자산 규모와 투자 계획은 브라우저 외부로 전송되지 않으므로 안심하고 시뮬레이션할 수 있습니다.`
+  },
+
+  vatTaxCalculator: {
+    toolSummary: "Calculate VAT and gross totals forward from supply price, or reverse-extract net supply price and tax from tax-inclusive amounts with country presets and one-click copy.",
+    highlights: [
+      "Bidirectional calculation: Supply Price → Total (Add VAT) and Total (incl. VAT) → Reverse Supply Price & VAT.",
+      "Quick country tax rate buttons for Korea (10%), Japan (10%), US (8%), UK/Europe (20%), plus Custom rate input.",
+      "Includes whole-number or 2-decimal rounding and individual one-click copy buttons for every result value."
+    ],
+    en: `# VAT & Sales Tax Calculator Guide
+
+## Overview
+
+The **[VAT & Sales Tax Calculator](./vatTaxCalculator/)** gives freelancers, store owners, accountants, and shoppers an instant way to compute value-added tax or sales tax in both directions. Whether you need to quote a tax-inclusive price from a net service fee or break down a receipt total into supply price and VAT for an invoice, all three figures update as you type.
+
+## Key Features
+
+- **Two-Way Calculation**: Switch effortlessly between **Supply Price → Total (Add VAT)** and **Total (incl. VAT) → Reverse Calculate**, or click **Swap Direction** at any time.
+- **Quick Regional Tax Presets**: Apply common tax rates—Korea 10%, Japan 10%, US 8%, or UK/Europe 20%—with a single click, or enter any custom percentage.
+- **Invoice-Friendly Rounding**: Choose **Whole Numbers** (ensuring Supply Price + VAT equals Total exactly when reverse-calculating) or **2 Decimal Places** for dollar/euro invoices.
+- **One-Click Copy**: Copy the Supply Price, VAT Amount, or Total individually with each card's Copy button, or copy all three lines together with **Copy All Results**.
+
+## How to Use
+
+1. Open the **[VAT & Sales Tax Calculator](./vatTaxCalculator/)** and select either **Add VAT** or **Reverse Calculate** mode.
+2. Click a regional preset button or type your own **Tax Rate (%)**.
+3. Enter the **Supply Price** or **Total Amount** and choose your preferred **Rounding** format.
+4. Click **Copy** on any result box or **Copy All Results** to paste directly into invoices, quotes, or spreadsheets.
+
+## Frequently Asked Questions
+
+### How does reverse VAT calculation work?
+
+When a total price already includes a 10% VAT, the tax is not 10% of the total—it is 10/110 of the total. The calculator divides the total by \`1 + (Tax Rate / 100)\` to recover the exact supply price, then subtracts that from the total to give the VAT amount.
+
+### Why does whole-number rounding guarantee Supply Price + VAT = Total?
+
+For tax invoices in whole-unit currencies, rounding supply price and VAT separately can sometimes cause a 1-unit mismatch. This tool sets VAT as \`Total - Rounded Supply Price\` in reverse mode so your invoice totals always reconcile cleanly.
+
+## Privacy & Instant Calculation
+
+All invoice amounts and tax calculations stay strictly on your device with zero external transmission.`,
+    ko: `# 부가세·VAT 역산 계산기 사용 가이드
+
+## 개요
+
+**[부가세·VAT 역산 계산기](./vatTaxCalculator/)**는 세금계산서 발행, 견적서 작성, 영수증 정산, 쇼핑몰 가격 책정 시 공급가액과 부가세(VAT)를 빠르고 정확하게 계산해 주는 도구입니다. 공급가액에서 부가세를 더하는 정산 계산은 물론, 부가세 포함 합계 금액에서 공급가액과 세액을 분리하는 역산 계산까지 양방향으로 즉시 처리합니다.
+
+## 주요 기능
+
+- **양방향 실시간 계산**: **공급가액 → 합계 (부가세 추가)**와 **합계(VAT 포함) → 공급가액·부가세 역산** 두 모드를 지원하며 **계산 방향 전환** 버튼으로 바로 바꿀 수 있습니다.
+- **국가별 빠른 세율 버튼**: 한국 10%, 일본 10%, 미국 8%, 영국·유럽 20% 세율을 클릭 한 번으로 적용하거나 원하는 세율을 직접 입력할 수 있습니다.
+- **정확한 단수(반올림) 처리**: 정수 단위(원 단위 반올림) 선택 시 역산 모드에서도 **공급가액 + 부가세 = 합계 금액**이 1원 오차 없이 딱 맞아 세금계산서 작성에 바로 쓸 수 있습니다.
+- **결과 원클릭 복사**: 공급가액, 부가세, 합계 금액 각각의 개별 복사 버튼과 세 항목을 한 번에 복사하는 **전체 결과 복사** 버튼을 제공합니다.
+
+## 사용 방법
+
+1. **[부가세·VAT 역산 계산기](./vatTaxCalculator/)** 상단에서 계산 방향(**부가세 추가** 또는 **역산**)을 선택합니다.
+2. 빠른 세율 버튼(예: 한국 10%)을 누르거나 원하는 **세율(%)**을 입력합니다.
+3. 금액 입력창에 **공급가액** 또는 **합계 금액**을 입력합니다.
+4. 계산된 **공급가액**, **부가세**, **합계 금액** 카드의 **복사** 버튼이나 **전체 결과 복사** 버튼을 눌러 바로 사용하세요.
+
+## 자주 묻는 질문
+
+### 부가세 포함 금액에서 10%를 빼면 역산 금액과 왜 다른가요?
+
+합계 금액(110,000원)에는 공급가액(100,000원)과 그 10%인 부가세(10,000원)가 합쳐져 있으므로, 합계에서 단순 10%(11,000원)를 빼면 공급가액이 적게 계산됩니다. 정확한 역산은 합계 금액을 \`1 + 세율(0.1)\`인 \`1.1\`로 나누어 공급가액을 구하는 방식입니다.
+
+### 소수점이 있는 외화 정산도 가능한가요?
+
+네. **반올림 단위**를 **소수점 둘째 자리**로 변경하면 달러·유로 등 소수점 단위 금액도 정확히 계산됩니다.
+
+## 개인정보 및 안심 계산
+
+입력한 거래 금액과 세금 내역은 외부로 저장되거나 전송되지 않고 화면에서 즉시 계산됩니다.`
+  },
+
   barcodeGen: {
     toolSummary: "Create 1D retail or logistics barcodes (CODE128, EAN, UPC, CODE39, ITF14) and customizable QR codes locally in your browser with instant PNG and SVG export.",
     highlights: [

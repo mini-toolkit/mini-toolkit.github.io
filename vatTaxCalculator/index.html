@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAT &amp; Sales Tax Calculator — Mini Toolkit</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Calculate VAT and total price forward or extract supply price and tax backwards with country tax rate presets." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/vatTaxCalculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="VAT &amp; Sales Tax Calculator — Mini Toolkit" />
+  <meta property="og:description" content="Calculate VAT and total price forward or extract supply price and tax backwards with country tax rate presets." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/vatTaxCalculator/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="VAT &amp; Sales Tax Calculator — Mini Toolkit" />
+  <meta name="twitter:description" content="Calculate VAT and total price forward or extract supply price and tax backwards with country tax rate presets." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VAT & Sales Tax Calculator","alternateName":"부가세·VAT 역산 계산기","url":"https://mini-toolkit.github.io/vatTaxCalculator/","description":"Calculate VAT and total price forward or extract supply price and tax backwards with country tax rate presets.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"VAT & Sales Tax Calculator","item":"https://mini-toolkit.github.io/vatTaxCalculator/"}]}</script>
+  <!-- /SEO Meta -->
+  <link rel="stylesheet" href="../shared/tool-common.css" />
+  <style>
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: #a1a1aa;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .preset-section {
+      margin-bottom: 16px;
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vat-stat-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vat-stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-mini-copy {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-mini-copy:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .stat-value.is-accent {
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-tool-id="vat-tax-calculator">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
+    <div class="page-header">
+      <h1 class="page-title">VAT &amp; Sales Tax Calculator</h1>
+      <p class="page-desc">Calculate VAT and total price forward or extract supply price and tax backwards with country tax rate presets.</p>
+    </div>
+
+    <div class="panel">
+      <div class="mode-tabs" id="vat-modes">
+        <button type="button" class="mode-tab active" data-mode="add" data-tool-i18n="modeAdd">Supply Price → Total (Add VAT)</button>
+        <button type="button" class="mode-tab" data-mode="extract" data-tool-i18n="modeExtract">Total (incl. VAT) → Reverse Calculate</button>
+      </div>
+
+      <div class="preset-section">
+        <span class="field-label" data-tool-i18n="presetLabel">Quick Tax Rate Presets</span>
+        <div class="preset-pills" id="vat-presets">
+          <button type="button" class="cat-pill active" data-preset="kr" data-rate="10" data-tool-i18n="presetKr">Korea 10%</button>
+          <button type="button" class="cat-pill" data-preset="jp" data-rate="10" data-tool-i18n="presetJp">Japan 10%</button>
+          <button type="button" class="cat-pill" data-preset="us" data-rate="8" data-tool-i18n="presetUs">US 8%</button>
+          <button type="button" class="cat-pill" data-preset="eu" data-rate="20" data-tool-i18n="presetEu">UK / Europe 20%</button>
+          <button type="button" class="cat-pill" data-preset="custom" data-tool-i18n="presetCustom">Custom</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="vat-amount" id="vat-amount-label" data-tool-i18n="lblSupplyInput">Supply Price (Excl. VAT)</label>
+          <input id="vat-amount" type="number" class="text-input-box" min="0" step="100" value="100000" />
+        </div>
+        <div>
+          <label class="field-label" for="vat-rate" data-tool-i18n="lblRate">Tax Rate (%)</label>
+          <input id="vat-rate" type="number" class="text-input-box" min="0" max="100" step="0.1" value="10" />
+        </div>
+        <div>
+          <label class="field-label" for="vat-round" data-tool-i18n="lblRounding">Rounding</label>
+          <select id="vat-round" class="text-input-box">
+            <option value="int" data-tool-i18n="roundInt">Whole Numbers</option>
+            <option value="dec2" data-tool-i18n="roundDec2">2 Decimal Places</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:16px;margin-bottom:0;">
+        <button type="button" class="btn btn-primary" id="vat-copy-all" data-tool-i18n="btnCopyAll">Copy All Results</button>
+        <button type="button" class="btn" id="vat-swap" data-tool-i18n="btnSwap">Swap Direction</button>
+        <button type="button" class="btn" id="vat-reset" data-tool-i18n="btnReset">Reset</button>
+      </div>
+      <div id="vat-status" class="status-bar" role="status"></div>
+
+      <div class="stats-row" style="margin-top:16px;">
+        <div class="stat-box vat-stat-box">
+          <div class="vat-stat-head">
+            <span class="stat-label" data-tool-i18n="resSupply">Supply Price</span>
+            <button type="button" class="btn-mini-copy" data-copy-target="supply" data-tool-i18n="btnCopyOne">Copy</button>
+          </div>
+          <div class="stat-value" id="vat-res-supply">-</div>
+        </div>
+        <div class="stat-box vat-stat-box">
+          <div class="vat-stat-head">
+            <span class="stat-label" data-tool-i18n="resTax">VAT Amount</span>
+            <button type="button" class="btn-mini-copy" data-copy-target="tax" data-tool-i18n="btnCopyOne">Copy</button>
+          </div>
+          <div class="stat-value" id="vat-res-tax">-</div>
+        </div>
+        <div class="stat-box vat-stat-box">
+          <div class="vat-stat-head">
+            <span class="stat-label" data-tool-i18n="resTotal">Total (Incl. VAT)</span>
+            <button type="button" class="btn-mini-copy" data-copy-target="total" data-tool-i18n="btnCopyOne">Copy</button>
+          </div>
+          <div class="stat-value is-accent" id="vat-res-total">-</div>
+        </div>
+      </div>
+    </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="vatTaxCalculator" data-tool-tag="Calculator">
+      <h2 id="tool-guide-title">About VAT &amp; Sales Tax Calculator</h2>
+      <p class="tool-seo-summary">Calculate VAT and gross totals forward from supply price, or reverse-extract net supply price and tax from tax-inclusive amounts with country presets and one-click copy.</p>
+      <ul class="tool-seo-list">
+        <li>Bidirectional calculation: Supply Price → Total (Add VAT) and Total (incl. VAT) → Reverse Supply Price &amp; VAT.</li>
+        <li>Quick country tax rate buttons for Korea (10%), Japan (10%), US (8%), UK/Europe (20%), plus Custom rate input.</li>
+        <li>Includes whole-number or 2-decimal rounding and individual one-click copy buttons for every result value.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/vat-tax-calculator-guide/">Read the full VAT &amp; Sales Tax Calculator guide →</a>
+      <h3 class="tool-related-title">Related Calculator &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../profitMarginCalculator/" data-related-folder="profitMarginCalculator">Profit Margin &amp; ROAS Calculator</a>
+        <a class="related-chip" href="../compoundInterestCalculator/" data-related-folder="compoundInterestCalculator">Compound Interest Calculator</a>
+        <a class="related-chip" href="../unitConverter/" data-related-folder="unitConverter">Universal Unit Converter</a>
+        <a class="related-chip" href="../bmiCalculator/" data-related-folder="bmiCalculator">BMI &amp; Calorie Calculator</a>
+      </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"부가세·VAT 역산 계산기는 세금계산서 발행, 견적서 작성, 영수증 정산, 쇼핑몰 가격 책정 시 공급가액과 부가세(VAT)를 빠르고 정확하게 계산해 주는 도구입니다. 공급가액에서 부가세를 더하는 정산 계산은 물론, 부가세 포함 합계 금액에서 공급가액과 세액을 분리하는 역산 계산까지 양방향으로 즉시 처리합니다.","highlights":["양방향 실시간 계산: 공급가액 → 합계 (부가세 추가)와 합계(VAT 포함) → 공급가액·부가세 역산 두 모드를 지원하며 계산 방향 전환 버튼으로 바로 바꿀 수 있습니다.","국가별 빠른 세율 버튼: 한국 10%, 일본 10%, 미국 8%, 영국·유럽 20% 세율을 클릭 한 번으로 적용하거나 원하는 세율을 직접 입력할 수 있습니다.","정확한 단수(반올림) 처리: 정수 단위(원 단위 반올림) 선택 시 역산 모드에서도 공급가액 + 부가세 = 합계 금액이 1원 오차 없이 딱 맞아 세금계산서 작성에 바로 쓸 수 있습니다.","결과 원클릭 복사: 공급가액, 부가세, 합계 금액 각각의 개별 복사 버튼과 세 항목을 한 번에 복사하는 전체 결과 복사 버튼을 제공합니다."]}}</script>
+    </section>
+    <!-- SEO-GUIDE-END -->
+
+    <section class="panel comments-card" aria-labelledby="comments-title">
+      <div class="comments-header">
+        <h2 id="comments-title" data-i18n="comments.title">Comments</h2>
+        <p data-i18n="comments.desc">Share feedback, bug reports, or feature requests.</p>
+      </div>
+      <div id="comments" data-tool-id="vat-tax-calculator"></div>
+      <div id="comments-setup" class="comments-setup" hidden></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../shared/tools-registry.js?v=20261214-1"></script>
+  <script src="../shared/i18n.js?v=20261214-1"></script>
+  <script src="./app.js?v=20261214-1"></script>
+  <script type="module" src="../barcodeGen/comments.js"></script>
+</body>
+</html>

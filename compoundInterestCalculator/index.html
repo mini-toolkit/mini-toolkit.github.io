@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compound Interest Calculator — Mini Toolkit</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Calculate compound interest, after-tax investment returns, and year-by-year asset growth with monthly deposits." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/compoundInterestCalculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Compound Interest Calculator — Mini Toolkit" />
+  <meta property="og:description" content="Calculate compound interest, after-tax investment returns, and year-by-year asset growth with monthly deposits." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/compoundInterestCalculator/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Compound Interest Calculator — Mini Toolkit" />
+  <meta name="twitter:description" content="Calculate compound interest, after-tax investment returns, and year-by-year asset growth with monthly deposits." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest Calculator","alternateName":"복리·적금·투자 수익 계산기","url":"https://mini-toolkit.github.io/compoundInterestCalculator/","description":"Calculate compound interest, after-tax investment returns, and year-by-year asset growth with monthly deposits.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Compound Interest Calculator","item":"https://mini-toolkit.github.io/compoundInterestCalculator/"}]}</script>
+  <!-- /SEO Meta -->
+  <link rel="stylesheet" href="../shared/tool-common.css" />
+  <style>
+    .tax-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tax-presets-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .stat-value.is-accent {
+      color: var(--accent);
+    }
+
+    .stat-value.is-positive {
+      color: var(--success);
+    }
+
+    .ci-bar-wrap {
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .ci-bar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--border);
+      display: flex;
+    }
+
+    .ci-bar-principal {
+      background: #64748b;
+      height: 100%;
+      transition: width 0.2s ease;
+    }
+
+    .ci-bar-interest {
+      background: var(--accent);
+      height: 100%;
+      transition: width 0.2s ease;
+    }
+
+    .ci-bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .ci-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ci-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .ci-table-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .ci-table-head h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .ci-table-opts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ci-header-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ci-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.ci-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: var(--surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.ci-table th,
+    table.ci-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    table.ci-table th:first-child,
+    table.ci-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    table.ci-table th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    table.ci-table tbody tr:last-child td {
+      border-bottom: none;
+      font-weight: 700;
+      background: var(--accent-soft);
+    }
+  </style>
+</head>
+<body data-tool-id="compound-interest-calculator">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
+    <div class="page-header">
+      <h1 class="page-title">Compound Interest Calculator</h1>
+      <p class="page-desc">Calculate compound interest, after-tax investment returns, and year-by-year asset growth with monthly deposits.</p>
+    </div>
+
+    <div class="panel">
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="ci-principal" data-tool-i18n="lblPrincipal">Initial Investment</label>
+          <input id="ci-principal" type="number" class="text-input-box" min="0" step="10000" value="10000000" />
+        </div>
+        <div>
+          <label class="field-label" for="ci-monthly" data-tool-i18n="lblMonthly">Monthly Contribution</label>
+          <input id="ci-monthly" type="number" class="text-input-box" min="0" step="10000" value="500000" />
+        </div>
+        <div>
+          <label class="field-label" for="ci-rate" data-tool-i18n="lblRate">Annual Return Rate (%)</label>
+          <input id="ci-rate" type="number" class="text-input-box" min="0" max="200" step="0.1" value="7" />
+        </div>
+        <div>
+          <label class="field-label" for="ci-years" data-tool-i18n="lblYears">Investment Period (Years)</label>
+          <input id="ci-years" type="number" class="text-input-box" min="1" max="100" step="1" value="10" />
+        </div>
+        <div>
+          <label class="field-label" for="ci-freq" data-tool-i18n="lblFreq">Compounding Frequency</label>
+          <select id="ci-freq" class="text-input-box">
+            <option value="monthly" data-tool-i18n="freqMonthly">Monthly</option>
+            <option value="yearly" data-tool-i18n="freqYearly">Annually</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="ci-tax" data-tool-i18n="lblTax">Interest Tax Rate (%)</label>
+          <input id="ci-tax" type="number" class="text-input-box" min="0" max="100" step="0.1" value="15.4" />
+        </div>
+      </div>
+
+      <div class="tax-presets" id="ci-tax-presets">
+        <span class="tax-presets-label" data-tool-i18n="taxPresetLabel">Quick Tax Rate:</span>
+        <button type="button" class="cat-pill" data-tax="0" data-tool-i18n="taxZero">Tax-Free (0%)</button>
+        <button type="button" class="cat-pill" data-tax="9.9" data-tool-i18n="taxPref">Preferential (9.9%)</button>
+        <button type="button" class="cat-pill active" data-tax="15.4" data-tool-i18n="taxStd">Standard (15.4%)</button>
+        <button type="button" class="cat-pill" data-tax="20" data-tool-i18n="taxTwenty">20%</button>
+      </div>
+
+      <div class="toolbar" style="margin-top:16px;margin-bottom:0;">
+        <button type="button" class="btn btn-primary" id="ci-copy-summary" data-tool-i18n="btnCopySummary">Copy Summary</button>
+        <button type="button" class="btn" id="ci-copy-table" data-tool-i18n="btnCopyTable">Copy Table (TSV)</button>
+        <button type="button" class="btn" id="ci-reset" data-tool-i18n="btnReset">Reset</button>
+      </div>
+      <div id="ci-status" class="status-bar" role="status"></div>
+
+      <div class="stats-row" style="margin-top:16px;">
+        <div class="stat-box">
+          <div class="stat-value" id="ci-res-principal">-</div>
+          <div class="stat-label" data-tool-i18n="kpiPrincipal">Total Principal</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="ci-res-pretax">-</div>
+          <div class="stat-label" data-tool-i18n="kpiPreTax">Pre-Tax Interest</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value is-positive" id="ci-res-aftertax">-</div>
+          <div class="stat-label" data-tool-i18n="kpiAfterTax">After-Tax Interest</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value is-accent" id="ci-res-final">-</div>
+          <div class="stat-label" data-tool-i18n="kpiFinal">Final Amount (After Tax)</div>
+        </div>
+      </div>
+
+      <div class="ci-bar-wrap">
+        <div class="ci-bar-track" aria-hidden="true">
+          <div class="ci-bar-principal" id="ci-bar-principal" style="width:50%;"></div>
+          <div class="ci-bar-interest" id="ci-bar-interest" style="width:50%;"></div>
+        </div>
+        <div class="ci-bar-legend">
+          <span class="ci-legend-item">
+            <span class="ci-dot" style="background:#64748b;"></span>
+            <span id="ci-leg-principal">-</span>
+          </span>
+          <span class="ci-legend-item">
+            <span class="ci-dot" style="background:var(--accent);"></span>
+            <span id="ci-leg-interest">-</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="ci-table-head">
+        <h2 data-tool-i18n="tableTitle">Yearly Growth Summary</h2>
+        <div class="ci-table-opts">
+          <label class="ci-header-opt">
+            <input type="checkbox" id="ci-include-header" />
+            <span data-tool-i18n="optIncludeHeader">Include header row when copying</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ci-table-wrap">
+        <table class="ci-table" id="ci-table">
+          <thead>
+            <tr>
+              <th data-tool-i18n="colYear">Year</th>
+              <th data-tool-i18n="colPrincipal">Total Principal</th>
+              <th data-tool-i18n="colPreTax">Pre-Tax Interest</th>
+              <th data-tool-i18n="colAfterTax">After-Tax Interest</th>
+              <th data-tool-i18n="colBalance">After-Tax Balance</th>
+            </tr>
+          </thead>
+          <tbody id="ci-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="compoundInterestCalculator" data-tool-tag="Calculator">
+      <h2 id="tool-guide-title">About Compound Interest Calculator</h2>
+      <p class="tool-seo-summary">Simulate compound interest growth with initial capital, recurring monthly deposits, monthly or annual compounding, interest tax deductions, and a year-by-year table.</p>
+      <ul class="tool-seo-list">
+        <li>Calculates Total Principal, Pre-Tax Interest, After-Tax Interest, and Final After-Tax Amount simultaneously.</li>
+        <li>Supports both monthly and annual compounding frequencies plus quick interest tax presets (0%, 9.9%, 15.4%, 20%).</li>
+        <li>Visualizes principal vs. interest share and generates a copyable year-by-year asset growth table.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/compound-interest-calculator-guide/">Read the full Compound Interest Calculator guide →</a>
+      <h3 class="tool-related-title">Related Calculator &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../profitMarginCalculator/" data-related-folder="profitMarginCalculator">Profit Margin &amp; ROAS Calculator</a>
+        <a class="related-chip" href="../vatTaxCalculator/" data-related-folder="vatTaxCalculator">VAT &amp; Sales Tax Calculator</a>
+        <a class="related-chip" href="../unitConverter/" data-related-folder="unitConverter">Universal Unit Converter</a>
+        <a class="related-chip" href="../bmiCalculator/" data-related-folder="bmiCalculator">BMI &amp; Calorie Calculator</a>
+      </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"복리·적금·투자 수익 계산기는 초기 투자금과 매월 꾸준한 적립식 납입금이 시간이 지남에 따라 복리로 얼마나 불어나는지 시뮬레이션해 주는 금융 계산기입니다. 세전 이자뿐만 아니라 이자소득세를 제외한 실제 세후 수령액과 연도별 자산 성장 추이를 한 화면에서 확인할 수 있습니다.","highlights":["거치식 + 적립식 동시 계산: 초기 목돈 투자와 매월 추가 납입액을 함께 입력해 예·적금, 연금, 장기 투자 계획을 현실적으로 시뮬레이션합니다.","월 복리 / 연 복리 주기 선택: 금융 상품 구조에 맞게 월 복리와 연 복리를 자유롭게 전환해 수익 차이를 비교할 수 있습니다.","세전·세후 이자 자동 비교: 비과세(0%), 세금우대(9.9%), 일반과세(15.4%), 20% 빠른 세율 버튼과 직접 입력으로 실제 손에 쥐는 세후 수익을 확인합니다.","원금·수익 비중 막대 및 연도별 표: 납입원금과 세후 이자 비중을 직관적인 그래프로 보여주고, 연차별 누적 원금·이자·평가금액 표를 순수 텍스트로 복사할 수 있습니다."]}}</script>
+    </section>
+    <!-- SEO-GUIDE-END -->
+
+    <section class="panel comments-card" aria-labelledby="comments-title">
+      <div class="comments-header">
+        <h2 id="comments-title" data-i18n="comments.title">Comments</h2>
+        <p data-i18n="comments.desc">Share feedback, bug reports, or feature requests.</p>
+      </div>
+      <div id="comments" data-tool-id="compound-interest-calculator"></div>
+      <div id="comments-setup" class="comments-setup" hidden></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../shared/tools-registry.js?v=20261214-1"></script>
+  <script src="../shared/i18n.js?v=20261214-1"></script>
+  <script src="./app.js?v=20261214-1"></script>
+  <script type="module" src="../barcodeGen/comments.js"></script>
+</body>
+</html>
