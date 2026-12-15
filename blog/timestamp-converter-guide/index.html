@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -71,6 +72,10 @@
 <h2>Frequently Asked Questions</h2>
 <h3>What is the difference between 10-digit and 13-digit timestamps?</h3>
 <p>Unix time in <strong>seconds</strong> (used by Linux, JWT <code>exp</code>/<code>iat</code>, and many SQL functions) is around 10 digits (<code>~1.7e9</code>). <strong>Milliseconds</strong> (used by JavaScript <code>Date.now()</code> and Java) have 13 digits (<code>~1.7e12</code>).</p>
+<h3>Does the converter display times in UTC or my local timezone?</h3>
+<p>Both. Converting a numeric timestamp shows your browser's local date and time alongside the exact ISO-8601 UTC string (<code>...Z</code>), so you can compare server UTC logs with local wall-clock time right away.</p>
+<h3>Can it handle timestamps before 1970 or far in the future?</h3>
+<p>Yes. Negative timestamps represent dates before January 1, 1970 (UTC), and larger positive timestamps convert future expiration or scheduling dates accurately.</p>
 <h2>Privacy &amp; Local Processing</h2>
 <p>All date math uses your browser's built-in <code>Date</code> engine with zero server communication.</p>
       </div>
@@ -101,8 +106,8 @@
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../../shared/i18n.js?v=20261216-1"></script>
+  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";

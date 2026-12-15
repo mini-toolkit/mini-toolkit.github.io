@@ -35,6 +35,11 @@
     }
   });
 
+  document.getElementById("b64-sample").addEventListener("click", () => {
+    inputEl.value = "Hello Mini Toolkit! 안녕하세요 2026";
+    document.getElementById("b64-encode").click();
+  });
+
   document.getElementById("b64-clear").addEventListener("click", () => {
     inputEl.value = "";
     outputEl.value = "";

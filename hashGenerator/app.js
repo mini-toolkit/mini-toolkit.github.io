@@ -13,5 +13,13 @@
     document.getElementById("hg-sha512").textContent = await digest("SHA-512", val);
   }
   inEl.addEventListener("input", update);
+  document.getElementById("hg-sample").addEventListener("click", () => {
+    inEl.value = "Mini Toolkit SHA-256 Demo 2026";
+    update();
+  });
+  document.getElementById("hg-clear").addEventListener("click", () => {
+    inEl.value = "";
+    update();
+  });
   update();
 })();

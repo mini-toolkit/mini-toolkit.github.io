@@ -15,9 +15,17 @@
       else if (mode === "kebab") txt.value = words(v).map((w) => w.toLowerCase()).join("-");
     });
   });
+  document.getElementById("cc-sample").addEventListener("click", () => {
+    txt.value = "mini_toolkit sampleText-example 2026";
+    st.className = "status-bar";
+  });
   document.getElementById("cc-copy").addEventListener("click", async () => {
     await navigator.clipboard.writeText(txt.value);
     st.className = "status-bar show success";
     st.textContent = "Copied!";
+  });
+  document.getElementById("cc-clear").addEventListener("click", () => {
+    txt.value = "";
+    st.className = "status-bar";
   });
 })();

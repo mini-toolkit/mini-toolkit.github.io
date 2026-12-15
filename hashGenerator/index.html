@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -43,6 +44,10 @@
     </div>
 
     <div class="panel">
+      <div class="toolbar">
+        <button class="btn" id="hg-sample" type="button" data-i18n="common.sample">Sample</button>
+        <button class="btn" id="hg-clear" type="button" data-i18n="common.clear">Clear</button>
+      </div>
       <label class="field-label" for="hg-input" data-i18n="common.input">Input</label>
       <textarea id="hg-input" class="code-area" style="min-height:140px;" placeholder="Type or paste text to hash..." data-i18n-placeholder="ph.hash"></textarea>
       <div class="stats-row" style="grid-template-columns:1fr;margin-top:16px;">
@@ -89,9 +94,9 @@
     </div>
   </footer>
 
-  <script src="../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../shared/i18n.js?v=20261216-1"></script>
-  <script src="./app.js"></script>
+  <script src="../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../shared/i18n.js?v=20261216-2"></script>
+  <script src="./app.js?v=20261216-2"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>
 </html>

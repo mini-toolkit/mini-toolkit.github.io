@@ -13,10 +13,19 @@
     txt.innerHTML = inEl.value;
     outEl.value = txt.value;
   });
+  document.getElementById("he-sample").addEventListener("click", () => {
+    inEl.value = '<div class="card">5 < 10 & "Mini Toolkit" \'Demo\'</div>';
+    document.getElementById("he-enc").click();
+  });
   document.getElementById("he-copy").addEventListener("click", async () => {
     if (!outEl.value) return;
     await navigator.clipboard.writeText(outEl.value);
     stEl.className = "status-bar show success";
     stEl.textContent = "Copied!";
+  });
+  document.getElementById("he-clear").addEventListener("click", () => {
+    inEl.value = "";
+    outEl.value = "";
+    stEl.className = "status-bar";
   });
 })();

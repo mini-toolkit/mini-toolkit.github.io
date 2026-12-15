@@ -21,5 +21,10 @@
     outEl.innerHTML = html.join("");
   }
   document.getElementById("df-run").addEventListener("click", compare);
+  document.getElementById("df-sample").addEventListener("click", () => {
+    aEl.value = "site: Mini Toolkit\ntheme: light\ntools: 36\ncomments: per-tool\ncache: v1";
+    bEl.value = "site: Mini Toolkit\ntheme: light\ntools: 37\ncomments: unified-hub\ncache: v2";
+    compare();
+  });
   document.getElementById("df-clear").addEventListener("click", () => { aEl.value = ""; bEl.value = ""; outEl.innerHTML = ""; });
 })();

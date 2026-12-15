@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -71,6 +72,10 @@
 <h2>Frequently Asked Questions</h2>
 <h3>How does extending the loan term affect total interest?</h3>
 <p>A longer term lowers your monthly payment, but because interest accrues over more months, <strong>Total Interest</strong> rises significantly. Testing 24 vs. 36 vs. 60 months side by side shows the trade-off immediately.</p>
+<h3>Which repayment method does this calculator use?</h3>
+<p>It uses <strong>Equal Principal and Interest (Amortizing EMI)</strong>, where your combined monthly payment stays fixed every month while the interest share gradually decreases over time.</p>
+<h3>Can I enter <code>0%</code> interest for interest-free installments?</h3>
+<p>Yes. When the annual interest rate is <code>0%</code>, the monthly payment is computed directly as principal divided by the number of months with zero total interest.</p>
 <h2>Privacy &amp; Local Processing</h2>
 <p>Your loan figures and financial plans remain strictly inside your browser with zero server tracking.</p>
       </div>
@@ -101,8 +106,8 @@
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../../shared/i18n.js?v=20261216-1"></script>
+  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";

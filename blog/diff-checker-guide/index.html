@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -71,6 +72,10 @@
 <h2>Frequently Asked Questions</h2>
 <h3>Is it safe to compare proprietary code or <code>.env</code> config files?</h3>
 <p>Yes. Comparison uses an in-browser LCS (Longest Common Subsequence) diff algorithm—your files never leave your computer.</p>
+<h3>How are added, removed, and unchanged lines color-coded?</h3>
+<p>Lines present only in the original text appear in red with a <code>-</code> prefix, lines added in the changed text appear in green with a <code>+</code> prefix, and identical lines stay neutral.</p>
+<h3>Does inserting a blank line shift every line after it?</h3>
+<p>No. Because line alignment compares matching blocks across both texts, inserting or deleting lines in the middle only highlights the changed section rather than marking the rest of the file as different.</p>
 <h2>Privacy &amp; Local Processing</h2>
 <p>No text is uploaded or logged; all diff computation executes purely in client-side JavaScript.</p>
       </div>
@@ -101,8 +106,8 @@
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../../shared/i18n.js?v=20261216-1"></script>
+  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";

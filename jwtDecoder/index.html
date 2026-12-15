@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -43,6 +44,10 @@
     </div>
 
     <div class="panel">
+      <div class="toolbar">
+        <button class="btn" id="jwt-sample" type="button" data-i18n="common.sample">Sample</button>
+        <button class="btn" id="jwt-clear" type="button" data-i18n="common.clear">Clear</button>
+      </div>
       <label class="field-label" for="jwt-in" data-i18n="jwt.tok">JWT Token</label>
       <textarea id="jwt-in" class="code-area" style="min-height:110px;" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
       <div id="jwt-status" class="status-bar" role="status"></div>
@@ -88,9 +93,9 @@
     </div>
   </footer>
 
-  <script src="../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../shared/i18n.js?v=20261216-1"></script>
-  <script src="./app.js"></script>
+  <script src="../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../shared/i18n.js?v=20261216-2"></script>
+  <script src="./app.js?v=20261216-2"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>
 </html>

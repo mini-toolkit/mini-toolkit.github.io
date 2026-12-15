@@ -12,6 +12,10 @@
     try { outEl.value = decodeURIComponent(inEl.value.trim()); show("success", "Decoded successfully."); }
     catch { show("error", "Invalid percent-encoded URL string."); }
   });
+  document.getElementById("ue-sample").addEventListener("click", () => {
+    inEl.value = "https://mini-toolkit.github.io/?q=웹 툴 검색&tag=utility&lang=ko";
+    document.getElementById("ue-encode").click();
+  });
   document.getElementById("ue-copy").addEventListener("click", async () => {
     if (!outEl.value) return;
     await navigator.clipboard.writeText(outEl.value);

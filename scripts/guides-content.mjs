@@ -1161,6 +1161,14 @@ The **[Unix Timestamp Converter](./timestampConverter/)** translates numeric Uni
 
 Unix time in **seconds** (used by Linux, JWT \`exp\`/\`iat\`, and many SQL functions) is around 10 digits (\`~1.7e9\`). **Milliseconds** (used by JavaScript \`Date.now()\` and Java) have 13 digits (\`~1.7e12\`).
 
+### Does the converter display times in UTC or my local timezone?
+
+Both. Converting a numeric timestamp shows your browser's local date and time alongside the exact ISO-8601 UTC string (\`...Z\`), so you can compare server UTC logs with local wall-clock time right away.
+
+### Can it handle timestamps before 1970 or far in the future?
+
+Yes. Negative timestamps represent dates before January 1, 1970 (UTC), and larger positive timestamps convert future expiration or scheduling dates accurately.
+
 ## Privacy & Local Processing
 
 All date math uses your browser's built-in \`Date\` engine with zero server communication.`,
@@ -1185,7 +1193,15 @@ All date math uses your browser's built-in \`Date\` engine with zero server comm
 
 ### 10자리와 13자리 숫자는 어떤 차이가 있나요?
 
-10자리는 **초(Seconds)** 단위(예: JWT \`exp\`, Unix \`date +%s\`)이며, 13자리는 **밀리초(Milliseconds)** 단위(예: JS \`Date.now()\`)입니다. 1000을 곱하거나 나누면 서로 변환됩니다.
+10자리는 **초(Seconds)** 단위(예: 만료 시각 \`exp\`, 서버 로그 시간)이며, 13자리는 **밀리초(Milliseconds)** 단위입니다. 1000을 곱하거나 나누면 서로 변환됩니다.
+
+### UTC 기준 시간과 한국(로컬) 시간을 함께 볼 수 있나요?
+
+네. 타임스탬프를 변환하면 내 기기의 현재 시간대 기준 날짜와 세계 표준시(UTC) 문자열을 동시에 확인할 수 있어 해외 서버 로그를 대조할 때 편리합니다.
+
+### 1970년 이전 날짜나 아주 먼 미래 날짜도 변환되나요?
+
+네. 1970년 1월 1일 이전 시점은 음수(-) 타임스탬프로 표시되며, 미래의 예약·만료 일시도 자릿수에 맞춰 정확하게 날짜로 바꿔 줍니다.
 
 ## 보안 및 로컬 처리
 
@@ -1223,6 +1239,14 @@ The **[Color Converter & Picker](./colorConverter/)** lets designers and front-e
 
 **HSL** (Hue, Saturation, Lightness) makes it easy to create consistent hover states, dark-mode variants, and tonal palettes simply by adjusting Lightness (\`L%\`) while keeping Hue and Saturation fixed.
 
+### Can I enter 3-digit shorthand HEX colors like \`#f60\`?
+
+Yes. Both standard 6-digit (\`#ff6600\`) and 3-digit shorthand (\`#f60\`) HEX codes are recognized and automatically normalized into full HEX, RGB, and HSL values.
+
+### Why do converted HSL values sometimes differ by 1% from another design app?
+
+HSL percentages are rounded to clean integers for CSS readability, so reverse-converting a rounded HSL value back to HEX can occasionally shift a channel by 1 step out of 255.
+
 ## Privacy & Local Processing
 
 All color space conversions run instantly inside your browser with no external requests.`,
@@ -1247,6 +1271,14 @@ All color space conversions run instantly inside your browser with no external r
 ### HEX, RGB, HSL 중 언제 HSL을 쓰면 좋은가요?
 
 버튼 호버 색상이나 다크 모드 톤을 맞출 때 색상(Hue)과 채도(Saturation)는 고정하고 **명도(Lightness)**만 조절하면 일관된 디자인 시스템을 만들기 쉽습니다.
+
+### \`#f60\`처럼 3자리로 줄여 쓴 HEX 코드도 변환되나요?
+
+네. 6자리(\`#ff6600\`)와 3자리 축약형(\`#f60\`)을 모두 인식해 전체 HEX, RGB, HSL 값으로 자동 변환해 줍니다.
+
+### 변환된 HSL 값을 다른 디자인 툴에 넣었을 때 미세하게 1 정도 차이가 날 수 있나요?
+
+HSL 수치는 읽기 편하도록 소수점 없이 정수로 반올림해 표시하므로, 256단계 RGB로 다시 역변환할 때 반올림으로 1단계 정도 오차가 생길 수 있습니다.
 
 ## 보안 및 로컬 처리
 
@@ -1355,6 +1387,14 @@ The **[Text Case Converter](./caseConverter/)** instantly reformats headings, UR
 
 **camelCase** is standard for JavaScript/TypeScript variables and JSON properties, **snake_case** is common in Python and SQL database columns, and **kebab-case** is preferred for URL slugs and CSS class names.
 
+### How does the converter split words from existing camelCase or snake_case text?
+
+It automatically detects uppercase boundaries (such as \`userName\`), spaces, underscores (\`_\`), and hyphens (\`-\`) so you can convert directly between any two naming styles.
+
+### What is the difference between \`Title Case\` and \`UPPERCASE\`?
+
+\`UPPERCASE\` turns every letter into a capital letter, whereas \`Title Case\` capitalizes only the first letter of each word—ideal for article headlines and UI labels.
+
 ## Privacy & Local Processing
 
 All string transformations happen locally in your browser without transmitting text anywhere.`,
@@ -1379,7 +1419,15 @@ All string transformations happen locally in your browser without transmitting t
 
 ### camelCase, snake_case, kebab-case는 주로 어디에 쓰나요?
 
-**camelCase**는 JavaScript/Java 변수명과 JSON 키에, **snake_case**는 Python 변수와 SQL DB 컬럼명에, **kebab-case**는 웹 URL 슬러그와 CSS 클래스명에 주로 사용됩니다.
+**camelCase**는 웹·앱 변수명과 데이터 키에, **snake_case**는 데이터 분석 코드나 데이터베이스 컬럼명에, **kebab-case**는 웹페이지 주소(URL 슬러그)와 스타일 클래스명에 주로 사용됩니다.
+
+### 이미 \`snake_case\`나 \`camelCase\`로 적힌 단어도 바로 다른 형식으로 바꿀 수 있나요?
+
+네. 대문자 경계(\`userName\`), 공백, 밑줄(\`_\`), 하이픈(\`-\`)을 자동으로 구분해 주므로 기존 표기법을 지우지 않고도 곧바로 원하는 형식으로 변환할 수 있습니다.
+
+### \`Title Case\`와 \`UPPERCASE\`는 어떻게 다른가요?
+
+\`UPPERCASE\`는 모든 알파벳을 대문자로 바꾸고, \`Title Case\`는 각 단어의 첫 글자만 대문자로 맞춰 블로그 제목이나 버튼 문구를 정리할 때 적합합니다.
 
 ## 보안 및 로컬 처리
 
@@ -1417,6 +1465,14 @@ The **[Text Diff Checker](./diffChecker/)** compares two versions of text, confi
 
 Yes. Comparison uses an in-browser LCS (Longest Common Subsequence) diff algorithm—your files never leave your computer.
 
+### How are added, removed, and unchanged lines color-coded?
+
+Lines present only in the original text appear in red with a \`-\` prefix, lines added in the changed text appear in green with a \`+\` prefix, and identical lines stay neutral.
+
+### Does inserting a blank line shift every line after it?
+
+No. Because line alignment compares matching blocks across both texts, inserting or deleting lines in the middle only highlights the changed section rather than marking the rest of the file as different.
+
 ## Privacy & Local Processing
 
 No text is uploaded or logged; all diff computation executes purely in client-side JavaScript.`,
@@ -1440,7 +1496,15 @@ No text is uploaded or logged; all diff computation executes purely in client-si
 
 ### 회사 내부 설정 파일이나 소스 코드를 비교해도 안전한가요?
 
-네. 모든 줄 단위 비교 알고리즘(LCS 기반)은 브라우저 내부 메모리에서만 실행되며 서버로 전송되지 않습니다.
+네. 모든 줄 단위 비교는 사용자 브라우저 내부 메모리에서만 실행되며 외부 서버로 내용이 전송되지 않습니다.
+
+### 추가된 줄과 삭제된 줄은 어떻게 구분되나요?
+
+원본에만 있던 줄은 빨간색(\`-\`), 수정본에 새로 추가된 줄은 초록색(\`+\`)으로 강조되며 변경되지 않은 줄은 기본 배경으로 표시됩니다.
+
+### 중간에 줄이 추가되거나 빠지면 그 아래 줄이 전부 다르게 표시되나요?
+
+아니요. 양쪽 문서의 공통 줄 흐름을 맞춰서 비교하므로, 중간에 몇 줄이 추가되거나 삭제되어도 실제 바뀐 부분만 정확히 골라내어 보여줍니다.
 
 ## 보안 및 로컬 처리
 
@@ -1545,6 +1609,14 @@ The **[Markdown Live Previewer](./markdownPreview/)** provides a clean split-scr
 
 Headings (\`#\`, \`##\`, \`###\`), bold (\`**text**\`), italic (\`*text*\`), inline code (\`\` \`code\` \`\`), blockquotes (\`>\`), ordered lists (\`1.\`), bullet lists (\`-\` / \`*\`), and links (\`[label](url)\`).
 
+### Can I copy the rendered HTML output directly for a blog or CMS?
+
+Yes. Click **Copy HTML** in the toolbar to copy the generated HTML markup straight to your clipboard after previewing your formatted document.
+
+### How can I test formatting quickly without writing a draft from scratch?
+
+Use the preloaded sample text or paste any README section into the left editor; the live preview updates immediately on every keystroke.
+
 ## Privacy & Local Processing
 
 Your Markdown drafts stay strictly in your browser without any cloud syncing or server uploads.`,
@@ -1570,6 +1642,14 @@ Your Markdown drafts stay strictly in your browser without any cloud syncing or 
 ### 어떤 마크다운 문법을 지원하나요?
 
 H1~H3 제목, 굵게/기울임, 인라인 코드, 인용구(\`>\`), 순서 있는/없는 목록, 하이퍼링크(\`[제목](URL)\`)를 지원합니다.
+
+### 미리보기된 결과를 HTML 코드로 바로 복사할 수 있나요?
+
+네. 상단의 **HTML 복사** 버튼을 누르면 오른쪽 미리보기 화면에 맞게 변환된 HTML 태그를 클립보드에 복사해 블로그나 문서 편집기에 바로 붙여넣을 수 있습니다.
+
+### 작성한 내용이 많을 때도 지연 없이 바로 보이나요?
+
+네. 별도 변환 버튼을 누를 필요 없이 왼쪽 입력창에 글자를 입력하거나 붙여넣는 즉시 오른쪽 미리보기 화면이 실시간으로 갱신됩니다.
 
 ## 보안 및 로컬 처리
 
@@ -1743,6 +1823,14 @@ The **[Lorem Ipsum Generator](./loremGenerator/)** creates clean placeholder Lat
 
 Lorem Ipsum has a natural distribution of short and long words similar to real English prose, making typography spacing and column balance much easier to evaluate than repeating "test test test".
 
+### Can I control how many paragraphs or sentences are generated?
+
+Yes. Adjust the paragraph count and sentences-per-paragraph inputs to generate anything from a compact two-line card snippet to a multi-section article layout.
+
+### Is the generated placeholder text free to use in commercial mockups?
+
+Yes. Classical Lorem Ipsum dummy text has no copyright restrictions and is widely used in client wireframes, templates, and print prototypes.
+
 ## Privacy & Local Processing
 
 Placeholder text is generated instantly on your device with no network calls.`,
@@ -1767,6 +1855,14 @@ Placeholder text is generated instantly on your device with no network calls.`,
 ### 왜 단순 반복 문구 대신 Lorem Ipsum을 쓰나요?
 
 짧은 단어와 긴 단어가 실제 영문 문서와 비슷한 비율로 섞여 있어, 화면 줄 바꿈이나 컬럼 균형을 실제 서비스에 가깝게 검증할 수 있기 때문입니다.
+
+### 생성되는 문단 수와 문장 길이를 조절할 수 있나요?
+
+네. 원하는 문단 개수와 문단당 문장 수를 입력하고 생성 버튼을 누르면 카드 레이아웃용 짧은 글부터 긴 본문 시안까지 바로 만들어 줍니다.
+
+### 디자인 시안이나 상업용 템플릿에 그대로 넣어도 되나요?
+
+네. 고전 라틴어에서 유래한 더미 문구이므로 저작권 제한 없이 웹사이트 시안, 발표 자료, 인쇄물 레이아웃 테스트에 자유롭게 사용할 수 있습니다.
 
 ## 보안 및 로컬 처리
 
@@ -1805,6 +1901,14 @@ The **[Universal Unit Converter](./unitConverter/)** handles everyday engineerin
 
 Data Storage conversions use binary **1024** steps (\`1 KB = 1024 B\`, \`1 MB = 1024 KB\`, etc.), matching standard operating system memory reporting.
 
+### Which measurement categories are included?
+
+You can switch between **Length** (\`mm\`, \`cm\`, \`m\`, \`km\`, \`in\`, \`ft\`, \`yd\`, \`mi\`), **Weight** (\`mg\`, \`g\`, \`kg\`, \`t\`, \`oz\`, \`lb\`), **Temperature** (\`°C\`, \`°F\`, \`K\`), and **Data Storage** (\`B\`, \`KB\`, \`MB\`, \`GB\`, \`TB\`).
+
+### How are temperature conversions handled across Celsius, Fahrenheit, and Kelvin?
+
+Unlike linear multipliers used for length or weight, temperature formulas apply the exact offset adjustments (\`°F = °C × 9/5 + 32\` and \`K = °C + 273.15\`) automatically.
+
 ## Privacy & Local Processing
 
 All conversions compute instantly in your browser without any server round-trips.`,
@@ -1831,6 +1935,14 @@ All conversions compute instantly in your browser without any server round-trips
 ### 데이터 용량 변환은 1000 기준인가요, 1024 기준인가요?
 
 운영체제 및 메모리 표기에서 주로 쓰는 **1024 이진 배수**(\`1 KB = 1024 B\`) 기준으로 계산됩니다.
+
+### 어떤 단위 분류를 변환할 수 있나요?
+
+**길이**(\`mm\`, \`cm\`, \`m\`, \`km\`, \`in\`, \`ft\`, \`yd\`, \`mi\`), **무게**(\`mg\`, \`g\`, \`kg\`, \`t\`, \`oz\`, \`lb\`), **온도**(\`°C\`, \`°F\`, \`K\`), **데이터 용량**(\`B\`, \`KB\`, \`MB\`, \`GB\`, \`TB\`) 4가지 분류를 지원합니다.
+
+### 섭씨·화씨·켈빈 온도 변환도 정확한 공식을 쓰나요?
+
+네. 단순 곱셈으로 계산하는 길이·무게와 달리 온도는 \`°F = °C × 9/5 + 32\`, \`K = °C + 273.15\` 공식에 따라 기준점 오프셋을 정확히 반영합니다.
 
 ## 보안 및 로컬 처리
 
@@ -1868,6 +1980,14 @@ The **[BMI & Calorie Calculator](./bmiCalculator/)** estimates your **Body Mass 
 
 No. BMI is a quick screening metric based only on height and weight and does not distinguish between muscle mass and body fat. Use it alongside waist measurements and professional medical advice.
 
+### How are BMR and daily maintenance calories estimated?
+
+Basal Metabolic Rate (BMR) is calculated using the Mifflin-St Jeor equation from your height, weight, age, and sex, then multiplied by an activity factor to estimate daily maintenance calories (TDEE).
+
+### What BMI ranges are commonly used for classification?
+
+Standard international thresholds classify below \`18.5\` as Underweight, \`18.5–24.9\` as Normal, \`25.0–29.9\` as Overweight, and \`30.0+\` as Obese (Asian guidelines often use \`23.0\` and \`25.0\` as stricter cutoffs).
+
 ## Privacy & Local Processing
 
 Your personal measurements are calculated strictly inside your browser and are never stored or transmitted.`,
@@ -1893,6 +2013,14 @@ Your personal measurements are calculated strictly inside your browser and are n
 ### BMI 수치가 높으면 무조건 비만인가요?
 
 BMI는 키와 체중만으로 계산하는 간이 지표이므로 근육량이 많은 운동선수 등은 수치가 높게 나올 수 있습니다. 참고용 지표로 활용하시기 바랍니다.
+
+### 기초대사량(BMR)과 하루 유지 칼로리는 어떻게 계산되나요?
+
+키, 체중, 나이, 성별을 바탕으로 널리 쓰이는 Mifflin-St Jeor 공식을 적용해 기초대사량을 구하고, 활동량 계수를 반영해 하루 권장 섭취 칼로리를 산출합니다.
+
+### 아시아·한국 기준 BMI 판정 범위는 어떻게 되나요?
+
+일반적으로 대한비만학회 기준에서는 \`18.5\` 미만 저체중, \`18.5~22.9\` 정상, \`23.0~24.9\` 과체중(비만 전단계), \`25.0\` 이상을 비만으로 구분하여 관리합니다.
 
 ## 보안 및 로컬 처리
 
@@ -1930,6 +2058,14 @@ The **[Percentage Calculator](./percentageCalculator/)** brings together the thr
 
 Percentage change uses \`((Y - X) / |X|) × 100\`, showing a \`+\` sign for increases and a \`-\` sign for decreases.
 
+### How can I quickly calculate a shopping discount or price markup?
+
+Use the **"What is X% of Y?"** card to find the discount amount (for example, \`20%\` of \`50,000\` is \`10,000\`), or use the percentage change card to measure price increases and drops between two prices.
+
+### What happens if the base value \`Y\` or \`X\` is zero?
+
+Division by zero is undefined in percentage ratios and percentage change, so the calculator safely guards against \`0\` inputs instead of displaying \`NaN\` or \`Infinity\`.
+
 ## Privacy & Local Processing
 
 Financial and business numbers stay completely private inside your browser.`,
@@ -1955,6 +2091,14 @@ Financial and business numbers stay completely private inside your browser.`,
 ### 증감률 계산에서 음수(-)가 나오면 무슨 뜻인가요?
 
 기준값(X)보다 새로운 값(Y)이 줄어들어 감소했음을 의미합니다(예: \`100 → 80\`은 \`-20%\`).
+
+### 쇼핑몰 할인 금액이나 인상률은 어떤 칸에 넣으면 되나요?
+
+\`50,000원\`의 \`20%\` 할인가를 구할 때는 첫 번째 **"Y의 X%는?"** 칸을, 이전 가격 대비 인상·인하 폭을 비교할 때는 세 번째 **"증감률 (X → Y)"** 칸을 이용하면 바로 계산됩니다.
+
+### 기준값에 0을 입력하면 어떻게 되나요?
+
+퍼센트 비율과 증감률은 기준값으로 나누는 연산이므로, \`0\`이 입력되면 잘못된 숫자 대신 안내 상태를 유지해 오류를 방지합니다.
 
 ## 보안 및 로컬 처리
 
@@ -1992,6 +2136,14 @@ The **[Loan & EMI Calculator](./loanCalculator/)** estimates your fixed monthly 
 
 A longer term lowers your monthly payment, but because interest accrues over more months, **Total Interest** rises significantly. Testing 24 vs. 36 vs. 60 months side by side shows the trade-off immediately.
 
+### Which repayment method does this calculator use?
+
+It uses **Equal Principal and Interest (Amortizing EMI)**, where your combined monthly payment stays fixed every month while the interest share gradually decreases over time.
+
+### Can I enter \`0%\` interest for interest-free installments?
+
+Yes. When the annual interest rate is \`0%\`, the monthly payment is computed directly as principal divided by the number of months with zero total interest.
+
 ## Privacy & Local Processing
 
 Your loan figures and financial plans remain strictly inside your browser with zero server tracking.`,
@@ -2016,6 +2168,14 @@ Your loan figures and financial plans remain strictly inside your browser with z
 ### 대출 기간을 늘리면 어떤 변화가 있나요?
 
 매달 내는 월 상환액 부담은 줄어들지만, 이자가 붙는 개월 수가 늘어나므로 **총 이자**와 **총 상환액**은 크게 증가합니다.
+
+### 이 계산기는 어떤 상환 방식을 기준으로 계산하나요?
+
+매달 원금과 이자를 합쳐 일정한 금액을 내는 **원리금 균등 상환(EMI)** 방식 기준으로 월 상환액, 총 이자, 총 상환액을 계산합니다.
+
+### 무이자 할부(이자율 0%)도 계산할 수 있나요?
+
+네. 연 이자율에 \`0\`을 입력하면 총 이자는 \`0\`으로, 월 상환액은 대출 원금을 개월 수로 정확히 나눈 금액으로 계산됩니다.
 
 ## 보안 및 로컬 처리
 
@@ -2053,6 +2213,14 @@ The **[Age & Date Difference Calculator](./ageCalculator/)** finds the exact ela
 
 Yes. Because it counts completed years, months, and days from the exact birth date up to the target date, it gives exact international age.
 
+### Can I measure the exact days between any two dates, including future deadlines?
+
+Yes. If you set a past or future target date, the calculator computes both the calendar breakdown (years, months, days) and the total day count between the two dates.
+
+### How are leap years handled in day counts?
+
+Exact calendar date arithmetic accounts for 28-, 29-, 30-, and 31-day months as well as February 29 in leap years.
+
 ## Privacy & Local Processing
 
 Birth dates and milestone dates are processed strictly inside your browser.`,
@@ -2077,6 +2245,14 @@ Birth dates and milestone dates are processed strictly inside your browser.`,
 ### 미래 날짜와의 차이도 계산할 수 있나요?
 
 네. 시작일이 기준일보다 나중이어도 두 날짜 사이의 절대 차이를 자동으로 계산합니다.
+
+### 한국 '만 나이' 계산에도 그대로 쓸 수 있나요?
+
+네. 생년월일부터 기준일까지 실제로 꽉 채운 연·개월·일수를 계산하므로 법정 만 나이 확인에 정확히 맞습니다.
+
+### 윤년(2월 29일)이나 30일/31일 달 차이도 반영되나요?
+
+네. 달력상의 실제 월별 일수와 4년마다 돌아오는 윤년(2월 29일)까지 모두 반영해 정확한 총 일수를 계산합니다.
 
 ## 보안 및 로컬 처리
 
@@ -2114,6 +2290,14 @@ The **[Pomodoro Focus Timer](./pomodoroTimer/)** helps you work in structured de
 
 Yes. The completion chime is synthesized directly by your browser's \`AudioContext\` API when the timer finishes.
 
+### What are the three preset durations included?
+
+You can switch in one click between **Focus (25m)**, **Short Break (5m)**, and **Long Break (15m)** following the classic Pomodoro rhythm.
+
+### Can I pause and resume a session without losing remaining time?
+
+Yes. Clicking **Pause** holds your exact remaining seconds until you press **Start** again, or you can click **Reset** anytime to restart the selected interval.
+
 ## Privacy & Local Processing
 
 The timer runs purely on your device with no accounts, trackers, or background network requests.`,
@@ -2138,7 +2322,15 @@ The timer runs purely on your device with no accounts, trackers, or background n
 
 ### 소리를 듣기 위해 별도 권한이나 파일이 필요한가요?
 
-아니요. 시작 버튼을 누르면 브라우저 내장 오디오 엔진이 활성화되어 종료 시 바로 알림음이 재생됩니다.
+아니요. 시작 버튼을 누르면 브라우저 내장 오디오 기능이 활성화되어 종료 시 바로 알림음이 재생됩니다.
+
+### 어떤 시간 프리셋을 제공하나요?
+
+전통적인 포모도로 학습·업무 리듬에 맞춰 **집중(25분)**, **짧은 휴식(5분)**, **긴 휴식(15분)** 3가지 모드를 클릭 한 번으로 전환할 수 있습니다.
+
+### 집중 도중 잠깐 일시정지했다가 이어서 진행할 수 있나요?
+
+네. **일시정지**를 누르면 남은 시간이 그대로 유지되며, 다시 **시작**을 누르면 멈춘 시점부터 이어서 카운트다운됩니다.
 
 ## 보안 및 로컬 처리
 
@@ -2176,6 +2368,14 @@ The **[Stopwatch & Countdown Timer](./stopwatchTimer/)** tracks elapsed time dow
 
 No. Elapsed time is computed from the actual system clock difference between start and current time rather than counting fixed ticks, so the reading remains accurate.
 
+### How can I record split or lap times?
+
+Press **Lap** while the stopwatch is running to log each checkpoint with millisecond precision without stopping the main timer.
+
+### What happens when I pause and resume?
+
+Previously accumulated elapsed time is preserved accurately and added to the next run interval until you press **Reset**.
+
 ## Privacy & Local Processing
 
 Runs 100% locally in your browser with zero external requests.`,
@@ -2202,6 +2402,14 @@ Runs 100% locally in your browser with zero external requests.`,
 ### 다른 탭을 보고 돌아와도 시간이 정확히 유지되나요?
 
 네. 프레임 횟수가 아니라 실제 시작 시각과 현재 시각의 차이를 계산하므로 탭 전환 중에도 정확한 경과 시간이 표시됩니다.
+
+### 구간 기록(랩 타임)은 어떻게 남기나요?
+
+타이머가 동작 중일 때 **랩(Lap)** 버튼을 누르면 스톱워치를 멈추지 않고도 밀리초(ms) 단위로 각 구간의 경과 시간을 순서대로 기록할 수 있습니다.
+
+### 일시정지 후 다시 시작해도 기존 기록이 이어지나요?
+
+네. 일시정지 시점까지의 누적 시간이 정확히 저장되므로 다시 **시작**을 누르면 이어서 측정되며, **초기화**를 누를 때만 0으로 돌아갑니다.
 
 ## 보안 및 로컬 처리
 
@@ -2239,6 +2447,14 @@ The **[World Timezone Converter](./timezoneConverter/)** converts any date and t
 
 Regions like North America and Europe shift clocks for Daylight Saving Time on different dates, while countries like Korea and Japan do not observe DST. Picking the meeting date ensures the right offset is used.
 
+### Which major cities and timezones are shown together?
+
+Changing the reference time updates major global hubs simultaneously—including Seoul, Tokyo, New York, London, Paris, Berlin, Sydney, and UTC—so you can schedule international calls at a glance.
+
+### How can I jump back to the current time quickly?
+
+Click the **Now** button next to the reference date-time input to reset the selector to your exact current local clock.
+
 ## Privacy & Local Processing
 
 All timezone calculations use your browser's built-in IANA timezone database locally.`,
@@ -2264,7 +2480,15 @@ All timezone calculations use your browser's built-in IANA timezone database loc
 
 ### 고정 시차(+9시간 등) 계산보다 정확한가요?
 
-네. 미국과 유럽은 매년 서머타임 시작·종료 시점에 시차가 1시간 달라지므로 날짜 기반 IANA 타임존 변환을 사용하는 것이 훨씬 정확합니다.
+네. 미국과 유럽은 매년 서머타임 시작·종료 시점에 시차가 1시간 달라지므로 날짜 기반 표준 타임존 변환을 사용하는 것이 훨씬 정확합니다.
+
+### 어떤 도시들의 시간을 한눈에 비교할 수 있나요?
+
+기준 날짜와 시각을 바꾸면 서울, 도쿄, 뉴욕, 런던, 파리, 베를린, 시드니, UTC 등 주요 글로벌 도시의 현지 시각을 한 화면에서 동시에 확인할 수 있습니다.
+
+### 지금 현재 시각 기준으로 빠르게 되돌릴 수 있나요?
+
+네. 입력창 옆의 **현재** 버튼을 누르면 내 컴퓨터의 현재 로컬 날짜와 시각으로 즉시 맞춰집니다.
 
 ## 보안 및 로컬 처리
 
@@ -2368,6 +2592,14 @@ The **[HTML Entity Encoder / Decoder](./htmlEntityConverter/)** escapes reserved
 
 Unescaped \`<\` and \`>\` are parsed as HTML tags by the browser, which breaks code examples and can introduce Cross-Site Scripting (XSS) issues. Escaping quotes also protects HTML attribute values.
 
+### Which characters are escaped during encoding?
+
+The encoder converts \`<\` to \`&lt;\`, \`>\` to \`&gt;\`, \`&\` to \`&amp;\`, double quotes \`"\` to \`&quot;\`, and single quotes \`'\` to \`&#39;\`.
+
+### Can it decode numeric entities like \`&#39;\` or \`&amp;\` back to normal text?
+
+Yes. Switching to **Decode** converts both named entities (\`&lt;\`, \`&quot;\`, \`&nbsp;\`) and numeric entities (\`&#39;\`, \`&#x27;\`) back into readable characters.
+
 ## Privacy & Local Processing
 
 All DOM-safe escaping and unescaping runs purely inside your browser.`,
@@ -2393,6 +2625,14 @@ All DOM-safe escaping and unescaping runs purely inside your browser.`,
 ### HTML 코드 예제를 웹페이지에 표시하려면 왜 인코딩이 필요한가요?
 
 \`<div>\` 같은 문자를 인코딩하지 않고 넣으면 브라우저가 실제 HTML 요소로 해석해 화면 레이아웃이 깨지거나 스크립트 실행 위험이 생기기 때문입니다.
+
+### 인코딩 시 어떤 특수문자들이 변환되나요?
+
+\`<\`(\`&lt;\`), \`>\`(\`&gt;\`), \`&\`(\`&amp;\`), 큰따옴표 \`"\`(\`&quot;\`), 작은따옴표 \`'\`(\`&#39;\`) 5가지 주요 문자를 안전한 HTML 엔티티로 변환합니다.
+
+### 숫자형 엔티티(\`&#39;\` 등)도 원래 글자로 디코딩할 수 있나요?
+
+네. **디코딩** 버튼을 누르면 이름 기반 엔티티(\`&lt;\`, \`&amp;\`)는 물론 숫자형 엔티티(\`&#39;\`, \`&#x27;\`)까지 원래 문자로 깔끔하게 복원됩니다.
 
 ## 보안 및 로컬 처리
 
@@ -2430,6 +2670,14 @@ The **[Aspect Ratio & Resolution Calculator](./aspectRatioCalculator/)** simplif
 
 Target dimensions are rounded to the nearest whole pixel (\`Math.round\`) so you get ready-to-use integer values for image editors and video encoders.
 
+### Can I calculate target height from width and vice versa?
+
+Yes. Editing **Target Width** automatically updates **Target Height**, and editing **Target Height** recalculates **Target Width** in real time while preserving the original ratio.
+
+### How does the simplified ratio readout work?
+
+Using the greatest common divisor (GCD), dimensions like \`1920 × 1080\` are automatically reduced to \`16:9\` and \`1080 × 1350\` to \`4:5\`.
+
 ## Privacy & Local Processing
 
 All ratio math executes immediately inside your browser.`,
@@ -2453,7 +2701,15 @@ All ratio math executes immediately inside your browser.`,
 
 ### 주로 어떤 작업에 유용한가요?
 
-유튜브 썸네일/영상 리사이징, 반응형 웹 CSS \`aspect-ratio\` 설정, 쇼핑몰 상세 이미지 비율 유지 크기 조정에 유용합니다.
+유튜브 썸네일/영상 리사이징, 반응형 웹 레이아웃 비율 설정, 쇼핑몰 상세 이미지 비율 유지 크기 조정에 유용합니다.
+
+### 목표 가로와 세로 중 어느 쪽을 입력해도 자동 계산되나요?
+
+네. 목표 너비를 입력하면 높이가 자동 계산되고, 반대로 목표 높이를 수정하면 비율에 맞는 너비가 즉시 역산됩니다.
+
+### 단순화된 비율(\`16:9\` 등)은 어떻게 계산되나요?
+
+입력한 원본 가로·세로 픽셀의 최대공약수로 약분하여 \`1920 × 1080\`은 \`16:9\`, \`1080 × 1350\`은 \`4:5\`처럼 가장 간단한 정수 비율로 함께 보여줍니다.
 
 ## 보안 및 로컬 처리
 

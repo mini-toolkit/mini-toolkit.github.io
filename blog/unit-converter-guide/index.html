@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -72,6 +73,10 @@
 <h2>Frequently Asked Questions</h2>
 <h3>Does Data Storage use 1000 or 1024 per step?</h3>
 <p>Data Storage conversions use binary <strong>1024</strong> steps (<code>1 KB = 1024 B</code>, <code>1 MB = 1024 KB</code>, etc.), matching standard operating system memory reporting.</p>
+<h3>Which measurement categories are included?</h3>
+<p>You can switch between <strong>Length</strong> (<code>mm</code>, <code>cm</code>, <code>m</code>, <code>km</code>, <code>in</code>, <code>ft</code>, <code>yd</code>, <code>mi</code>), <strong>Weight</strong> (<code>mg</code>, <code>g</code>, <code>kg</code>, <code>t</code>, <code>oz</code>, <code>lb</code>), <strong>Temperature</strong> (<code>°C</code>, <code>°F</code>, <code>K</code>), and <strong>Data Storage</strong> (<code>B</code>, <code>KB</code>, <code>MB</code>, <code>GB</code>, <code>TB</code>).</p>
+<h3>How are temperature conversions handled across Celsius, Fahrenheit, and Kelvin?</h3>
+<p>Unlike linear multipliers used for length or weight, temperature formulas apply the exact offset adjustments (<code>°F = °C × 9/5 + 32</code> and <code>K = °C + 273.15</code>) automatically.</p>
 <h2>Privacy &amp; Local Processing</h2>
 <p>All conversions compute instantly in your browser without any server round-trips.</p>
       </div>
@@ -102,8 +107,8 @@
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../../shared/i18n.js?v=20261216-1"></script>
+  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";

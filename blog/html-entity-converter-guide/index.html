@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -71,6 +72,10 @@
 <h2>Frequently Asked Questions</h2>
 <h3>Why should I encode <code>&lt;</code>, <code>&gt;</code>, and quotes before putting text inside HTML?</h3>
 <p>Unescaped <code>&lt;</code> and <code>&gt;</code> are parsed as HTML tags by the browser, which breaks code examples and can introduce Cross-Site Scripting (XSS) issues. Escaping quotes also protects HTML attribute values.</p>
+<h3>Which characters are escaped during encoding?</h3>
+<p>The encoder converts <code>&lt;</code> to <code>&amp;lt;</code>, <code>&gt;</code> to <code>&amp;gt;</code>, <code>&amp;</code> to <code>&amp;amp;</code>, double quotes <code>&quot;</code> to <code>&amp;quot;</code>, and single quotes <code>'</code> to <code>&amp;#39;</code>.</p>
+<h3>Can it decode numeric entities like <code>&amp;#39;</code> or <code>&amp;amp;</code> back to normal text?</h3>
+<p>Yes. Switching to <strong>Decode</strong> converts both named entities (<code>&amp;lt;</code>, <code>&amp;quot;</code>, <code>&amp;nbsp;</code>) and numeric entities (<code>&amp;#39;</code>, <code>&amp;#x27;</code>) back into readable characters.</p>
 <h2>Privacy &amp; Local Processing</h2>
 <p>All DOM-safe escaping and unescaping runs purely inside your browser.</p>
       </div>
@@ -101,8 +106,8 @@
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../../shared/i18n.js?v=20261216-1"></script>
+  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";

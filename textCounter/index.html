@@ -28,9 +28,10 @@
         <span class="brand-badge">MT</span>
         <span>Mini Toolkit</span>
       </a>
-      <nav class="nav-tabs" aria-label="주 메뉴">
+      <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -43,6 +44,10 @@
     </div>
 
     <div class="panel">
+      <div class="toolbar">
+        <button class="btn" id="tc-sample" type="button" data-i18n="common.sample">Sample</button>
+        <button class="btn" id="tc-clear" type="button" data-i18n="common.clear">Clear</button>
+      </div>
       <label class="field-label" for="tc-input" data-i18n="tc.in">텍스트 입력</label>
       <textarea id="tc-input" class="code-area" placeholder="여기에 텍스트를 입력하면 글자수와 바이트를 실시간 계산합니다." data-i18n-placeholder="tc.ph.in"></textarea>
       <div class="stats-row">
@@ -89,9 +94,9 @@
     </div>
   </footer>
 
-  <script src="../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../shared/i18n.js?v=20261216-1"></script>
-  <script src="./app.js"></script>
+  <script src="../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../shared/i18n.js?v=20261216-2"></script>
+  <script src="./app.js?v=20261216-2"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>
 </html>

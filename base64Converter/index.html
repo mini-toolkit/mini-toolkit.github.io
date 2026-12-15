@@ -28,9 +28,10 @@
         <span class="brand-badge">MT</span>
         <span>Mini Toolkit</span>
       </a>
-      <nav class="nav-tabs" aria-label="주 메뉴">
+      <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -46,6 +47,7 @@
       <div class="toolbar">
         <button class="btn btn-primary" id="b64-encode" type="button" data-i18n="b64.enc">인코딩 (Text → Base64)</button>
         <button class="btn" id="b64-decode" type="button" data-i18n="b64.dec">디코딩 (Base64 → Text)</button>
+        <button class="btn" id="b64-sample" type="button" data-i18n="common.sample">Sample</button>
         <button class="btn" id="b64-clear" type="button" data-i18n="common.clear">지우기</button>
       </div>
       <div class="editor-grid">
@@ -97,9 +99,9 @@
     </div>
   </footer>
 
-  <script src="../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../shared/i18n.js?v=20261216-1"></script>
-  <script src="./app.js"></script>
+  <script src="../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../shared/i18n.js?v=20261216-2"></script>
+  <script src="./app.js?v=20261216-2"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>
 </html>

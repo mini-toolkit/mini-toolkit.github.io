@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -71,6 +72,10 @@
 <h2>Frequently Asked Questions</h2>
 <h3>Where is each developer case style typically used?</h3>
 <p><strong>camelCase</strong> is standard for JavaScript/TypeScript variables and JSON properties, <strong>snake_case</strong> is common in Python and SQL database columns, and <strong>kebab-case</strong> is preferred for URL slugs and CSS class names.</p>
+<h3>How does the converter split words from existing camelCase or snake_case text?</h3>
+<p>It automatically detects uppercase boundaries (such as <code>userName</code>), spaces, underscores (<code>_</code>), and hyphens (<code>-</code>) so you can convert directly between any two naming styles.</p>
+<h3>What is the difference between <code>Title Case</code> and <code>UPPERCASE</code>?</h3>
+<p><code>UPPERCASE</code> turns every letter into a capital letter, whereas <code>Title Case</code> capitalizes only the first letter of each word—ideal for article headlines and UI labels.</p>
 <h2>Privacy &amp; Local Processing</h2>
 <p>All string transformations happen locally in your browser without transmitting text anywhere.</p>
       </div>
@@ -101,8 +106,8 @@
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../../shared/i18n.js?v=20261216-1"></script>
+  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";

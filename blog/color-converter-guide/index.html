@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -71,6 +72,10 @@
 <h2>Frequently Asked Questions</h2>
 <h3>When should I prefer HSL over HEX or RGB?</h3>
 <p><strong>HSL</strong> (Hue, Saturation, Lightness) makes it easy to create consistent hover states, dark-mode variants, and tonal palettes simply by adjusting Lightness (<code>L%</code>) while keeping Hue and Saturation fixed.</p>
+<h3>Can I enter 3-digit shorthand HEX colors like <code>#f60</code>?</h3>
+<p>Yes. Both standard 6-digit (<code>#ff6600</code>) and 3-digit shorthand (<code>#f60</code>) HEX codes are recognized and automatically normalized into full HEX, RGB, and HSL values.</p>
+<h3>Why do converted HSL values sometimes differ by 1% from another design app?</h3>
+<p>HSL percentages are rounded to clean integers for CSS readability, so reverse-converting a rounded HSL value back to HEX can occasionally shift a channel by 1 step out of 255.</p>
 <h2>Privacy &amp; Local Processing</h2>
 <p>All color space conversions run instantly inside your browser with no external requests.</p>
       </div>
@@ -101,8 +106,8 @@
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../../shared/i18n.js?v=20261216-1"></script>
+  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";

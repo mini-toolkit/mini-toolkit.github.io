@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -71,6 +72,10 @@
 <h2>Frequently Asked Questions</h2>
 <h3>What happens if the scaled result has decimals?</h3>
 <p>Target dimensions are rounded to the nearest whole pixel (<code>Math.round</code>) so you get ready-to-use integer values for image editors and video encoders.</p>
+<h3>Can I calculate target height from width and vice versa?</h3>
+<p>Yes. Editing <strong>Target Width</strong> automatically updates <strong>Target Height</strong>, and editing <strong>Target Height</strong> recalculates <strong>Target Width</strong> in real time while preserving the original ratio.</p>
+<h3>How does the simplified ratio readout work?</h3>
+<p>Using the greatest common divisor (GCD), dimensions like <code>1920 × 1080</code> are automatically reduced to <code>16:9</code> and <code>1080 × 1350</code> to <code>4:5</code>.</p>
 <h2>Privacy &amp; Local Processing</h2>
 <p>All ratio math executes immediately inside your browser.</p>
       </div>
@@ -101,8 +106,8 @@
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../../shared/i18n.js?v=20261216-1"></script>
+  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";

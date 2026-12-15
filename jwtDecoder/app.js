@@ -12,7 +12,7 @@
     return new TextDecoder().decode(bytes);
   }
 
-  inEl.addEventListener("input", () => {
+  function decode() {
     const raw = inEl.value.trim();
     if (!raw) { hEl.textContent = ""; pEl.textContent = ""; stEl.className = "status-bar"; return; }
     try {
@@ -34,5 +34,15 @@
       stEl.textContent = e.message;
       hEl.textContent = ""; pEl.textContent = "";
     }
+  }
+
+  inEl.addEventListener("input", decode);
+  document.getElementById("jwt-sample").addEventListener("click", () => {
+    inEl.value = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZW1vLXVzZXItMTAxIiwibmFtZSI6Ik1pbmkgVG9vbGtpdCBEZW1vIiwicm9sZSI6ImVkaXRvciIsImlhdCI6MTc2NzIyNTYwMCwiZXhwIjoxODkzNDU2MDAwfQ.demo_signature_placeholder";
+    decode();
+  });
+  document.getElementById("jwt-clear").addEventListener("click", () => {
+    inEl.value = "";
+    decode();
   });
 })();

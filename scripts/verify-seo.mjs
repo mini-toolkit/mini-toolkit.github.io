@@ -44,6 +44,7 @@ function main() {
   const publicFiles = [
     "index.html",
     "blog/index.html",
+    "comments/index.html",
     ...tools.map((t) => `${t.folder}/index.html`),
     ...posts.map((p) => `blog/${p.slug}/index.html`)
   ];
@@ -122,6 +123,10 @@ function main() {
       if (!ldTypes.includes("Blog") || !ldTypes.includes("BreadcrumbList")) {
         errors.push(`${rel}: expected Blog and BreadcrumbList JSON-LD`);
       }
+    } else if (rel === "comments/index.html") {
+      if (!ldTypes.includes("CollectionPage") || !ldTypes.includes("BreadcrumbList")) {
+        errors.push(`${rel}: expected CollectionPage and BreadcrumbList JSON-LD`);
+      }
     } else if (rel.startsWith("blog/")) {
       if (!ldTypes.includes("Article") || !ldTypes.includes("BreadcrumbList")) {
         errors.push(`${rel}: expected Article and BreadcrumbList JSON-LD`);
@@ -151,7 +156,7 @@ function main() {
   const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-  const expectedUrls = 2 + tools.length + posts.length;
+  const expectedUrls = 3 + tools.length + posts.length;
   if (locs.length !== expectedUrls) errors.push(`sitemap.xml: expected ${expectedUrls} URLs, got ${locs.length}`);
   if (lastmods.some((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d))) errors.push("sitemap.xml: invalid lastmod format");
   for (const loc of locs) {

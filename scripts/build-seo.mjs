@@ -282,6 +282,7 @@ function buildHomeHtml(tools, posts) {
     `<nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" data-tab="tools" href="./" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab" data-tab="blog" href="./blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" data-tab="comments" href="./comments/" data-i18n="nav.comments">Comments</a>
       </nav>`
   );
 
@@ -561,11 +562,11 @@ ${guidesHtml}
   html = html.replace(/<script>\s*\(function \(\) \{[\s\S]*?\}\)\(\);\s*<\/script>/i, clientScript);
   html = html.replace(
     /<script\s+src="\.\/shared\/tools-registry\.js(?:\?[^"]*)?"\s*><\/script>/i,
-    '<script src="./shared/tools-registry.js?v=20261216-1"></script>'
+    '<script src="./shared/tools-registry.js?v=20261216-2"></script>'
   );
   html = html.replace(
     /<script\s+src="\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
-    '<script src="./shared/i18n.js?v=20261216-1"></script>'
+    '<script src="./shared/i18n.js?v=20261216-2"></script>'
   );
   fs.writeFileSync(indexPath, html, "utf8");
 }
@@ -658,6 +659,7 @@ function buildBlogIndex(tools, posts) {
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="./" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -688,8 +690,8 @@ ${itemsHtml}
     </div>
   </footer>
 
-  <script src="../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../shared/i18n.js?v=20261216-1"></script>
+  <script src="../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";
@@ -850,6 +852,7 @@ function buildBlogPostPages(tools, posts) {
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -894,8 +897,8 @@ ${relatedHtml}
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../../shared/i18n.js?v=20261216-1"></script>
+  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../../shared/i18n.js?v=20261216-2"></script>
   <script>
     (function () {
       "use strict";
@@ -1056,8 +1059,27 @@ function enhanceToolPages(tools, posts) {
     if (!updatedMeta) throw new Error(`Missing SEO Meta markers in ${tool.folder}/index.html`);
     html = updatedMeta;
 
-    // 3. Fix header Blog link & normalize initial EN H1/desc for previously KO-initial pages
+    // 3. Fix header Blog/Comments links & normalize initial EN H1/desc for previously KO-initial pages
     html = html.replace(/href="\.\.\/index\.html#blog"/g, 'href="../blog/"');
+    if (tool.folder === "barcodeGen") {
+      html = html.replace(
+        /<nav class="site-nav-tabs"[^>]*>[\s\S]*?<\/nav>/i,
+        `<nav class="site-nav-tabs" aria-label="Main Menu">
+        <a class="site-nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="site-nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="site-nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
+      </nav>`
+      );
+    } else {
+      html = html.replace(
+        /<nav class="nav-tabs"[^>]*>[\s\S]*?<\/nav>/i,
+        `<nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
+      </nav>`
+      );
+    }
     html = html.replace(/<h1 class="page-title">[\s\S]*?<\/h1>/i, `<h1 class="page-title">${escapeHtml(enName)}</h1>`);
     html = html.replace(/<p class="page-desc">[\s\S]*?<\/p>/i, `<p class="page-desc">${escapeHtml(tool.i18n.en.desc)}</p>`);
     if (tool.folder === "barcodeGen") {
@@ -1113,15 +1135,34 @@ ${relatedHtml}
 
     html = html.replace(
       /<script\s+src="\.\.\/shared\/tools-registry\.js(?:\?[^"]*)?"\s*><\/script>/i,
-      '<script src="../shared/tools-registry.js?v=20261216-1"></script>'
+      '<script src="../shared/tools-registry.js?v=20261216-2"></script>'
     );
     html = html.replace(
       /<script\s+src="\.\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
-      '<script src="../shared/i18n.js?v=20261216-1"></script>'
+      '<script src="../shared/i18n.js?v=20261216-2"></script>'
     );
 
     fs.writeFileSync(filePath, html, "utf8");
   }
+}
+
+function enhanceCommentsPage() {
+  const filePath = path.join(ROOT, "comments", "index.html");
+  if (!fs.existsSync(filePath)) return;
+  let html = fs.readFileSync(filePath, "utf8");
+  html = html.replace(
+    /<script\s+src="\.\.\/shared\/tools-registry\.js(?:\?[^"]*)?"\s*><\/script>/i,
+    '<script src="../shared/tools-registry.js?v=20261216-2"></script>'
+  );
+  html = html.replace(
+    /<script\s+src="\.\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
+    '<script src="../shared/i18n.js?v=20261216-2"></script>'
+  );
+  html = html.replace(
+    /<script\s+type="module"\s+src="\.\/app\.js(?:\?[^"]*)?"\s*><\/script>/i,
+    '<script type="module" src="./app.js?v=20261216-2"></script>'
+  );
+  fs.writeFileSync(filePath, html, "utf8");
 }
 
 function updateCoupangRobotsMeta() {
@@ -1157,6 +1198,7 @@ function build404Html(tools) {
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab" href="/">Tools</a>
         <a class="nav-tab" href="/blog/">Blog</a>
+        <a class="nav-tab" href="/comments/">Comments</a>
       </nav>
     </div>
   </header>
@@ -1198,6 +1240,7 @@ function buildSitemapXml(tools, posts) {
   const urls = [
     { loc: `${SITE_URL}/`, file: "index.html", changefreq: "weekly", priority: "1.0" },
     { loc: `${SITE_URL}/blog/`, file: "blog/index.html", changefreq: "weekly", priority: "0.9" },
+    { loc: `${SITE_URL}/comments/`, file: "comments/index.html", changefreq: "weekly", priority: "0.7" },
     ...tools.map((t) => ({
       loc: `${SITE_URL}/${t.folder}/`,
       file: `${t.folder}/index.html`,
@@ -1239,6 +1282,7 @@ function main() {
   buildBlogIndex(tools, posts);
   buildBlogPostPages(tools, posts);
   enhanceToolPages(tools, posts);
+  enhanceCommentsPage();
   updateCoupangRobotsMeta();
   build404Html(tools);
   const urlCount = buildSitemapXml(tools, posts);

@@ -31,6 +31,7 @@
       <nav class="nav-tabs" aria-label="Main Menu">
         <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
         <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
       </nav>
     </div>
   </header>
@@ -46,7 +47,9 @@
       <div class="toolbar">
         <button class="btn btn-primary" id="he-enc" type="button" data-i18n="he.enc">Encode</button>
         <button class="btn" id="he-dec" type="button" data-i18n="he.dec">Decode</button>
+        <button class="btn" id="he-sample" type="button" data-i18n="common.sample">Sample</button>
         <button class="btn" id="he-copy" type="button" data-i18n="common.copy">Copy</button>
+        <button class="btn" id="he-clear" type="button" data-i18n="common.clear">Clear</button>
       </div>
       <div class="editor-grid">
         <div><label class="field-label" for="he-in" data-i18n="common.input">Input</label><textarea id="he-in" class="code-area" placeholder='<div class="box">Hello &amp; Welcome</div>'></textarea></div>
@@ -91,9 +94,9 @@
     </div>
   </footer>
 
-  <script src="../shared/tools-registry.js?v=20261216-1"></script>
-  <script src="../shared/i18n.js?v=20261216-1"></script>
-  <script src="./app.js"></script>
+  <script src="../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../shared/i18n.js?v=20261216-2"></script>
+  <script src="./app.js?v=20261216-2"></script>
   <script type="module" src="../barcodeGen/comments.js"></script>
 </body>
 </html>

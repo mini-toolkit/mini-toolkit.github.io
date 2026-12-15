@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Comments &amp; Feedback — Mini Toolkit</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse unanswered feedback, and reply directly." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/comments/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="All Comments &amp; Feedback — Mini Toolkit" />
+  <meta property="og:description" content="View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse unanswered feedback, and reply directly." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/comments/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="All Comments &amp; Feedback — Mini Toolkit" />
+  <meta name="twitter:description" content="View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse unanswered feedback, and reply directly." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"All Comments & Feedback — Mini Toolkit","url":"https://mini-toolkit.github.io/comments/","description":"View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse unanswered feedback, and reply directly.","isPartOf":{"@type":"WebSite","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Comments","item":"https://mini-toolkit.github.io/comments/"}]}</script>
+  <!-- /SEO Meta -->
+  <link rel="stylesheet" href="../shared/tool-common.css" />
+  <style>
+    .ch-kpis {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .ch-controls-panel {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ch-filter-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) minmax(180px, 1fr) auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ch-filter-row .select-input,
+    .ch-filter-row .text-input-box {
+      width: 100%;
+      height: 38px;
+      min-width: 0;
+    }
+
+    .ch-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .ch-composer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .ch-composer-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+    }
+
+    .ch-composer-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ch-composer-form {
+      margin-top: 12px;
+    }
+
+    .ch-composer-top {
+      display: grid;
+      grid-template-columns: minmax(160px, 1.3fr) minmax(120px, 1fr) minmax(120px, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ch-composer-top .select-input,
+    .ch-composer-top .text-input {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+    }
+
+    .ch-feed-card {
+      margin-top: 0;
+    }
+
+    .ch-feed-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ch-shown-count {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ch-item-header {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ch-tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+    }
+
+    .ch-tool-badge:hover {
+      background: #dbeafe;
+      text-decoration: none;
+    }
+
+    .ch-tool-badge.is-general {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .ch-unanswered-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .ch-item-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    @media (max-width: 820px) {
+      .ch-filter-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .ch-composer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .ch-filter-row,
+      .ch-composer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .ch-item-actions {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab active" href="./" data-i18n="nav.comments">Comments</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
+    <div class="page-header">
+      <h1 class="page-title" id="ch-title">All Comments &amp; Feedback</h1>
+      <p class="page-desc" id="ch-desc">Browse, search, and reply to user feedback across every Mini Toolkit utility from one unified view.</p>
+    </div>
+
+    <div class="stats-row ch-kpis">
+      <div class="stat-box">
+        <div class="stat-value" id="ch-stat-total">-</div>
+        <div class="stat-label" id="ch-lbl-total">Total Comments</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="ch-stat-unanswered">-</div>
+        <div class="stat-label" id="ch-lbl-unanswered">Unanswered</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="ch-stat-tools">-</div>
+        <div class="stat-label" id="ch-lbl-tools">Active Tools</div>
+      </div>
+    </div>
+
+    <section class="panel ch-controls-panel" aria-label="Comment filters and composer">
+      <div class="ch-filter-row">
+        <select id="ch-tool-filter" class="select-input" aria-label="Filter by tool">
+          <option value="ALL">All Tools</option>
+        </select>
+        <input id="ch-search" type="search" class="text-input-box" placeholder="Search comments, nicknames, or tools..." aria-label="Search comments" />
+        <label class="ch-check-label">
+          <input type="checkbox" id="ch-unanswered-only" />
+          <span id="ch-unanswered-label">Unanswered only</span>
+        </label>
+        <button type="button" id="ch-admin-btn" class="btn-admin-auth">🔐 Admin</button>
+      </div>
+
+      <details id="ch-composer" class="ch-composer">
+        <summary class="ch-composer-summary" id="ch-composer-toggle">+ Leave a new comment</summary>
+        <form id="ch-form" class="comment-form ch-composer-form guest-comment-box" novalidate>
+          <div class="comment-hp-field" aria-hidden="true">
+            <label for="ch-hp">Website</label>
+            <input type="text" id="ch-hp" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="ch-composer-top">
+            <select id="ch-post-tool" class="select-input" aria-label="Target tool">
+              <option value="general">General / Site Feedback</option>
+            </select>
+            <input type="text" id="ch-author" class="text-input" placeholder="Nickname (required)" maxlength="20" required />
+            <input type="password" id="ch-pw" class="text-input" placeholder="Password 4~20 chars (for delete)" minlength="4" maxlength="20" required />
+            <button type="submit" id="ch-submit" class="btn btn-primary">Post Comment</button>
+          </div>
+          <div style="margin-top:8px;">
+            <textarea id="ch-content" class="text-input comment-textarea" rows="3" placeholder="Leave a comment without signing in. (Spam/flooding is automatically blocked)" maxlength="500" required></textarea>
+          </div>
+          <div class="comment-form-footer">
+            <span id="ch-notice" class="comment-notice" role="status" aria-live="polite"></span>
+            <span id="ch-char-count" class="comment-char-count">0 / 500</span>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <section class="panel comments-card ch-feed-card" aria-labelledby="ch-shown-count">
+      <div class="ch-feed-head">
+        <span id="ch-shown-count" class="ch-shown-count">Loading comments...</span>
+      </div>
+      <div id="ch-list" class="comments-list">
+        <div class="comment-loading" id="ch-loading">Loading comments...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../shared/tools-registry.js?v=20261216-2"></script>
+  <script src="../shared/i18n.js?v=20261216-2"></script>
+  <script type="module" src="./app.js?v=20261216-2"></script>
+</body>
+</html>
