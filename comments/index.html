@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All Comments &amp; Feedback — Mini Toolkit</title>
   <!-- SEO Meta -->
-  <meta name="description" content="View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse unanswered feedback, and reply directly." />
+  <meta name="description" content="View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse discussions, and reply directly." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mini-toolkit.github.io/comments/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mini Toolkit" />
   <meta property="og:title" content="All Comments &amp; Feedback — Mini Toolkit" />
-  <meta property="og:description" content="View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse unanswered feedback, and reply directly." />
+  <meta property="og:description" content="View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse discussions, and reply directly." />
   <meta property="og:url" content="https://mini-toolkit.github.io/comments/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="All Comments &amp; Feedback — Mini Toolkit" />
-  <meta name="twitter:description" content="View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse unanswered feedback, and reply directly." />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"All Comments & Feedback — Mini Toolkit","url":"https://mini-toolkit.github.io/comments/","description":"View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse unanswered feedback, and reply directly.","isPartOf":{"@type":"WebSite","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"}}</script>
+  <meta name="twitter:description" content="View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse discussions, and reply directly." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"All Comments & Feedback — Mini Toolkit","url":"https://mini-toolkit.github.io/comments/","description":"View, search, and post comments across all Mini Toolkit web utilities in one place. Filter by tool, browse discussions, and reply directly.","isPartOf":{"@type":"WebSite","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Comments","item":"https://mini-toolkit.github.io/comments/"}]}</script>
   <!-- /SEO Meta -->
   <link rel="stylesheet" href="../shared/tool-common.css" />
@@ -35,7 +35,7 @@
 
     .ch-filter-row {
       display: grid;
-      grid-template-columns: minmax(180px, 240px) minmax(180px, 1fr) auto auto;
+      grid-template-columns: minmax(180px, 240px) minmax(180px, 1fr) auto;
       gap: 10px;
       align-items: center;
     }
@@ -153,18 +153,6 @@
       border-color: var(--border);
     }
 
-    .ch-unanswered-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
     .ch-item-actions {
       display: inline-flex;
       align-items: center;
@@ -222,10 +210,6 @@
         <div class="stat-label" id="ch-lbl-total">Total Comments</div>
       </div>
       <div class="stat-box">
-        <div class="stat-value" id="ch-stat-unanswered">-</div>
-        <div class="stat-label" id="ch-lbl-unanswered">Unanswered</div>
-      </div>
-      <div class="stat-box">
         <div class="stat-value" id="ch-stat-tools">-</div>
         <div class="stat-label" id="ch-lbl-tools">Active Tools</div>
       </div>
@@ -237,10 +221,6 @@
           <option value="ALL">All Tools</option>
         </select>
         <input id="ch-search" type="search" class="text-input-box" placeholder="Search comments, nicknames, or tools..." aria-label="Search comments" />
-        <label class="ch-check-label">
-          <input type="checkbox" id="ch-unanswered-only" />
-          <span id="ch-unanswered-label">Unanswered only</span>
-        </label>
         <button type="button" id="ch-admin-btn" class="btn-admin-auth">🔐 Admin</button>
       </div>
 
@@ -288,6 +268,6 @@
 
   <script src="../shared/tools-registry.js?v=20261216-2"></script>
   <script src="../shared/i18n.js?v=20261216-2"></script>
-  <script type="module" src="./app.js?v=20261216-2"></script>
+  <script type="module" src="./app.js?v=20261216-3"></script>
 </body>
 </html>

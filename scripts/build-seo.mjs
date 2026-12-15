@@ -1160,7 +1160,7 @@ function enhanceCommentsPage() {
   );
   html = html.replace(
     /<script\s+type="module"\s+src="\.\/app\.js(?:\?[^"]*)?"\s*><\/script>/i,
-    '<script type="module" src="./app.js?v=20261216-2"></script>'
+    '<script type="module" src="./app.js?v=20261216-3"></script>'
   );
   fs.writeFileSync(filePath, html, "utf8");
 }

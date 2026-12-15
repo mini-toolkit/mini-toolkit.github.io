@@ -41,13 +41,10 @@ const HUB_I18N = {
     pageDesc: "Browse, search, and reply to user feedback across every Mini Toolkit utility from one unified view.",
     docTitle: "All Comments & Feedback — Mini Toolkit",
     statTotal: "Total Comments",
-    statUnanswered: "Unanswered",
     statTools: "Active Tools",
     allTools: "All Tools",
     generalTool: "General / Site Feedback",
     searchPh: "Search comments, nicknames, or tools...",
-    unansweredOnly: "Unanswered only",
-    unansweredBadge: "Unanswered",
     composerToggle: "+ Leave a new comment",
     shownCount: (n) => `${n} Thread${n === 1 ? "" : "s"}`,
     loading: "Loading comments...",
@@ -109,13 +106,10 @@ const HUB_I18N = {
     pageDesc: "모든 Mini Toolkit 웹 툴에 남겨진 사용자 댓글과 피드백을 한곳에서 모아 보고 검색하고 답글을 달 수 있습니다.",
     docTitle: "전체 댓글 모음 — Mini Toolkit",
     statTotal: "전체 댓글",
-    statUnanswered: "답변 대기",
     statTools: "댓글 있는 툴",
     allTools: "전체 툴",
     generalTool: "사이트 전체 · 자유 의견",
     searchPh: "댓글 내용, 닉네임, 툴 이름 검색...",
-    unansweredOnly: "미답변만 보기",
-    unansweredBadge: "답변 대기",
     composerToggle: "+ 새 댓글 작성하기",
     shownCount: (n) => `원댓글 ${n}개`,
     loading: "댓글을 불러오는 중...",
@@ -177,13 +171,10 @@ const HUB_I18N = {
     pageDesc: "在一个页面浏览、搜索并回复所有 Mini Toolkit 工具的用户评论与反馈。",
     docTitle: "全部评论汇总 — Mini Toolkit",
     statTotal: "评论总数",
-    statUnanswered: "待回复",
     statTools: "有评论的工具",
     allTools: "全部工具",
     generalTool: "站点综合反馈",
     searchPh: "搜索评论内容、昵称或工具名称...",
-    unansweredOnly: "仅看未回复",
-    unansweredBadge: "待回复",
     composerToggle: "+ 发表新评论",
     shownCount: (n) => `${n} 条主题评论`,
     loading: "正在加载评论...",
@@ -245,13 +236,10 @@ const HUB_I18N = {
     pageDesc: "Mini Toolkit के सभी टूल्स पर उपयोगकर्ता टिप्पणियाँ एक ही स्थान पर देखें, खोजें और उत्तर दें।",
     docTitle: "सभी टिप्पणियाँ — Mini Toolkit",
     statTotal: "कुल टिप्पणियाँ",
-    statUnanswered: "अनुत्तरित",
     statTools: "सक्रिय टूल्स",
     allTools: "सभी टूल्स",
     generalTool: "सामान्य / साइट फ़ीडबैक",
     searchPh: "टिप्पणी, उपनाम या टूल खोजें...",
-    unansweredOnly: "केवल अनुत्तरित",
-    unansweredBadge: "अनुत्तरित",
     composerToggle: "+ नई टिप्पणी लिखें",
     shownCount: (n) => `${n} थ्रेड`,
     loading: "टिप्पणियाँ लोड हो रही हैं...",
@@ -313,13 +301,10 @@ const HUB_I18N = {
     pageDesc: "Explora, busca y responde comentarios de todas las herramientas de Mini Toolkit en un solo lugar.",
     docTitle: "Todos los Comentarios — Mini Toolkit",
     statTotal: "Comentarios",
-    statUnanswered: "Sin respuesta",
     statTools: "Herramientas",
     allTools: "Todas las herramientas",
     generalTool: "General / Sitio",
     searchPh: "Buscar comentarios, apodos o herramientas...",
-    unansweredOnly: "Solo sin respuesta",
-    unansweredBadge: "Pendiente",
     composerToggle: "+ Escribir un comentario",
     shownCount: (n) => `${n} hilo${n === 1 ? "" : "s"}`,
     loading: "Cargando comentarios...",
@@ -381,13 +366,10 @@ const HUB_I18N = {
     pageDesc: "Parcourez, recherchez et répondez aux avis sur tous les outils Mini Toolkit depuis une seule page.",
     docTitle: "Tous les Commentaires — Mini Toolkit",
     statTotal: "Total",
-    statUnanswered: "Sans réponse",
     statTools: "Outils actifs",
     allTools: "Tous les outils",
     generalTool: "Général / Site",
     searchPh: "Rechercher commentaires, pseudos ou outils...",
-    unansweredOnly: "Sans réponse uniquement",
-    unansweredBadge: "En attente",
     composerToggle: "+ Laisser un commentaire",
     shownCount: (n) => `${n} fil${n > 1 ? "s" : ""}`,
     loading: "Chargement des commentaires...",
@@ -449,13 +431,10 @@ const HUB_I18N = {
     pageDesc: "すべての Mini Toolkit ツールに寄せられたコメント・フィードバックを一か所で閲覧・検索・返信できます。",
     docTitle: "全コメント一覧 — Mini Toolkit",
     statTotal: "総コメント",
-    statUnanswered: "未返信",
     statTools: "対象ツール",
     allTools: "すべてのツール",
     generalTool: "サイト全般・自由意見",
     searchPh: "コメント内容・名前・ツール名で検索...",
-    unansweredOnly: "未返信のみ表示",
-    unansweredBadge: "返信待ち",
     composerToggle: "+ 新しいコメントを書く",
     shownCount: (n) => `${n} 件のスレッド`,
     loading: "コメントを読み込み中...",
@@ -517,13 +496,10 @@ const HUB_I18N = {
     pageDesc: "Veja, pesquise e responda comentários de todas as ferramentas do Mini Toolkit em um só lugar.",
     docTitle: "Todos os Comentários — Mini Toolkit",
     statTotal: "Total",
-    statUnanswered: "Sem resposta",
     statTools: "Ferramentas",
     allTools: "Todas as ferramentas",
     generalTool: "Geral / Site",
     searchPh: "Buscar comentários, apelidos ou ferramentas...",
-    unansweredOnly: "Somente sem resposta",
-    unansweredBadge: "Pendente",
     composerToggle: "+ Escrever comentário",
     shownCount: (n) => `${n} tópico${n === 1 ? "" : "s"}`,
     loading: "Carregando comentários...",
@@ -585,13 +561,10 @@ const HUB_I18N = {
     pageDesc: "Durchsuchen, filtern und beantworten Sie Feedback zu allen Mini Toolkit Tools an einem zentralen Ort.",
     docTitle: "Alle Kommentare — Mini Toolkit",
     statTotal: "Kommentare",
-    statUnanswered: "Unbeantwortet",
     statTools: "Aktive Tools",
     allTools: "Alle Tools",
     generalTool: "Allgemein / Website",
     searchPh: "Kommentare, Namen oder Tools durchsuchen...",
-    unansweredOnly: "Nur unbeantwortete",
-    unansweredBadge: "Offen",
     composerToggle: "+ Neuen Kommentar schreiben",
     shownCount: (n) => `${n} Thread${n === 1 ? "" : "s"}`,
     loading: "Kommentare werden geladen...",
@@ -842,15 +815,11 @@ function initHub() {
   const titleEl = document.getElementById("ch-title");
   const descEl = document.getElementById("ch-desc");
   const statTotalEl = document.getElementById("ch-stat-total");
-  const statUnansweredEl = document.getElementById("ch-stat-unanswered");
   const statToolsEl = document.getElementById("ch-stat-tools");
   const lblTotalEl = document.getElementById("ch-lbl-total");
-  const lblUnansweredEl = document.getElementById("ch-lbl-unanswered");
   const lblToolsEl = document.getElementById("ch-lbl-tools");
   const toolFilterEl = document.getElementById("ch-tool-filter");
   const searchEl = document.getElementById("ch-search");
-  const unansweredOnlyEl = document.getElementById("ch-unanswered-only");
-  const unansweredLabelEl = document.getElementById("ch-unanswered-label");
   const adminBtnEl = document.getElementById("ch-admin-btn");
   const composerToggleEl = document.getElementById("ch-composer-toggle");
   const formEl = document.getElementById("ch-form");
@@ -960,14 +929,11 @@ function initHub() {
       const replies = (repliesByParent.get(docSnap.id) || []).slice().sort((a, b) => {
         return (a.data().createdAt?.toMillis?.() || 0) - (b.data().createdAt?.toMillis?.() || 0);
       });
-      const hasAdminReply = replies.some((r) => Boolean(r.data().isAdmin));
-      const needsReply = !data.isAdmin && !hasAdminReply;
       threads.push({
         id: docSnap.id,
         data,
         toolKey: canonicalToolKey(data.tool),
         replies,
-        needsReply,
         createdMs: data.createdAt?.toMillis?.() || 0
       });
     });
@@ -983,7 +949,6 @@ function initHub() {
         data: null,
         toolKey: canonicalToolKey(sampleTool),
         replies: sorted,
-        needsReply: false,
         createdMs: sorted[0]?.data()?.createdAt?.toMillis?.() || 0
       });
     });
@@ -1093,10 +1058,8 @@ function initHub() {
     titleEl.textContent = d.pageTitle;
     descEl.textContent = d.pageDesc;
     lblTotalEl.textContent = d.statTotal;
-    lblUnansweredEl.textContent = d.statUnanswered;
     lblToolsEl.textContent = d.statTools;
     searchEl.placeholder = d.searchPh;
-    unansweredLabelEl.textContent = d.unansweredOnly;
     composerToggleEl.textContent = d.composerToggle;
     authorEl.placeholder = d.nick;
     pwEl.placeholder = d.pw;
@@ -1117,7 +1080,7 @@ function initHub() {
     });
   }
 
-  function createCommentNode({ docId, data, toolKey, needsReply = false, isReply = false, rootParentId = null }) {
+  function createCommentNode({ docId, data, toolKey, isReply = false, rootParentId = null }) {
     const d = getDict();
     const item = document.createElement("div");
     item.className = isReply ? "comment-reply-item" : "comment-item";
@@ -1144,13 +1107,6 @@ function initHub() {
       adminBadge.className = "comment-admin-badge";
       adminBadge.textContent = d.adminBadge;
       header.appendChild(adminBadge);
-    }
-
-    if (!isReply && needsReply) {
-      const waitBadge = document.createElement("span");
-      waitBadge.className = "ch-unanswered-badge";
-      waitBadge.textContent = d.unansweredBadge;
-      header.appendChild(waitBadge);
     }
 
     const dateSpan = document.createElement("span");
@@ -1327,19 +1283,15 @@ function initHub() {
 
     const allThreads = buildThreads();
     const totalCount = latestDocs.length;
-    const unansweredCount = allThreads.filter((t) => t.needsReply).length;
     const activeToolKeys = new Set(allThreads.map((t) => t.toolKey));
 
     statTotalEl.textContent = String(totalCount);
-    statUnansweredEl.textContent = String(unansweredCount);
     statToolsEl.textContent = String(activeToolKeys.size);
 
     const queryText = searchEl.value.trim().toLowerCase();
-    const onlyUnanswered = unansweredOnlyEl.checked;
 
     const filtered = allThreads.filter((thread) => {
       if (selectedFilter !== "ALL" && thread.toolKey !== selectedFilter) return false;
-      if (onlyUnanswered && !thread.needsReply) return false;
       if (queryText) {
         const toolName = getToolDisplayName(thread.toolKey).toLowerCase();
         const rootText = thread.data ? `${thread.data.author || ""} ${thread.data.content || ""}`.toLowerCase() : "";
@@ -1367,8 +1319,7 @@ function initHub() {
       const item = createCommentNode({
         docId: thread.data ? thread.id : null,
         data: thread.data,
-        toolKey: thread.toolKey,
-        needsReply: thread.needsReply
+        toolKey: thread.toolKey
       });
 
       if (thread.replies.length > 0) {
@@ -1411,7 +1362,6 @@ function initHub() {
   });
 
   searchEl.addEventListener("input", renderFeed);
-  unansweredOnlyEl.addEventListener("change", renderFeed);
 
   adminBtnEl.addEventListener("click", async () => {
     const d = getDict();
