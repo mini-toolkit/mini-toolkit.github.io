@@ -1,4 +1,5 @@
 export const POST_SLUGS = {
+  severancePayCalculator: "severance-pay-calculator-guide",
   stockAverageCalculator: "stock-average-calculator-guide",
   salaryCalculator: "salary-calculator-guide",
   profitMarginCalculator: "profit-margin-calculator-guide",
@@ -38,6 +39,81 @@ export const POST_SLUGS = {
 };
 
 export const GUIDES_CONTENT = {
+  severancePayCalculator: {
+    toolSummary: "Calculate statutory 30-day average wage severance pay or custom tenure-multiplier packages from service dates, final 3-month wages, annual bonus, leave payout, and estimated tax.",
+    highlights: [
+      "Computes exact service days, 3-month calendar days, daily average wage, and ordinary daily wage floor adjustments automatically.",
+      "Supports both Statutory 30-Day Average Wage mode and Custom Weeks/Months-per-Year severance package simulations.",
+      "Generates a multi-year tenure projection table with one-click plain-text copying for retirement and career planning."
+    ],
+    en: `# Severance Pay & Gratuity Calculator Guide
+
+## Overview
+
+The **[Severance Pay & Gratuity Calculator](./severancePayCalculator/)** helps employees, job changers, and HR planners estimate end-of-service lump-sum payouts before resignation, retirement, or severance negotiation. Depending on your employment system or company policy, you can switch between the **30-Day Average Wage (Statutory)** method and a **Tenure Multiplier (Global / Package)** formula measured in weeks or months of pay per year of service.
+
+## Key Features
+
+- **Exact Calendar Day & 3-Month Window Calculation**: Enter your hire date and separation date (the day after your final workday) to compute exact total service days and the exact calendar days (89 to 92 days) in your final three months automatically.
+- **Bonus, Leave Payout & Ordinary Wage Floor**: Add one-quarter (3/12) of your annual bonus and unused annual leave payout into the three-month wage base, and optionally enter your daily ordinary wage so the higher daily rate is applied automatically.
+- **Custom Severance Package Simulator**: Model corporate layoff or voluntary retirement packages such as two weeks of salary per year of service or one month per year plus additional fixed base months.
+- **After-Tax Estimate & Tenure Projection Table**: Preview estimated net payout after withholding or zero-tax pension account rollover, compare projected severance from 1 to 20 years of tenure, and copy clean plain-text summaries.
+
+## How to Use
+
+1. Open the **[Severance Pay & Gratuity Calculator](./severancePayCalculator/)** and choose **30-Day Average Wage (Statutory)** or **Tenure Multiplier (Global / Package)**.
+2. Set your **Start Date** and **Separation Date**, or click a **Quick Tenure** button (1, 2, 3, 5, or 10 years).
+3. Enter your **Monthly Pre-Tax Salary** (or switch to **Exact 3-Month Total** if your recent monthly payslips varied), along with any **Annual Bonus** and **Annual Unused Leave Payout**.
+4. Adjust the **Estimated Severance Tax Rate (%)**—or select **0%** if rolling the payout directly into a tax-deferred retirement account—and review your gross payout, net payout, and multi-year projection table.
+
+## Frequently Asked Questions
+
+### Why does the exact separation month slightly change the daily average wage?
+
+Daily average wage divides your three-month total earnings by the actual number of calendar days in those three months (between 89 and 92 days). Separating right after a shorter three-month calendar window yields a slightly higher daily average wage for the same monthly salary.
+
+### When is the daily ordinary wage used instead of the daily average wage?
+
+If unpaid leave, reduced hours, or lower recent earnings cause your three-month daily average wage to drop below your regular contractual daily ordinary wage, labor standards protect you by applying the higher daily ordinary wage as the calculation floor.
+
+## Privacy & Instant Calculation
+
+All employment dates, salary figures, and severance simulations remain completely private inside your browser with no sign-up or external transmission.`,
+    ko: `# 퇴직금·평균임금 계산기 사용 가이드
+
+## 개요
+
+**[퇴직금·평균임금 계산기](./severancePayCalculator/)**는 퇴사·이직·정년퇴직·희망퇴직을 앞두고 입사일과 퇴직일, 최근 3개월 급여, 연간 상여금, 연차수당을 바탕으로 1일 평균임금과 세전·세후 예상 퇴직금을 한눈에 확인하는 급여·노무 계산 도구입니다. 법정 30일분 평균임금 방식은 물론 근속연수별 지급 배수와 추가 위로금을 더하는 희망퇴직·해외 퇴직 패키지 방식까지 함께 비교할 수 있습니다.
+
+## 주요 기능
+
+- **재직일수 및 퇴직 전 3개월 일수 자동 산정**: 입사일과 퇴직일(마지막 근무일 다음날)을 선택하거나 1년·2년·3년·5년·10년 빠른 선택 버튼을 누르면 총 재직일수와 퇴직 직전 3개월 역력 일수(89~92일)를 정확하게 계산합니다.
+- **상여금·연차수당 3/12 반영 및 통상임금 보정**: 연간 상여금 총액과 전년도 미사용 연차수당의 3/12을 3개월 임금 총액에 자동 합산하며, 1일 평균임금이 1일 통상임금보다 낮을 때 통상임금을 우선 적용하는 보정 기준까지 지원합니다.
+- **근속연수 배수 · 희망퇴직 위로금 시뮬레이션**: 근속 1년당 N개월 또는 N주 급여에 추가 고정 위로금 개월 수를 더하는 별도 모드를 제공해 명예·희망퇴직 조건이나 외국계 기업 퇴직 패키지를 손쉽게 시뮬레이션할 수 있습니다.
+- **세후 실수령 추정 및 근속연수별 비교표 복사**: 개인형 퇴직연금(IRP) 과세이연(0%) 또는 예상 퇴직소득세율을 반영한 세후 수령액을 확인하고, 1년~20년 근속 시 퇴직금 비교표를 서식 없는 순수 텍스트로 복사할 수 있습니다.
+
+## 사용 방법
+
+1. **[퇴직금·평균임금 계산기](./severancePayCalculator/)** 상단에서 **평균임금 기준 법정 퇴직금** 또는 **근속연수 배수 · 희망퇴직 계산** 탭을 선택합니다.
+2. **입사일**과 **퇴직일(마지막 근무일 다음날)**을 지정하거나 근속기간 빠른 선택 버튼을 누릅니다.
+3. **세전 월 급여**(또는 최근 3개월 급여가 달랐다면 **최근 3개월 급여 합계 직접 입력**)와 **연간 상여금**, **연차수당**을 입력합니다.
+4. 필요 시 **1일 통상임금**과 **예상 세금·공제율(%)**을 조정한 뒤 상단 요약 카드와 하단 근속연수별 비교표를 확인하세요.
+
+## 자주 묻는 질문
+
+### 퇴직일은 마지막 출근일로 입력하나요, 그다음 날로 입력하나요?
+
+퇴직금 산정 시 퇴직일은 사직의 효력이 발생하는 **마지막 근무일 다음날**을 기준으로 입력합니다. 예를 들어 12월 31일까지 근무하고 퇴사한다면 퇴직일은 다음 해 1월 1일이 됩니다.
+
+### 세전 월급이 같은데도 퇴사 시점에 따라 퇴직금이 조금씩 달라지는 이유는 무엇인가요?
+
+1일 평균임금은 퇴직 직전 3개월 동안 받은 임금 총액을 그 기간의 실제 달력 일수(89일~92일)로 나누어 계산합니다. 따라서 2월이 포함된 3개월 구간처럼 총 일수가 적을수록 1일 평균임금이 소폭 높아질 수 있습니다.
+
+## 개인정보 및 안심 계산
+
+입력한 입사일, 급여, 상여금, 퇴직금 정보는 사용자의 브라우저 안에서만 즉시 계산되며 외부로 전송되거나 저장되지 않으므로 안심하고 퇴직 자금 계획을 세울 수 있습니다.`
+  },
+
   stockAverageCalculator: {
     toolSummary: "Calculate your new average cost basis across multiple additional purchases, estimate break-even sell price after fees, and find the exact shares needed to reach a target average.",
     highlights: [

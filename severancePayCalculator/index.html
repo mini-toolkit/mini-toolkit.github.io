@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Severance Pay &amp; Gratuity Calculator — Mini Toolkit</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Calculate statutory 30-day average wage severance or tenure-based payout from service dates, final 3-month pay, bonus, leave payout, and tax." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/severancePayCalculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Severance Pay &amp; Gratuity Calculator — Mini Toolkit" />
+  <meta property="og:description" content="Calculate statutory 30-day average wage severance or tenure-based payout from service dates, final 3-month pay, bonus, leave payout, and tax." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/severancePayCalculator/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Severance Pay &amp; Gratuity Calculator — Mini Toolkit" />
+  <meta name="twitter:description" content="Calculate statutory 30-day average wage severance or tenure-based payout from service dates, final 3-month pay, bonus, leave payout, and tax." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Severance Pay & Gratuity Calculator","alternateName":"퇴직금·평균임금 계산기","url":"https://mini-toolkit.github.io/severancePayCalculator/","description":"Calculate statutory 30-day average wage severance or tenure-based payout from service dates, final 3-month pay, bonus, leave payout, and tax.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Severance Pay & Gratuity Calculator","item":"https://mini-toolkit.github.io/severancePayCalculator/"}]}</script>
+  <!-- /SEO Meta -->
+  <link rel="stylesheet" href="../shared/tool-common.css" />
+  <style>
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: #a1a1aa;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .section-block {
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quick-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .quick-pills-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .tenure-banner {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .tenure-banner.is-ok {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    .tenure-banner.is-warn {
+      background: #fefce8;
+      border-color: #fde68a;
+      color: #854d0e;
+    }
+
+    .tenure-banner.is-err {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .stat-value.is-accent {
+      color: var(--accent);
+    }
+
+    .stat-value.is-positive {
+      color: var(--success);
+    }
+
+    .stat-sub {
+      margin-top: 3px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sev-breakdown {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sev-breakdown-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .sev-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+    }
+
+    .sev-kv-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+    }
+
+    .sev-kv-label {
+      color: var(--text-muted);
+    }
+
+    .sev-kv-val {
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .sev-table-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+    }
+
+    .sev-table-head h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .sev-table-opts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sev-header-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sev-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.sev-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: var(--surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.sev-table th,
+    table.sev-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    table.sev-table th:first-child,
+    table.sev-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    table.sev-table th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    table.sev-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.sev-table tbody tr.is-current-row td {
+      font-weight: 700;
+      background: var(--accent-soft);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .mode-tabs,
+      .sev-kv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-tool-id="severance-pay-calculator">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
+    <div class="page-header">
+      <h1 class="page-title">Severance Pay &amp; Gratuity Calculator</h1>
+      <p class="page-desc">Calculate statutory 30-day average wage severance or tenure-based payout from service dates, final 3-month pay, bonus, leave payout, and tax.</p>
+    </div>
+
+    <div class="panel">
+      <div class="mode-tabs" id="sev-modes">
+        <button type="button" class="mode-tab active" data-mode="statutory" data-tool-i18n="modeStatutory">30-Day Average Wage (Statutory)</button>
+        <button type="button" class="mode-tab" data-mode="custom" data-tool-i18n="modeCustom">Tenure Multiplier (Global / Package)</button>
+      </div>
+
+      <div id="sev-panel-statutory">
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-title" data-tool-i18n="secPeriod">Service Period</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="sev-start-date" data-tool-i18n="lblStartDate">Start Date (Hire Date)</label>
+              <input id="sev-start-date" type="date" class="text-input-box" value="2023-01-01" />
+            </div>
+            <div>
+              <label class="field-label" for="sev-end-date" data-tool-i18n="lblEndDate">Separation Date (Day After Last Workday)</label>
+              <input id="sev-end-date" type="date" class="text-input-box" value="2026-01-01" />
+            </div>
+          </div>
+          <div class="quick-pills-row" id="sev-tenure-presets">
+            <span class="quick-pills-label" data-tool-i18n="lblQuickTenure">Quick Tenure:</span>
+            <button type="button" class="cat-pill" data-years="1" data-tool-i18n="yr1">1 Year</button>
+            <button type="button" class="cat-pill" data-years="2" data-tool-i18n="yr2">2 Years</button>
+            <button type="button" class="cat-pill active" data-years="3" data-tool-i18n="yr3">3 Years</button>
+            <button type="button" class="cat-pill" data-years="5" data-tool-i18n="yr5">5 Years</button>
+            <button type="button" class="cat-pill" data-years="10" data-tool-i18n="yr10">10 Years</button>
+          </div>
+          <div class="tenure-banner is-ok" id="sev-tenure-banner"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-title" data-tool-i18n="secWage">Final 3-Month Pay, Bonus &amp; Leave</span>
+          </div>
+          <div class="quick-pills-row" id="sev-pay-modes" style="margin-top:0;margin-bottom:12px;">
+            <span class="quick-pills-label" data-tool-i18n="lblPayInputMode">Salary Input:</span>
+            <button type="button" class="cat-pill active" data-paymode="monthly" data-tool-i18n="payModeMonthly">Monthly Salary (×3)</button>
+            <button type="button" class="cat-pill" data-paymode="threeMonth" data-tool-i18n="payModeThreeMonth">Exact 3-Month Total</button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="sev-base-pay" id="sev-base-pay-label" data-tool-i18n="lblMonthlyPay">Monthly Pre-Tax Salary</label>
+              <input id="sev-base-pay" type="number" class="text-input-box" min="0" step="any" value="3500000" />
+            </div>
+            <div>
+              <label class="field-label" for="sev-annual-bonus" data-tool-i18n="lblAnnualBonus">Annual Bonus Total (3/12 Included)</label>
+              <input id="sev-annual-bonus" type="number" class="text-input-box" min="0" step="any" value="4000000" />
+            </div>
+            <div>
+              <label class="field-label" for="sev-annual-leave" data-tool-i18n="lblAnnualLeave">Annual Unused Leave Payout (3/12 Included)</label>
+              <input id="sev-annual-leave" type="number" class="text-input-box" min="0" step="any" value="0" />
+            </div>
+            <div>
+              <label class="field-label" for="sev-ordinary-daily" data-tool-i18n="lblOrdinaryDaily">Daily Ordinary Wage (Optional Floor)</label>
+              <input id="sev-ordinary-daily" type="number" class="text-input-box" min="0" step="any" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-title" data-tool-i18n="secTax">Estimated Tax &amp; Withholding</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="sev-tax-rate" data-tool-i18n="lblTaxRate">Estimated Severance Tax Rate (%)</label>
+              <input id="sev-tax-rate" type="number" class="text-input-box" min="0" max="90" step="0.1" value="3.5" />
+            </div>
+            <div>
+              <span class="field-label" data-tool-i18n="lblTaxPresets">Quick Tax Rate</span>
+              <div class="quick-pills-row" id="sev-tax-presets" style="margin-top:4px;">
+                <button type="button" class="cat-pill" data-tax="0" data-tool-i18n="taxZero">0% (Pre-Tax / Rollover)</button>
+                <button type="button" class="cat-pill active" data-tax="3.5">3.5%</button>
+                <button type="button" class="cat-pill" data-tax="5">5.0%</button>
+                <button type="button" class="cat-pill" data-tax="10">10.0%</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" class="btn btn-primary" id="sev-copy-btn" data-tool-i18n="btnCopySummary">Copy Summary</button>
+          <button type="button" class="btn" id="sev-reset-btn" data-tool-i18n="btnReset">Reset</button>
+        </div>
+        <div id="sev-status" class="status-bar" role="status"></div>
+
+        <div class="stats-row" style="margin-top:16px;">
+          <div class="stat-box">
+            <div class="stat-value is-accent" id="sev-res-gross">-</div>
+            <div class="stat-label" data-tool-i18n="kpiGross">Gross Severance Pay</div>
+            <div class="stat-sub" id="sev-res-tenure-sub">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value is-positive" id="sev-res-net">-</div>
+            <div class="stat-label" data-tool-i18n="kpiNet">Estimated Net Payout</div>
+            <div class="stat-sub" id="sev-res-tax-sub">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="sev-res-daily">-</div>
+            <div class="stat-label" data-tool-i18n="kpiDailyAvg">Applied Daily Wage</div>
+            <div class="stat-sub" id="sev-res-daily-sub">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="sev-res-3m-total">-</div>
+            <div class="stat-label" data-tool-i18n="kpiThreeMonthBase">3-Month Wage Base</div>
+            <div class="stat-sub" id="sev-res-30d-sub">-</div>
+          </div>
+        </div>
+
+        <div class="sev-breakdown">
+          <div class="sev-breakdown-title" data-tool-i18n="breakdownTitle">Average Wage &amp; Severance Breakdown</div>
+          <div class="sev-kv-grid" id="sev-kv-grid"></div>
+        </div>
+
+        <div class="sev-table-head">
+          <h2 data-tool-i18n="tableTitle">Severance Projection by Tenure</h2>
+          <div class="sev-table-opts">
+            <label class="sev-header-opt">
+              <input type="checkbox" id="sev-include-header" />
+              <span data-tool-i18n="optIncludeHeaders">Include header row</span>
+            </label>
+            <button type="button" class="btn btn-sm" id="sev-copy-table-btn" data-tool-i18n="btnCopyTable">Copy Table (Text)</button>
+          </div>
+        </div>
+        <div class="sev-table-wrap">
+          <table class="sev-table" id="sev-table">
+            <thead>
+              <tr>
+                <th data-tool-i18n="colTenure">Tenure</th>
+                <th data-tool-i18n="colDays">Service Days</th>
+                <th data-tool-i18n="colGross">Gross Severance</th>
+                <th data-tool-i18n="colTax">Estimated Tax</th>
+                <th data-tool-i18n="colNet">Estimated Net</th>
+              </tr>
+            </thead>
+            <tbody id="sev-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="sev-panel-custom" hidden>
+        <div class="section-block">
+          <div class="section-head">
+            <span class="section-title" data-tool-i18n="secCustomRule">Severance Package Formula</span>
+          </div>
+          <div class="quick-pills-row" id="cus-presets" style="margin-top:0;margin-bottom:14px;">
+            <span class="quick-pills-label" data-tool-i18n="lblFormulaPreset">Quick Rule:</span>
+            <button type="button" class="cat-pill" data-unit="months" data-rate="1" data-extra="0" data-tool-i18n="preset1m">1 Month / Year</button>
+            <button type="button" class="cat-pill" data-unit="weeks" data-rate="2" data-extra="0" data-tool-i18n="preset2w">2 Weeks / Year</button>
+            <button type="button" class="cat-pill active" data-unit="months" data-rate="1" data-extra="2" data-tool-i18n="presetPkg">1 Month / Yr + 2 Extra Months</button>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="cus-monthly-pay" data-tool-i18n="lblMonthlyPay">Monthly Pre-Tax Salary</label>
+              <input id="cus-monthly-pay" type="number" class="text-input-box" min="0" step="any" value="4000000" />
+            </div>
+            <div>
+              <label class="field-label" for="cus-years" data-tool-i18n="lblServiceYears">Years of Service</label>
+              <input id="cus-years" type="number" class="text-input-box" min="0" step="0.1" value="5" />
+            </div>
+            <div>
+              <label class="field-label" for="cus-unit" data-tool-i18n="lblPayoutUnit">Payout Unit per Year</label>
+              <select id="cus-unit" class="select-input text-input-box">
+                <option value="months" data-tool-i18n="unitMonths">Months of Pay per Year</option>
+                <option value="weeks" data-tool-i18n="unitWeeks">Weeks of Pay per Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:12px;">
+            <div>
+              <label class="field-label" for="cus-rate" data-tool-i18n="lblRatePerYear">Multiplier per Year</label>
+              <input id="cus-rate" type="number" class="text-input-box" min="0" step="0.1" value="1" />
+            </div>
+            <div>
+              <label class="field-label" for="cus-extra-months" data-tool-i18n="lblExtraMonths">Additional Base Months</label>
+              <input id="cus-extra-months" type="number" class="text-input-box" min="0" step="0.5" value="2" />
+            </div>
+            <div>
+              <label class="field-label" for="cus-tax-rate" data-tool-i18n="lblTaxRate">Estimated Severance Tax Rate (%)</label>
+              <input id="cus-tax-rate" type="number" class="text-input-box" min="0" max="90" step="0.1" value="5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" class="btn btn-primary" id="cus-copy-btn" data-tool-i18n="btnCopySummary">Copy Summary</button>
+          <button type="button" class="btn" id="cus-reset-btn" data-tool-i18n="btnReset">Reset</button>
+        </div>
+        <div id="cus-status" class="status-bar" role="status"></div>
+
+        <div class="stats-row" style="margin-top:16px;">
+          <div class="stat-box">
+            <div class="stat-value is-accent" id="cus-res-gross">-</div>
+            <div class="stat-label" data-tool-i18n="kpiPkgGross">Gross Package Total</div>
+            <div class="stat-sub" id="cus-res-base-sub">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value is-positive" id="cus-res-net">-</div>
+            <div class="stat-label" data-tool-i18n="kpiNet">Estimated Net Payout</div>
+            <div class="stat-sub" id="cus-res-net-sub">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="cus-res-equiv">-</div>
+            <div class="stat-label" data-tool-i18n="kpiEquivMonths">Total Equivalent Months</div>
+            <div class="stat-sub" id="cus-res-extra-sub">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="cus-res-tax">-</div>
+            <div class="stat-label" data-tool-i18n="kpiEstTax">Estimated Tax Deduction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="severancePayCalculator" data-tool-tag="Calculator">
+      <h2 id="tool-guide-title">About Severance Pay &amp; Gratuity Calculator</h2>
+      <p class="tool-seo-summary">Calculate statutory 30-day average wage severance pay or custom tenure-multiplier packages from service dates, final 3-month wages, annual bonus, leave payout, and estimated tax.</p>
+      <ul class="tool-seo-list">
+        <li>Computes exact service days, 3-month calendar days, daily average wage, and ordinary daily wage floor adjustments automatically.</li>
+        <li>Supports both Statutory 30-Day Average Wage mode and Custom Weeks/Months-per-Year severance package simulations.</li>
+        <li>Generates a multi-year tenure projection table with one-click plain-text copying for retirement and career planning.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/severance-pay-calculator-guide/">Read the full Severance Pay &amp; Gratuity Calculator guide →</a>
+      <h3 class="tool-related-title">Related Calculator &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../stockAverageCalculator/" data-related-folder="stockAverageCalculator">Stock Average &amp; Target Price Calculator</a>
+        <a class="related-chip" href="../salaryCalculator/" data-related-folder="salaryCalculator">Net Salary &amp; Take-Home Pay Calculator</a>
+        <a class="related-chip" href="../profitMarginCalculator/" data-related-folder="profitMarginCalculator">Profit Margin &amp; ROAS Calculator</a>
+        <a class="related-chip" href="../compoundInterestCalculator/" data-related-folder="compoundInterestCalculator">Compound Interest Calculator</a>
+      </div>
+      <script type="application/json" class="tool-seo-i18n">{"ko":{"summary":"퇴직금·평균임금 계산기는 퇴사·이직·정년퇴직·희망퇴직을 앞두고 입사일과 퇴직일, 최근 3개월 급여, 연간 상여금, 연차수당을 바탕으로 1일 평균임금과 세전·세후 예상 퇴직금을 한눈에 확인하는 급여·노무 계산 도구입니다. 법정 30일분 평균임금 방식은 물론 근속연수별 지급 배수와 추가 위로금을 더하는 희망퇴직·해외 퇴직 패키지 방식까지 함께 비교할 수 있습니다.","highlights":["재직일수 및 퇴직 전 3개월 일수 자동 산정: 입사일과 퇴직일(마지막 근무일 다음날)을 선택하거나 1년·2년·3년·5년·10년 빠른 선택 버튼을 누르면 총 재직일수와 퇴직 직전 3개월 역력 일수(89~92일)를 정확하게 계산합니다.","상여금·연차수당 3/12 반영 및 통상임금 보정: 연간 상여금 총액과 전년도 미사용 연차수당의 3/12을 3개월 임금 총액에 자동 합산하며, 1일 평균임금이 1일 통상임금보다 낮을 때 통상임금을 우선 적용하는 보정 기준까지 지원합니다.","근속연수 배수 · 희망퇴직 위로금 시뮬레이션: 근속 1년당 N개월 또는 N주 급여에 추가 고정 위로금 개월 수를 더하는 별도 모드를 제공해 명예·희망퇴직 조건이나 외국계 기업 퇴직 패키지를 손쉽게 시뮬레이션할 수 있습니다.","세후 실수령 추정 및 근속연수별 비교표 복사: 개인형 퇴직연금(IRP) 과세이연(0%) 또는 예상 퇴직소득세율을 반영한 세후 수령액을 확인하고, 1년~20년 근속 시 퇴직금 비교표를 서식 없는 순수 텍스트로 복사할 수 있습니다."]}}</script>
+    </section>
+    <!-- SEO-GUIDE-END -->
+
+    <section class="panel comments-card" aria-labelledby="comments-title">
+      <div class="comments-header">
+        <h2 id="comments-title" data-i18n="comments.title">Comments</h2>
+        <p data-i18n="comments.desc">Share feedback, bug reports, or feature requests.</p>
+      </div>
+      <div id="comments" data-tool-id="severance-pay-calculator"></div>
+      <div id="comments-setup" class="comments-setup" hidden></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../shared/tools-registry.js?v=20261216-1"></script>
+  <script src="../shared/i18n.js?v=20261216-1"></script>
+  <script src="./app.js?v=20261216-1"></script>
+  <script type="module" src="../barcodeGen/comments.js"></script>
+</body>
+</html>

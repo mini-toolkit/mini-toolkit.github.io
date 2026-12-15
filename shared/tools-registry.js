@@ -1,5 +1,49 @@
 window.MINI_TOOLKIT_TOOLS = [
   {
+    "id": "severance-pay-calculator",
+    "folder": "severancePayCalculator",
+    "icon": "SEV",
+    "tag": "Calculator",
+    "i18n": {
+      "en": {
+        "name": "Severance Pay & Gratuity Calculator",
+        "desc": "Calculate statutory 30-day average wage severance or tenure-based payout from service dates, final 3-month pay, bonus, leave payout, and tax."
+      },
+      "zh": {
+        "name": "离职补偿金与退职金计算器",
+        "desc": "根据入职与离职日期、离职前3个月薪资、年终奖金、未休年假津贴及预估税率，即时计算法定退职金或按工龄倍数补偿金。"
+      },
+      "hi": {
+        "name": "सेवरेंस पे और ग्रेच्युटी कैलकुलेटर",
+        "desc": "सेवा अवधि, अंतिम 3 महीने के वेतन, वार्षिक बोनस, छुट्टी भत्ते और अनुमानित कर के आधार पर सेवरेंस पे और शुद्ध भुगतान की तुरंत गणना करें।"
+      },
+      "es": {
+        "name": "Calculadora de Liquidación e Indemnización",
+        "desc": "Calcula tu indemnización o liquidación por antigüedad, sueldo de los últimos 3 meses, bonos anuales, vacaciones no gozadas e impuestos."
+      },
+      "fr": {
+        "name": "Calculateur d'Indemnité de Départ",
+        "desc": "Estimez votre indemnité de départ ou de licenciement selon l'ancienneté, le salaire des 3 derniers mois, les primes, les congés et l'impôt."
+      },
+      "ko": {
+        "name": "퇴직금·평균임금 계산기",
+        "desc": "입사일·퇴직일과 최근 3개월 급여, 연간 상여금, 연차수당을 반영해 1일 평균임금과 세전·세후 예상 퇴직금을 즉시 계산합니다."
+      },
+      "ja": {
+        "name": "退職金・平均賃金計算機",
+        "desc": "入社日・退職日と直近3ヶ月の給与、年間賞与、未消化有給手当から1日平均賃金および税引前・税引後の退職金を即座に試算します。"
+      },
+      "pt": {
+        "name": "Calculadora de Rescisão e Indenização",
+        "desc": "Calcule sua indenização por tempo de serviço a partir das datas de vínculo, salários dos últimos 3 meses, bônus anual, férias e imposto."
+      },
+      "de": {
+        "name": "Abfindungs- & Dienstzeitrechner",
+        "desc": "Berechnen Sie Ihre Abfindung nach Betriebszugehörigkeit, Gehalt der letzten 3 Monate, Jahresbonus, Urlaubsabgeltung und Steuersatz."
+      }
+    }
+  },
+  {
     "id": "stock-average-calculator",
     "folder": "stockAverageCalculator",
     "icon": "AVG",
