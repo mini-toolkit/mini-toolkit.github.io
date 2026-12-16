@@ -562,11 +562,11 @@ ${guidesHtml}
   html = html.replace(/<script>\s*\(function \(\) \{[\s\S]*?\}\)\(\);\s*<\/script>/i, clientScript);
   html = html.replace(
     /<script\s+src="\.\/shared\/tools-registry\.js(?:\?[^"]*)?"\s*><\/script>/i,
-    '<script src="./shared/tools-registry.js?v=20261216-2"></script>'
+    '<script src="./shared/tools-registry.js?v=20261217-1"></script>'
   );
   html = html.replace(
     /<script\s+src="\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
-    '<script src="./shared/i18n.js?v=20261216-2"></script>'
+    '<script src="./shared/i18n.js?v=20261217-1"></script>'
   );
   fs.writeFileSync(indexPath, html, "utf8");
 }
@@ -690,8 +690,8 @@ ${itemsHtml}
     </div>
   </footer>
 
-  <script src="../shared/tools-registry.js?v=20261216-2"></script>
-  <script src="../shared/i18n.js?v=20261216-2"></script>
+  <script src="../shared/tools-registry.js?v=20261217-1"></script>
+  <script src="../shared/i18n.js?v=20261217-1"></script>
   <script>
     (function () {
       "use strict";
@@ -897,8 +897,8 @@ ${relatedHtml}
     </div>
   </footer>
 
-  <script src="../../shared/tools-registry.js?v=20261216-2"></script>
-  <script src="../../shared/i18n.js?v=20261216-2"></script>
+  <script src="../../shared/tools-registry.js?v=20261217-1"></script>
+  <script src="../../shared/i18n.js?v=20261217-1"></script>
   <script>
     (function () {
       "use strict";
@@ -1104,7 +1104,7 @@ function enhanceToolPages(tools, posts) {
       .map((rt) => `        <a class="related-chip" href="../${escapeHtml(rt.folder)}/" data-related-folder="${escapeHtml(rt.folder)}">${escapeHtml(rt.i18n.en.name)}</a>`)
       .join("\n");
     const koSeoData = extractKoSeoCard(guide, tool);
-    const seoI18nJson = JSON.stringify({ ko: koSeoData }).replace(/</g, "\\u003c");
+    const seoI18nJson = JSON.stringify({ ...(guide.seoI18n || {}), ko: koSeoData }).replace(/</g, "\\u003c");
 
     const seoSection = `<!-- SEO-GUIDE-START -->
     <section class="${cardClass}" aria-labelledby="tool-guide-title" data-tool-folder="${escapeHtml(tool.folder)}" data-tool-tag="${escapeHtml(tool.tag)}">
@@ -1135,11 +1135,11 @@ ${relatedHtml}
 
     html = html.replace(
       /<script\s+src="\.\.\/shared\/tools-registry\.js(?:\?[^"]*)?"\s*><\/script>/i,
-      '<script src="../shared/tools-registry.js?v=20261216-2"></script>'
+      '<script src="../shared/tools-registry.js?v=20261217-1"></script>'
     );
     html = html.replace(
       /<script\s+src="\.\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
-      '<script src="../shared/i18n.js?v=20261216-2"></script>'
+      '<script src="../shared/i18n.js?v=20261217-1"></script>'
     );
 
     fs.writeFileSync(filePath, html, "utf8");
@@ -1152,11 +1152,11 @@ function enhanceCommentsPage() {
   let html = fs.readFileSync(filePath, "utf8");
   html = html.replace(
     /<script\s+src="\.\.\/shared\/tools-registry\.js(?:\?[^"]*)?"\s*><\/script>/i,
-    '<script src="../shared/tools-registry.js?v=20261216-2"></script>'
+    '<script src="../shared/tools-registry.js?v=20261217-1"></script>'
   );
   html = html.replace(
     /<script\s+src="\.\.\/shared\/i18n\.js(?:\?[^"]*)?"\s*><\/script>/i,
-    '<script src="../shared/i18n.js?v=20261216-2"></script>'
+    '<script src="../shared/i18n.js?v=20261217-1"></script>'
   );
   html = html.replace(
     /<script\s+type="module"\s+src="\.\/app\.js(?:\?[^"]*)?"\s*><\/script>/i,

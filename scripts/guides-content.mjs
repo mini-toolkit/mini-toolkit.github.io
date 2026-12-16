@@ -1,4 +1,5 @@
 export const POST_SLUGS = {
+  colorContrastChecker: "color-contrast-checker-guide",
   severancePayCalculator: "severance-pay-calculator-guide",
   stockAverageCalculator: "stock-average-calculator-guide",
   salaryCalculator: "salary-calculator-guide",
@@ -39,6 +40,175 @@ export const POST_SLUGS = {
 };
 
 export const GUIDES_CONTENT = {
+  colorContrastChecker: {
+    toolSummary: "Verify WCAG 2.1 AA and AAA contrast ratios between text and background colors, auto-fix low-contrast pairs in one click, preview live readability, and build a 50–900 accessible color palette.",
+    highlights: [
+      "Evaluates exact WCAG 2.1 contrast ratios (1:1 to 21:1) against Normal Text AA (4.5:1), AAA (7.0:1), Large Text (3.0:1), and UI Components & Icons (3.0:1).",
+      "Provides one-click Auto-Fix suggestions that preserve your original hue and saturation while meeting AA or AAA readability targets.",
+      "Includes a live headline, body copy, badge, and button readability preview plus harmonious companion colors.",
+      "Generates a 10-step tint and shade scale (50–900) with contrast ratios against white, dark, and your chosen background."
+    ],
+    seoI18n: {
+      zh: {
+        summary: "实时检测文字与背景配色的 WCAG 2.1 AA/AAA 对比度，一键自动修正低对比度颜色，并生成 50–900 十级无障碍调色板。",
+        highlights: [
+          "精准计算 1:1 至 21:1 对比度，同步判定常规正文 AA (4.5:1)、AAA (7.0:1)、大字号标题与界面按钮图标 (3.0:1) 标准。",
+          "智能保持原有色相与饱和度，一键微调文字或背景亮度即可达到无障碍阅读要求。",
+          "内置标题、正文、徽章与按钮实时预览，以及互补色、邻近色与三角色搭配推荐。",
+          "自动生成 50–900 十级明暗色阶及对比度参考表，支持纯文本一键复制。"
+        ]
+      },
+      hi: {
+        summary: "टेक्स्ट और बैकग्राउंड रंगों के बीच WCAG 2.1 AA और AAA कंट्रास्ट अनुपात जांचें, कम कंट्रास्ट को एक क्लिक में सुधारें और 50–900 शेड पैलेट बनाएं।",
+        highlights: [
+          "सामान्य टेक्स्ट AA (4.5:1), AAA (7.0:1), बड़े शीर्षक (3.0:1) और बटन/आइकन (3.0:1) मानकों की सटीक जांच करता है।",
+          "मूल रंग टोन बनाए रखते हुए AA या AAA पठनीयता पूरी करने के लिए वन-क्लिक ऑटो-फ़िक्स सुझाव देता है।",
+          "शीर्षक, पैराग्राफ, बैज और बटन का लाइव पठनीयता प्रीव्यू और मेल खाते रंग दिखाता है।",
+          "सफ़ेद, गहरे और वर्तमान बैकग्राउंड के साथ कंट्रास्ट तालिका सहित 50–900 का 10-चरणीय पैलेट बनाता है।"
+        ]
+      },
+      es: {
+        summary: "Comprueba la relación de contraste WCAG 2.1 AA y AAA entre texto y fondo, corrige combinaciones de bajo contraste en un clic y genera una paleta accesible 50–900.",
+        highlights: [
+          "Evalúa al instante el contraste exacto (1:1 a 21:1) para texto normal AA (4.5:1), AAA (7.0:1), titulares grandes (3.0:1) e iconos o botones (3.0:1).",
+          "Ofrece sugerencias automáticas en un clic que conservan el matiz original mientras alcanzan los niveles AA o AAA.",
+          "Incluye vista previa en vivo de titulares, párrafos y botones junto con armonías complementarias, análogas y triádicas.",
+          "Genera una escala de 10 tonos (50–900) con tabla de contraste lista para copiar en texto plano."
+        ]
+      },
+      fr: {
+        summary: "Vérifiez le ratio de contraste WCAG 2.1 AA et AAA entre le texte et l'arrière-plan, corrigez les couleurs faibles en un clic et générez une palette accessible 50–900.",
+        highlights: [
+          "Calcule le ratio exact (1:1 à 21:1) pour le texte courant AA (4.5:1), AAA (7.0:1), les grands titres (3.0:1) et les boutons ou icônes (3.0:1).",
+          "Propose des corrections automatiques en un clic qui préservent la teinte d'origine tout en validant AA ou AAA.",
+          "Affiche un aperçu en direct des titres, paragraphes et boutons ainsi que 5 harmonies chromatiques.",
+          "Génère une gamme de 10 nuances (50–900) avec tableau de contraste copiable en texte brut."
+        ]
+      },
+      ja: {
+        summary: "文字色と背景色のWCAG 2.1 AA/AAAコントラスト比を即座に判定し、低コントラスト配色のワンクリック自動補正と50〜900の10段階パレット生成を行えます。",
+        highlights: [
+          "通常テキストAA (4.5:1)・AAA (7.0:1)・見出し大文字 (3.0:1)・ボタンやアイコン (3.0:1) の合否をリアルタイム判定します。",
+          "元の色味（色相・彩度）を保ったまま基準をクリアする最も近い色へワンクリックで自動補正できます。",
+          "見出し・本文・バッジ・ボタンの視認性プレビューと補色・類似色・トライアド配色を同時に確認できます。",
+          "白・濃色・現在の背景とのコントラスト比一覧付きの10段階（50〜900）パレットを生成し、プレーンテキストでコピーできます。"
+        ]
+      },
+      pt: {
+        summary: "Verifique a taxa de contraste WCAG 2.1 AA e AAA entre texto e fundo, corrija combinações fracas em um clique e gere uma paleta acessível de 50 a 900.",
+        highlights: [
+          "Avalia a taxa exata (1:1 a 21:1) para texto normal AA (4.5:1), AAA (7.0:1), títulos grandes (3.0:1) e botões ou ícones (3.0:1).",
+          "Sugere ajustes automáticos em um clique mantendo o matiz original para atingir AA ou AAA.",
+          "Inclui pré-visualização ao vivo de títulos, parágrafos e botões, além de harmonias complementares e análogas.",
+          "Gera uma escala de 10 tons (50–900) com tabela de contraste pronta para cópia em texto simples."
+        ]
+      },
+      de: {
+        summary: "Prüfen Sie das WCAG-2.1-Kontrastverhältnis (AA und AAA) zwischen Text und Hintergrund, korrigieren Sie schwache Kontraste per Klick und erstellen Sie eine 50–900-Farbpalette.",
+        highlights: [
+          "Berechnet das exakte Kontrastverhältnis (1:1 bis 21:1) für Fließtext AA (4.5:1), AAA (7.0:1), große Überschriften (3.0:1) sowie Buttons und Icons (3.0:1).",
+          "Ein-Klick-Autokorrektur findet den nächstgelegenen barrierefreien Farbton bei gleichem Farbcharakter.",
+          "Bietet eine Live-Lesbarkeitsvorschau für Überschriften, Text und Buttons sowie harmonische Begleitfarben.",
+          "Erstellt eine 10-stufige Farbpalette (50–900) inklusive Kontrasttabelle zum Kopieren als reiner Text."
+        ]
+      }
+    },
+    en: `# Color Contrast & Palette Checker Guide
+
+## Overview
+
+The **[Color Contrast & Palette Checker](./colorContrastChecker/)** measures readability between any text (or icon) color and background color according to international **WCAG 2.1 accessibility standards**. Designers, marketers, presentation creators, and content editors can verify AA and AAA pass status in real time, fix low-contrast brand colors with a single click, and generate a complete 10-step (` + "`50`" + ` to ` + "`900`" + `) tint and shade palette.
+
+## Key Features
+
+- **Real-Time WCAG 2.1 AA & AAA Evaluation**: Calculates relative luminance and exact contrast ratio from ` + "`1.00 : 1`" + ` to ` + "`21.00 : 1`" + ` across five practical benchmarks—Normal Text AA (` + "`4.5:1`" + `), Normal Text AAA (` + "`7.0:1`" + `), Large Text AA (` + "`3.0:1`" + `), Large Text AAA (` + "`4.5:1`" + `), and UI Components & Icons (` + "`3.0:1`" + `).
+- **One-Click Smart Auto-Fix**: Preserves your original color hue and saturation while finding the closest lightness level on either the text or background that satisfies ` + "`4.5:1`" + ` (AA) or ` + "`7.0:1`" + ` (AAA).
+- **Live Readability Preview & Lightness Sliders**: Scrub foreground or background lightness smoothly and preview how badges, headlines, body paragraphs, filled buttons, and outline buttons look together before finalizing your layout.
+- **Color Harmonies & 50–900 Shade Scale**: Generates Complementary, Analogous, and Triadic companion colors alongside a 10-step tint and shade scale (` + "`50–900`" + `) complete with recommended text colors and plain-text table export.
+
+## Practical Real-World Examples
+
+- **Fixing Muted Caption Text on Light Cards**: Suppose a clean card uses a soft slate caption ` + "`#94A3B8`" + ` on an off-white surface ` + "`#F8FAFC`" + `. Its contrast is only ` + "`2.45 : 1`" + `, making small text washed out on mobile screens. Clicking **Fix Text for AA** darkens the slate along the exact same cool-blue hue to ` + "`#607591`" + ` (` + "`4.51 : 1`" + `), keeping the subtle aesthetic while passing body-copy readability.
+- **Choosing White vs. Dark Text on Brand Buttons**: A bright emerald badge background ` + "`#ECFDF5`" + ` paired with deep forest text ` + "`#065F46`" + ` achieves ` + "`7.29 : 1`" + ` (AAA Pass), whereas placing white text on a mid-tone green often drops below ` + "`3.0 : 1`" + `.
+- **Comfortable Dark Mode Interfaces**: Instead of harsh pure white on pitch black (` + "`21.00 : 1`" + `, which can cause halation glare in dark rooms), pairing soft ice text ` + "`#F8FAFC`" + ` with deep navy ` + "`#0F172A`" + ` delivers a crisp, comfortable ` + "`17.06 : 1`" + ` AAA rating.
+
+## How to Use
+
+1. Open the **[Color Contrast & Palette Checker](./colorContrastChecker/)** and click one of the **Quick Samples** (such as *Brand Blue*, *Dark Mode*, or *Low Contrast*) to explore live results immediately.
+2. Pick or type your **Text / Icon Color** and **Background Color** in HEX (` + "`#1D4ED8`" + ` or ` + "`#36F`" + `), RGB (` + "`rgb(29, 78, 216)`" + `), or HSL (` + "`hsl(224, 76%, 48%)`" + `).
+3. Check the **Contrast Ratio** hero box and the five pass/fail badges. If any target fails, click one of the **Smart Accessible Color Suggestions** to auto-adjust text or background lightness.
+4. Scroll down to copy companion harmony swatches, the **50–900 HEX list**, or the **Palette Contrast Reference Table** as clean plain text for your design guide or slide deck.
+
+## Frequently Asked Questions
+
+### What is the difference between WCAG AA (4.5:1) and AAA (7.0:1)?
+
+**WCAG AA (4.5:1)** is the standard requirement for everyday websites, mobile apps, e-commerce product pages, and public digital documents so people with moderate vision loss or glare on outdoor screens can read comfortably. **WCAG AAA (7.0:1)** is the enhanced level recommended for long-form articles, healthcare or financial notices, and reading-heavy interfaces.
+
+### Why do large headlines and icons only require a 3.0:1 contrast ratio?
+
+Wider strokes and larger letterforms are significantly easier for the human eye to distinguish. Under WCAG guidelines, text that is at least **18pt (24px)** regular weight—or **14pt (about 18.66px) bold**—along with button borders, form outlines, and meaningful icons passes AA at **3.0:1** or higher.
+
+### Why does white text sometimes fail contrast checks on vibrant orange, yellow, or lime buttons?
+
+Human eyes perceive yellow and green wavelengths as much brighter than blue or purple at the same saturation. Because bright orange, amber, and lime backgrounds already have high relative luminance, pure white text lacks luminance separation; switching the button label to deep charcoal (` + "`#111827`" + `) or darkening the button shade to step ` + "`700`" + ` solves the issue immediately.
+
+### How do I use the 50–900 tint and shade palette in real projects?
+
+Light steps (` + "`50`" + ` and ` + "`100`" + `) work best for subtle callout backgrounds and hover highlights, mid-tones (` + "`500`" + ` and ` + "`600`" + `) work well for primary brand accents and borders, and dark steps (` + "`700`" + ` through ` + "`900`" + `) provide accessible text colors that harmonize naturally with the lighter surfaces.
+
+## Privacy & Instant Design Workflow
+
+All color conversions, contrast evaluations, and palette tables are generated directly inside your browser with no account sign-up and no external data transfer.`,
+    ko: `# 색상 명도 대비 검사기 & 팔레트 생성기 사용 가이드
+
+## 개요
+
+**[색상 명도 대비 검사기 & 팔레트 생성기](./colorContrastChecker/)**는 글자색(또는 아이콘 색상)과 배경색 사이의 밝기 차이를 국제 웹 접근성 및 한국형 웹 콘텐츠 접근성 지침(KWCAG) 기준에 맞춰 즉시 측정해 주는 배색·가독성 점검 도구입니다. 상세페이지, 카드뉴스, 프레젠테이션 발표 자료, 웹사이트 및 모바일 화면을 디자인할 때 명도 대비 미달 색상을 클릭 한 번으로 자동 보정하고, 기준 색상에서 파생된 10단계(` + "`50~900`" + `) 명암 팔레트까지 한 화면에서 완성할 수 있습니다.
+
+## 주요 기능
+
+- **WCAG AA · AAA 5종 가독성 기준 실시간 판정**: 글자색과 배경색의 상대 휘도를 계산해 ` + "`1.00 : 1`" + `부터 ` + "`21.00 : 1`" + `까지의 정확한 명도 대비율을 산출하고, 일반 본문(AA ` + "`4.5:1`" + ` / AAA ` + "`7.0:1`" + `), 큰 글자·제목(AA ` + "`3.0:1`" + ` / AAA ` + "`4.5:1`" + `), 버튼·테두리·아이콘(AA ` + "`3.0:1`" + `) 통과 여부를 한눈에 보여줍니다.
+- **색감을 유지하는 원클릭 자동 보정**: 대비율이 기준에 못 미칠 때 원래 브랜드 색상의 색조와 채도는 그대로 유지하면서 밝기만 미세 조정해 AA(` + "`4.5:1`" + `) 또는 AAA(` + "`7.0:1`" + `)를 통과하는 가장 가까운 글자색·배경색을 즉시 제안합니다.
+- **실제 화면 가독성 미리보기 및 밝기 슬라이더**: 배지, 큰 제목, 본문 문단, 채움 버튼, 테두리 버튼이 실제 화면에서 얼마나 또렷하게 읽히는지 실시간으로 확인하고 밝기 슬라이더로 직관적인 미세 조정이 가능합니다.
+- **조화 배색 추천 및 10단계(50~900) 팔레트 표 복사**: 보색·유사색·삼각 배색 추천과 함께 ` + "`50`" + `부터 ` + "`900`" + `까지 10단계 명암 팔레트 및 흰색·먹색·현재 배경 대비표를 생성하며, 서식 없는 순수 텍스트로 깔끔하게 복사할 수 있습니다.
+
+## 실전 활용 예시
+
+- **흐릿한 보조 설명 문구 보정하기**: 밝은 회백색 카드 배경(` + "`#F8FAFC`" + `) 위에 연한 회청색 보조 문구(` + "`#94A3B8`" + `)를 올리면 대비율이 ` + "`2.45 : 1`" + `에 그쳐 스마트폰 야외 화면이나 빔프로젝터에서 글자가 흐릿하게 보입니다. 이때 **글자색 AA 보정** 버튼을 누르면 같은 차분한 블루그레이 톤을 유지한 ` + "`#607591`" + `(` + "`4.51 : 1`" + `)로 자동 조정되어 디자인 분위기와 가독성을 동시에 살릴 수 있습니다.
+- **강조 배지 및 쇼핑몰 상세페이지 포인트 배색**: 연한 에메랄드 민트 배경(` + "`#ECFDF5`" + `)에 진한 딥그린 글자(` + "`#065F46`" + `)를 조합하면 ` + "`7.29 : 1`" + `(AAA 최우수 통과)의 선명한 대비를 확보해 할인 혜택이나 핵심 안내 배지를 눈에 띄게 전달할 수 있습니다.
+- **눈이 편안한 다크 모드 화면 구성**: 완전한 순수 검정(` + "`#000000`" + `) 위에 순수 흰색(` + "`#FFFFFF`" + `)을 쓰면 대비가 ` + "`21.00 : 1`" + `로 지나치게 강해 어두운 곳에서 눈부심(번짐 현상)이 생길 수 있습니다. 짙은 네이비 배경(` + "`#0F172A`" + `)과 부드러운 밝은 회백색 글자(` + "`#F8FAFC`" + `)를 조합하면 ` + "`17.06 : 1`" + `로 AAA 기준을 넉넉히 통과하면서도 훨씬 고급스럽고 편안한 화면을 만들 수 있습니다.
+
+## 사용 방법
+
+1. **[색상 명도 대비 검사기 & 팔레트 생성기](./colorContrastChecker/)** 상단의 **빠른 샘플 체험** 버튼(*브랜드 블루*, *다크 모드*, *저대비 예시* 등)을 눌러 실제 판정 결과와 미리보기 변화를 먼저 체험해 보세요.
+2. 컬러 피커로 색상을 고르거나 **글자 · 아이콘 색상**과 **배경 색상** 입력칸에 HEX(` + "`#1D4ED8`" + `, ` + "`#36F`" + `), RGB(` + "`rgb(29, 78, 216)`" + `), HSL 코드를 입력합니다.
+3. 가운데 **명도 대비율** 점수와 항목별 통과/미달 배지를 확인하고, 기준 미달 항목이 있다면 **기준 충족 색상 원클릭 자동 보정** 버튼을 눌러 즉시 해결합니다.
+4. 하단에서 어울리는 조화 배색과 **10단계 명암 팔레트(50~900)** 색상을 클릭해 복사하거나 **표 데이터 복사** 버튼으로 엑셀·노션·디자인 가이드 문서에 붙여넣으세요.
+
+## 자주 묻는 질문
+
+### 일반 본문 기준인 4.5:1(AA)과 7.0:1(AAA) 중 어느 기준을 맞춰야 하나요?
+
+일반적인 웹사이트, 모바일 앱, 쇼핑몰 상세페이지, 공공기관 및 기업 디지털 문서의 표준 본문 가독성 기준은 **4.5 : 1 이상(AA)** 입니다. 전자책, 뉴스 기사, 약관·금융 안내문처럼 긴 글을 오래 읽어야 하거나 저시력·고령층 배려가 특히 중요한 화면이라면 **7.0 : 1 이상(AAA)** 을 권장합니다.
+
+### 큰 제목이나 버튼·아이콘은 왜 3.0:1 이상이면 통과인가요?
+
+글자 크기가 크고 획이 굵을수록 사람의 눈이 형태를 훨씬 쉽게 구별할 수 있기 때문입니다. 국제 기준상 일반 굵기 **18pt(24px) 이상**이거나 굵은 글씨(Bold) **14pt(약 18.7px) 이상**인 제목, 그리고 버튼 외곽선·입력창 테두리·차트 막대·아이콘 같은 시각 요소는 **3.0 : 1 이상**이면 AA 기준을 충족합니다.
+
+### 주황색·노란색·연두색 버튼 위에 흰색 글자를 쓰면 왜 잘 안 보이나요?
+
+사람의 눈은 같은 채도라도 파란색이나 보라색보다 노란색·연두색·밝은 주황색을 훨씬 밝게 인식합니다. 배경 자체가 이미 밝은 상태로 계산되기 때문에 흰색 글자를 올리면 명도 차이가 부족해집니다. 이럴 때는 버튼 배경을 팔레트의 ` + "`700~800`" + ` 단계로 한 톤 깊게 낮추거나, 글자색을 진한 먹색(` + "`#111827`" + `)으로 바꾸면 가독성이 즉시 살아납니다.
+
+### 50부터 900까지의 10단계 팔레트는 실무에서 어떻게 나누어 쓰나요?
+
+가장 밝은 ` + "`50~100`" + ` 단계는 알림 박스나 카드 배경색으로, ` + "`200~300`" + ` 단계는 구분선과 선택 강조 테두리로, 중심이 되는 ` + "`500~600`" + ` 단계는 대표 브랜드 강조색으로, 어두운 ` + "`700~900`" + ` 단계는 밝은 배경 위에 올리는 제목·본문 글자색으로 활용하면 전체 화면에 통일감 있고 안정적인 배색 체계를 구축할 수 있습니다.
+
+## 개인정보 및 안심 사용
+
+입력하거나 선택한 모든 브랜드 색상 코드와 팔레트 정보는 사용자의 브라우저 안에서만 즉시 계산되며 외부로 전송되거나 저장되지 않으므로 미공개 디자인 시안 작업에도 안심하고 활용할 수 있습니다.`
+  },
+
   severancePayCalculator: {
     toolSummary: "Calculate statutory 30-day average wage severance pay or custom tenure-multiplier packages from service dates, final 3-month wages, annual bonus, leave payout, and estimated tax.",
     highlights: [

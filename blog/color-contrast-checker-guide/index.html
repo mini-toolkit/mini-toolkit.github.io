@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Contrast &amp; Palette Checker Guide — Mini Toolkit Blog</title>
+  <meta name="description" content="Verify WCAG 2.1 AA and AAA contrast ratios between text and background colors, auto-fix low-contrast pairs in one click, preview live readability, and build…" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/blog/color-contrast-checker-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Color Contrast &amp; Palette Checker Guide — Mini Toolkit Blog" />
+  <meta property="og:description" content="Verify WCAG 2.1 AA and AAA contrast ratios between text and background colors, auto-fix low-contrast pairs in one click, preview live readability, and build…" />
+  <meta property="og:url" content="https://mini-toolkit.github.io/blog/color-contrast-checker-guide/" />
+  <meta property="article:published_time" content="2026-12-17" />
+  <meta property="article:section" content="Design" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Color Contrast &amp; Palette Checker Guide — Mini Toolkit Blog" />
+  <meta name="twitter:description" content="Verify WCAG 2.1 AA and AAA contrast ratios between text and background colors, auto-fix low-contrast pairs in one click, preview live readability, and build…" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Color Contrast & Palette Checker Guide","description":"Verify WCAG 2.1 AA and AAA contrast ratios between text and background colors, auto-fix low-contrast pairs in one click, preview live readability, and build…","datePublished":"2026-12-17","dateModified":"2026-12-16","inLanguage":"en","articleSection":"Design","mainEntityOfPage":{"@type":"WebPage","@id":"https://mini-toolkit.github.io/blog/color-contrast-checker-guide/"},"author":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"publisher":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"about":{"@type":"WebApplication","name":"Color Contrast & Palette Checker","url":"https://mini-toolkit.github.io/colorContrastChecker/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mini-toolkit.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Color Contrast & Palette Checker Guide","item":"https://mini-toolkit.github.io/blog/color-contrast-checker-guide/"}]}</script>
+  <link rel="stylesheet" href="../../shared/tool-common.css" />
+</head>
+<body data-post-id="guide-color-contrast-checker" data-post-slug="color-contrast-checker-guide" data-tool-folder="colorContrastChecker">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../" data-i18n="nav.tools">Tools</a>
+      <span>/</span>
+      <a href="../" data-i18n="nav.blog">Blog</a>
+      <span>/</span>
+      <span id="crumb-title">Color Contrast &amp; Palette Checker</span>
+    </nav>
+
+    <a class="back-btn" href="../" data-i18n="blog.back">← Back to Posts</a>
+
+    <article class="panel">
+      <div class="blog-meta">
+        <time datetime="2026-12-17">2026-12-17</time>
+        <span>·</span>
+        <span>Design</span>
+      </div>
+      <div class="markdown-body" id="post-body">
+<h1>Color Contrast &amp; Palette Checker Guide</h1>
+<h2>Overview</h2>
+<p>The <strong><a href="../../colorContrastChecker/">Color Contrast &amp; Palette Checker</a></strong> measures readability between any text (or icon) color and background color according to international <strong>WCAG 2.1 accessibility standards</strong>. Designers, marketers, presentation creators, and content editors can verify AA and AAA pass status in real time, fix low-contrast brand colors with a single click, and generate a complete 10-step (<code>50</code> to <code>900</code>) tint and shade palette.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Real-Time WCAG 2.1 AA &amp; AAA Evaluation</strong>: Calculates relative luminance and exact contrast ratio from <code>1.00 : 1</code> to <code>21.00 : 1</code> across five practical benchmarks—Normal Text AA (<code>4.5:1</code>), Normal Text AAA (<code>7.0:1</code>), Large Text AA (<code>3.0:1</code>), Large Text AAA (<code>4.5:1</code>), and UI Components &amp; Icons (<code>3.0:1</code>).</li>
+<li><strong>One-Click Smart Auto-Fix</strong>: Preserves your original color hue and saturation while finding the closest lightness level on either the text or background that satisfies <code>4.5:1</code> (AA) or <code>7.0:1</code> (AAA).</li>
+<li><strong>Live Readability Preview &amp; Lightness Sliders</strong>: Scrub foreground or background lightness smoothly and preview how badges, headlines, body paragraphs, filled buttons, and outline buttons look together before finalizing your layout.</li>
+<li><strong>Color Harmonies &amp; 50–900 Shade Scale</strong>: Generates Complementary, Analogous, and Triadic companion colors alongside a 10-step tint and shade scale (<code>50–900</code>) complete with recommended text colors and plain-text table export.</li>
+</ul>
+<h2>Practical Real-World Examples</h2>
+<ul>
+<li><strong>Fixing Muted Caption Text on Light Cards</strong>: Suppose a clean card uses a soft slate caption <code>#94A3B8</code> on an off-white surface <code>#F8FAFC</code>. Its contrast is only <code>2.45 : 1</code>, making small text washed out on mobile screens. Clicking <strong>Fix Text for AA</strong> darkens the slate along the exact same cool-blue hue to <code>#607591</code> (<code>4.51 : 1</code>), keeping the subtle aesthetic while passing body-copy readability.</li>
+<li><strong>Choosing White vs. Dark Text on Brand Buttons</strong>: A bright emerald badge background <code>#ECFDF5</code> paired with deep forest text <code>#065F46</code> achieves <code>7.29 : 1</code> (AAA Pass), whereas placing white text on a mid-tone green often drops below <code>3.0 : 1</code>.</li>
+<li><strong>Comfortable Dark Mode Interfaces</strong>: Instead of harsh pure white on pitch black (<code>21.00 : 1</code>, which can cause halation glare in dark rooms), pairing soft ice text <code>#F8FAFC</code> with deep navy <code>#0F172A</code> delivers a crisp, comfortable <code>17.06 : 1</code> AAA rating.</li>
+</ul>
+<h2>How to Use</h2>
+<ol>
+<li>Open the <strong><a href="../../colorContrastChecker/">Color Contrast &amp; Palette Checker</a></strong> and click one of the <strong>Quick Samples</strong> (such as <em>Brand Blue</em>, <em>Dark Mode</em>, or <em>Low Contrast</em>) to explore live results immediately.</li>
+<li>Pick or type your <strong>Text / Icon Color</strong> and <strong>Background Color</strong> in HEX (<code>#1D4ED8</code> or <code>#36F</code>), RGB (<code>rgb(29, 78, 216)</code>), or HSL (<code>hsl(224, 76%, 48%)</code>).</li>
+<li>Check the <strong>Contrast Ratio</strong> hero box and the five pass/fail badges. If any target fails, click one of the <strong>Smart Accessible Color Suggestions</strong> to auto-adjust text or background lightness.</li>
+<li>Scroll down to copy companion harmony swatches, the <strong>50–900 HEX list</strong>, or the <strong>Palette Contrast Reference Table</strong> as clean plain text for your design guide or slide deck.</li>
+</ol>
+<h2>Frequently Asked Questions</h2>
+<h3>What is the difference between WCAG AA (4.5:1) and AAA (7.0:1)?</h3>
+<p><strong>WCAG AA (4.5:1)</strong> is the standard requirement for everyday websites, mobile apps, e-commerce product pages, and public digital documents so people with moderate vision loss or glare on outdoor screens can read comfortably. <strong>WCAG AAA (7.0:1)</strong> is the enhanced level recommended for long-form articles, healthcare or financial notices, and reading-heavy interfaces.</p>
+<h3>Why do large headlines and icons only require a 3.0:1 contrast ratio?</h3>
+<p>Wider strokes and larger letterforms are significantly easier for the human eye to distinguish. Under WCAG guidelines, text that is at least <strong>18pt (24px)</strong> regular weight—or <strong>14pt (about 18.66px) bold</strong>—along with button borders, form outlines, and meaningful icons passes AA at <strong>3.0:1</strong> or higher.</p>
+<h3>Why does white text sometimes fail contrast checks on vibrant orange, yellow, or lime buttons?</h3>
+<p>Human eyes perceive yellow and green wavelengths as much brighter than blue or purple at the same saturation. Because bright orange, amber, and lime backgrounds already have high relative luminance, pure white text lacks luminance separation; switching the button label to deep charcoal (<code>#111827</code>) or darkening the button shade to step <code>700</code> solves the issue immediately.</p>
+<h3>How do I use the 50–900 tint and shade palette in real projects?</h3>
+<p>Light steps (<code>50</code> and <code>100</code>) work best for subtle callout backgrounds and hover highlights, mid-tones (<code>500</code> and <code>600</code>) work well for primary brand accents and borders, and dark steps (<code>700</code> through <code>900</code>) provide accessible text colors that harmonize naturally with the lighter surfaces.</p>
+<h2>Privacy &amp; Instant Design Workflow</h2>
+<p>All color conversions, contrast evaluations, and palette tables are generated directly inside your browser with no account sign-up and no external data transfer.</p>
+      </div>
+      <div class="blog-cta-box">
+        <span class="blog-cta-text" id="cta-label">Ready to try Color Contrast &amp; Palette Checker?</span>
+        <a class="btn btn-primary" id="cta-link" href="../../colorContrastChecker/">Open Color Contrast &amp; Palette Checker →</a>
+      </div>
+    </article>
+
+    <section class="panel tool-seo-card" aria-labelledby="related-guides-heading">
+      <h2 id="related-guides-heading">Related Tools &amp; Guides</h2>
+      <div class="related-links">
+        <a class="related-chip" href="../color-converter-guide/" data-related-folder="colorConverter" data-chip-type="guide">Color Converter &amp; Picker Guide</a>
+        <a class="related-chip" href="../../colorConverter/" data-related-folder="colorConverter" data-chip-type="tool">Open Color Converter &amp; Picker</a>
+        <a class="related-chip" href="../aspect-ratio-calculator-guide/" data-related-folder="aspectRatioCalculator" data-chip-type="guide">Aspect Ratio &amp; Resolution Calculator Guide</a>
+        <a class="related-chip" href="../../aspectRatioCalculator/" data-related-folder="aspectRatioCalculator" data-chip-type="tool">Open Aspect Ratio &amp; Resolution Calculator</a>
+        <a class="related-chip" href="../json-formatter-guide/" data-related-folder="jsonFormatter" data-chip-type="guide">JSON Formatter &amp; Validator Guide</a>
+        <a class="related-chip" href="../../jsonFormatter/" data-related-folder="jsonFormatter" data-chip-type="tool">Open JSON Formatter &amp; Validator</a>
+        <a class="related-chip" href="../timestamp-converter-guide/" data-related-folder="timestampConverter" data-chip-type="guide">Unix Timestamp Converter Guide</a>
+        <a class="related-chip" href="../../timestampConverter/" data-related-folder="timestampConverter" data-chip-type="tool">Open Unix Timestamp Converter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../../shared/tools-registry.js?v=20261217-1"></script>
+  <script src="../../shared/i18n.js?v=20261217-1"></script>
+  <script>
+    (function () {
+      "use strict";
+      const i18n = window.MiniToolkitI18n;
+      const postId = document.body.getAttribute("data-post-id");
+      const folder = "colorContrastChecker";
+      let postsCache = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function sanitizeUrl(url) {
+        const trimmed = url.trim();
+        if (trimmed.startsWith("./")) {
+          const rest = trimmed.slice(2);
+          return window.location.protocol === "file:" && rest.endsWith("/")
+            ? "../../" + rest + "index.html"
+            : "../../" + rest;
+        }
+        if (/^(https?:\/\/|\/|#|\.\.\/)/i.test(trimmed)) return trimmed;
+        return "#";
+      }
+
+      function formatInlineMarkdown(text) {
+        let out = escapeHtml(text);
+        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
+          return '<a href="' + escapeHtml(sanitizeUrl(href)) + '">' + label + "</a>";
+        });
+        return out;
+      }
+
+      function renderMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const html = [];
+        let listType = null;
+        function closeList() {
+          if (listType) { html.push("</" + listType + ">"); listType = null; }
+        }
+        for (let i = 0; i < lines.length; i++) {
+          const trimmed = lines[i].trim();
+          if (!trimmed) { closeList(); continue; }
+          const h = trimmed.match(/^(#{1,3})\s+(.+)$/);
+          if (h) { closeList(); html.push("<h" + h[1].length + ">" + formatInlineMarkdown(h[2]) + "</h" + h[1].length + ">"); continue; }
+          const ol = trimmed.match(/^\d+\.\s+(.+)$/);
+          if (ol) { if (listType !== "ol") { closeList(); listType = "ol"; html.push("<ol>"); } html.push("<li>" + formatInlineMarkdown(ol[1]) + "</li>"); continue; }
+          const ul = trimmed.match(/^[-*]\s+(.+)$/);
+          if (ul) { if (listType !== "ul") { closeList(); listType = "ul"; html.push("<ul>"); } html.push("<li>" + formatInlineMarkdown(ul[1]) + "</li>"); continue; }
+          closeList();
+          html.push("<p>" + formatInlineMarkdown(trimmed) + "</p>");
+        }
+        closeList();
+        return html.join("\n");
+      }
+
+      async function updatePostLanguage() {
+        const lang = i18n.getLang();
+        if (window.location.protocol === "file:") {
+          const cta = document.getElementById("cta-link");
+          if (cta) cta.href = "../../" + folder + "/index.html";
+        }
+        if (lang === "en" && !postsCache) return;
+        try {
+          if (!postsCache) {
+            const res = await fetch("../../posts.json");
+            if (!res.ok) return;
+            postsCache = await res.json();
+          }
+          const post = postsCache.find((p) => p.id === postId);
+          if (!post || !post.i18n) return;
+          const loc = post.i18n[lang] || post.i18n.en;
+          const bodyEl = document.getElementById("post-body");
+          const crumbEl = document.getElementById("crumb-title");
+          if (bodyEl && loc.content) bodyEl.innerHTML = renderMarkdown(loc.content);
+          if (crumbEl && loc.title) crumbEl.textContent = loc.title;
+          if (loc.title) document.title = loc.title + " — Mini Toolkit Blog";
+        } catch {}
+      }
+
+      window.addEventListener("mini-toolkit-lang-change", updatePostLanguage);
+      if (i18n.getLang() !== "en" || window.location.protocol === "file:") {
+        updatePostLanguage();
+      }
+    })();
+  </script>
+</body>
+</html>

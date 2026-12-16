@@ -1,5 +1,49 @@
 window.MINI_TOOLKIT_TOOLS = [
   {
+    "id": "color-contrast-checker",
+    "folder": "colorContrastChecker",
+    "icon": "AA",
+    "tag": "Design",
+    "i18n": {
+      "en": {
+        "name": "Color Contrast & Palette Checker",
+        "desc": "Check WCAG AA/AAA text-background contrast ratios, auto-fix low-contrast pairs, preview UI readability, and generate a 50–900 shade palette."
+      },
+      "zh": {
+        "name": "颜色对比度检测与调色板生成器",
+        "desc": "实时检测文字与背景的 WCAG AA/AAA 对比度，支持一键自动修正无障碍配色、界面可读性预览及生成 50–900 十级色阶。"
+      },
+      "hi": {
+        "name": "कलर कंट्रास्ट चेकर और पैलेट जनरेटर",
+        "desc": "टेक्स्ट और बैकग्राउंड का WCAG AA/AAA कंट्रास्ट अनुपात जांचें, कम कंट्रास्ट को एक क्लिक में सुधारें और 50–900 शेड पैलेट बनाएं।"
+      },
+      "es": {
+        "name": "Verificador de Contraste y Paleta de Colores",
+        "desc": "Comprueba el contraste WCAG AA/AAA entre texto y fondo, corrige pares de bajo contraste en un clic y genera una paleta 50–900."
+      },
+      "fr": {
+        "name": "Vérificateur de Contraste & Générateur de Palette",
+        "desc": "Vérifiez le ratio de contraste WCAG AA/AAA texte/fond, corrigez automatiquement les couleurs faibles et générez une palette 50–900."
+      },
+      "ko": {
+        "name": "색상 명도 대비 검사기 & 팔레트 생성기",
+        "desc": "글자색·배경색의 WCAG AA/AAA 명도 대비율을 즉시 판정하고, 저대비 색상 원클릭 자동 보정과 10단계(50~900) 명암 팔레트를 제공합니다."
+      },
+      "ja": {
+        "name": "カラーコントラスト比チェッカー＆パレット生成",
+        "desc": "文字色と背景色のWCAG AA/AAAコントラスト比を即時判定し、ワンクリック自動補正・視認性プレビュー・10段階(50〜900)パレットを生成します。"
+      },
+      "pt": {
+        "name": "Verificador de Contraste e Paleta de Cores",
+        "desc": "Verifique a taxa de contraste WCAG AA/AAA entre texto e fundo, ajuste cores com baixo contraste em um clique e gere uma paleta 50–900."
+      },
+      "de": {
+        "name": "Farbkontrast-Prüfer & Paletten-Generator",
+        "desc": "Prüfen Sie das WCAG-AA/AAA-Kontrastverhältnis zwischen Text und Hintergrund, korrigieren Sie Farben automatisch und erzeugen Sie eine 50–900-Palette."
+      }
+    }
+  },
+  {
     "id": "severance-pay-calculator",
     "folder": "severancePayCalculator",
     "icon": "SEV",
