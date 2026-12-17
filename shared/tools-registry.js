@@ -1,5 +1,49 @@
 window.MINI_TOOLKIT_TOOLS = [
   {
+    "id": "privacy-masker",
+    "folder": "privacyMasker",
+    "icon": "MSK",
+    "tag": "Security",
+    "i18n": {
+      "en": {
+        "name": "Personal Data & PII Masker",
+        "desc": "Mask phone numbers, emails, ID numbers, credit cards, bank accounts, IP addresses, and custom names instantly before sharing or AI prompts."
+      },
+      "zh": {
+        "name": "个人信息与敏感数据脱敏工具",
+        "desc": "在浏览器内即时识别并遮蔽手机号、邮箱、证件号、银行卡、账号、IP 地址及自定义姓名，安全用于文档分享与 AI 提问。"
+      },
+      "hi": {
+        "name": "व्यक्तिगत डेटा और PII मास्कर",
+        "desc": "दस्तावेज़ साझा करने या AI प्रॉम्प्ट में डालने से पहले फ़ोन नंबर, ईमेल, पहचान संख्या, कार्ड, बैंक खाते, IP पते और नाम तुरंत छिपाएं।"
+      },
+      "es": {
+        "name": "Ocultador de Datos Personales (PII)",
+        "desc": "Enmascara teléfonos, correos, documentos de identidad, tarjetas, cuentas bancarias, direcciones IP y nombres al instante antes de compartir o usar IA."
+      },
+      "fr": {
+        "name": "Masqueur de Données Personnelles (PII)",
+        "desc": "Masquez instantanément téléphones, e-mails, numéros d'identité, cartes, comptes bancaires, adresses IP et noms avant partage ou prompts IA."
+      },
+      "ko": {
+        "name": "개인정보 마스킹 · 가리기 도구",
+        "desc": "전화번호, 이메일, 주민등록번호, 카드·계좌번호, IP 주소, 지정 이름·단어를 자동 감지해 부분 가리기 또는 AI 질문용 안전 태그로 즉시 변환합니다."
+      },
+      "ja": {
+        "name": "個人情報マスキング・伏せ字ツール",
+        "desc": "電話番号・メール・識別番号・カード番号・口座番号・IPアドレス・指定氏名を自動検出し、一部伏せ字やAI入力用の安全タグへ即座に変換します。"
+      },
+      "pt": {
+        "name": "Mascarador de Dados Pessoais (PII)",
+        "desc": "Oculte telefones, e-mails, documentos de identidade, cartões, contas bancárias, endereços IP e nomes instantaneamente antes de compartilhar ou usar IA."
+      },
+      "de": {
+        "name": "Personendaten- & PII-Maskierer",
+        "desc": "Maskieren Sie Telefonnummern, E-Mails, Ausweisnummern, Karten, Bankkonten, IP-Adressen und Eigennamen sofort vor dem Teilen oder für KI-Prompts."
+      }
+    }
+  },
+  {
     "id": "color-contrast-checker",
     "folder": "colorContrastChecker",
     "icon": "AA",

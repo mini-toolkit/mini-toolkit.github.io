@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Data &amp; PII Masker Guide — Mini Toolkit Blog</title>
+  <meta name="description" content="Automatically detect and mask phone numbers, emails, national IDs, payment cards, bank accounts, IP addresses, and custom names in your browser before…" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/blog/privacy-masker-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Personal Data &amp; PII Masker Guide — Mini Toolkit Blog" />
+  <meta property="og:description" content="Automatically detect and mask phone numbers, emails, national IDs, payment cards, bank accounts, IP addresses, and custom names in your browser before…" />
+  <meta property="og:url" content="https://mini-toolkit.github.io/blog/privacy-masker-guide/" />
+  <meta property="article:published_time" content="2026-12-18" />
+  <meta property="article:section" content="Security" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Personal Data &amp; PII Masker Guide — Mini Toolkit Blog" />
+  <meta name="twitter:description" content="Automatically detect and mask phone numbers, emails, national IDs, payment cards, bank accounts, IP addresses, and custom names in your browser before…" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Personal Data & PII Masker Guide","description":"Automatically detect and mask phone numbers, emails, national IDs, payment cards, bank accounts, IP addresses, and custom names in your browser before…","datePublished":"2026-12-18","dateModified":"2026-12-17","inLanguage":"en","articleSection":"Security","mainEntityOfPage":{"@type":"WebPage","@id":"https://mini-toolkit.github.io/blog/privacy-masker-guide/"},"author":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"publisher":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"about":{"@type":"WebApplication","name":"Personal Data & PII Masker","url":"https://mini-toolkit.github.io/privacyMasker/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mini-toolkit.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Personal Data & PII Masker Guide","item":"https://mini-toolkit.github.io/blog/privacy-masker-guide/"}]}</script>
+  <link rel="stylesheet" href="../../shared/tool-common.css" />
+</head>
+<body data-post-id="guide-privacy-masker" data-post-slug="privacy-masker-guide" data-tool-folder="privacyMasker">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../" data-i18n="nav.tools">Tools</a>
+      <span>/</span>
+      <a href="../" data-i18n="nav.blog">Blog</a>
+      <span>/</span>
+      <span id="crumb-title">Personal Data &amp; PII Masker</span>
+    </nav>
+
+    <a class="back-btn" href="../" data-i18n="blog.back">← Back to Posts</a>
+
+    <article class="panel">
+      <div class="blog-meta">
+        <time datetime="2026-12-18">2026-12-18</time>
+        <span>·</span>
+        <span>Security</span>
+      </div>
+      <div class="markdown-body" id="post-body">
+<h1>Personal Data &amp; PII Masker Guide</h1>
+<h2>Overview</h2>
+<p>The <strong><a href="../../privacyMasker/">Personal Data &amp; PII Masker</a></strong> automatically detects and redacts sensitive personal information—including phone numbers, email addresses, national ID numbers, credit and debit cards, bank account numbers, IP addresses, and custom names—directly inside your browser. Whether you are cleaning up customer support transcripts before pasting them into an AI assistant, sharing e-commerce refund sheets with partners, or publishing anonymized case studies, you can sanitize text in a single click without sending confidential records anywhere outside your device.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Multi-Category Personal Data Detection</strong>: Automatically recognizes mobile and landline phone numbers (domestic and international formats), email addresses, resident registration and SSN numbers, payment card numbers (with checksum verification to avoid false matches on dates or order numbers), bank accounts, and IPv4/IPv6 network addresses.</li>
+<li><strong>Three Practical Redaction Modes</strong>: Switch instantly between <strong>Partial Mask</strong> (<code>010-*<em><strong>-5678</code>, <code>ja</strong></em><em><strong>@example.com</code>) for human verification, </strong>AI Safe Tags<strong> (<code>[EMAIL_1]</code>, <code>[PHONE_1]</code>) that keep entity relationships intact for AI summarization, and </strong>Full Hide<strong> (<code></strong></em>*****</code> / <code>████████</code>) for strict public redaction.</li>
+<li><strong>Custom Name, Company &amp; Address Filtering</strong>: Add comma-separated people, client names, or street addresses so unstructured proper nouns are redacted alongside structured contact numbers.</li>
+<li><strong>Safe Audit Summary Table &amp; Plain-Text Export</strong>: Review total masked counts by category, inspect every masked item in a clean summary table (with original values hidden by default to prevent accidental exposure in screenshots), and copy plain text or download a <code>.txt</code> file.</li>
+</ul>
+<h2>Practical Real-World Examples</h2>
+<ul>
+<li><strong>Sanitizing Meeting Notes &amp; Support Threads Before AI Prompts</strong>: Suppose you want an AI chat assistant to summarize a long client email thread where <code>daniel.park@horizonretail.co</code> appears four times and <code>support.lead@ourteam.io</code> appears twice. Using <strong>AI Safe Tags</strong>, every instance of Daniel's email becomes <code>[EMAIL_1]</code> and your team's email becomes <code>[EMAIL_2]</code>. The AI still understands who requested what, while zero real contact details leave your browser.</li>
+<li><strong>Sharing E-Commerce Order &amp; Refund Logs Safely</strong>: When forwarding a refund checklist containing <code>Phone: 010-3456-7890</code>, <code>Card: 4532-8910-2345-6789</code>, and <code>Account: 110-482-930124</code> to an external logistics partner, <strong>Partial Mask</strong> transforms them into <code>010-*<em><strong>-7890</code>, <code>4532-</strong><strong>-</strong><strong>-6789</code>, and <code>110-</strong></em>-****24</code>—leaving just enough trailing digits to match an order without exposing full credentials.</li>
+<li><strong>Redacting HR &amp; Onboarding Checklists</strong>: Before archiving sample payroll forms containing <code>920815-1234567</code> or <code>123-45-6789</code>, partial masking converts them to industry-standard <code>920815-1***<em><strong></code> and <code></strong></em>-<strong>-6789</code>, or </strong>Full Hide** with the <code>█</code> block symbol blackens every character completely.</li>
+</ul>
+<h2>How to Use</h2>
+<ol>
+<li>Open the <strong><a href="../../privacyMasker/">Personal Data &amp; PII Masker</a></strong> and click one of the <strong>Quick Samples</strong> (<em>Order &amp; Support Note</em>, <em>AI Prompt Cleanup</em>, <em>Applicant &amp; Payroll</em>, or <em>Access &amp; Payment Record</em>) to preview each masking style right away.</li>
+<li>Choose your <strong>Masking Style</strong> (<em>Partial Mask</em>, <em>AI Safe Tags</em>, or <em>Full Hide</em>) and pick a <strong>Mask Symbol</strong> (<code>*</code>, <code>•</code>, <code>█</code>, or <code>X</code>).</li>
+<li>Check or uncheck the data categories you want to target, and optionally enter <strong>Custom Names / Keywords</strong> separated by commas (for example, <code>Jane Doe, Acme Corp, Suite 1402</code>).</li>
+<li>Paste your text into <strong>Original Text</strong>—the <strong>Masked Result</strong> and <strong>Detected &amp; Masked Items Summary</strong> update immediately as you type. Click <strong>Copy Masked Text</strong>, <strong>Download .txt</strong>, or <strong>Copy Table (Text)</strong> when finished.</li>
+</ol>
+<h2>Frequently Asked Questions</h2>
+<h3>Which masking mode should I choose before pasting text into an AI chat tool?</h3>
+<p>Choose <strong>AI Safe Tags</strong> (<code>[EMAIL_1]</code>, <code>[PHONE_1]</code>, <code>[CUSTOM_1]</code>). Unlike asterisks—which make every person and email look identical—numbered tags preserve who spoke to whom across multi-person conversations while removing 100% of the actual personal identifiers.</p>
+<h3>Will order dates like 2026-12-18 or short order numbers get masked by mistake?</h3>
+<p>No. The detection engine checks calendar rules, prefix patterns, digit counts, and payment card checksums so normal dates (<code>2026-12-18</code>), timestamps (<code>09:14:22</code>), and short ticket numbers (<code>#2026-8841</code>) remain untouched while genuine phone numbers, IDs, cards, and bank accounts are masked accurately.</p>
+<h3>How can I mask people's names, company names, or street addresses?</h3>
+<p>Because names and street addresses vary freely across languages, enter them in the <strong>Custom Names / Keywords to Mask</strong> box separated by commas (for example, <code>Jane Doe, Horizon Retail, 742 Evergreen Ave</code>). Every matching occurrence is masked automatically in your chosen style.</p>
+<h3>Why are original values hidden by default in the summary table at the bottom?</h3>
+<p>Hiding original values by default ensures you can safely take a screenshot of the audit summary or click <strong>Copy Table (Text)</strong> for compliance logs without accidentally pasting unmasked personal information into a spreadsheet or team chat. If you want to double-check a match on your screen, toggle <strong>Show original values</strong> at any time.</p>
+<h2>Privacy &amp; Safe Document Handling</h2>
+<p>All detection and redaction happen strictly inside your browser memory with no account login, no external requests, and no stored history—making it safe for confidential customer service, HR, legal, and business workflows.</p>
+      </div>
+      <div class="blog-cta-box">
+        <span class="blog-cta-text" id="cta-label">Ready to try Personal Data &amp; PII Masker?</span>
+        <a class="btn btn-primary" id="cta-link" href="../../privacyMasker/">Open Personal Data &amp; PII Masker →</a>
+      </div>
+    </article>
+
+    <section class="panel tool-seo-card" aria-labelledby="related-guides-heading">
+      <h2 id="related-guides-heading">Related Tools &amp; Guides</h2>
+      <div class="related-links">
+        <a class="related-chip" href="../password-generator-guide/" data-related-folder="passwordGenerator" data-chip-type="guide">Strong Password Generator Guide</a>
+        <a class="related-chip" href="../../passwordGenerator/" data-related-folder="passwordGenerator" data-chip-type="tool">Open Strong Password Generator</a>
+        <a class="related-chip" href="../hash-generator-guide/" data-related-folder="hashGenerator" data-chip-type="guide">SHA Hash Generator Guide</a>
+        <a class="related-chip" href="../../hashGenerator/" data-related-folder="hashGenerator" data-chip-type="tool">Open SHA Hash Generator</a>
+        <a class="related-chip" href="../jwt-decoder-guide/" data-related-folder="jwtDecoder" data-chip-type="guide">JWT Token Decoder Guide</a>
+        <a class="related-chip" href="../../jwtDecoder/" data-related-folder="jwtDecoder" data-chip-type="tool">Open JWT Token Decoder</a>
+        <a class="related-chip" href="../json-formatter-guide/" data-related-folder="jsonFormatter" data-chip-type="guide">JSON Formatter &amp; Validator Guide</a>
+        <a class="related-chip" href="../../jsonFormatter/" data-related-folder="jsonFormatter" data-chip-type="tool">Open JSON Formatter &amp; Validator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../../shared/tools-registry.js?v=20261218-1"></script>
+  <script src="../../shared/i18n.js?v=20261218-1"></script>
+  <script>
+    (function () {
+      "use strict";
+      const i18n = window.MiniToolkitI18n;
+      const postId = document.body.getAttribute("data-post-id");
+      const folder = "privacyMasker";
+      let postsCache = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function sanitizeUrl(url) {
+        const trimmed = url.trim();
+        if (trimmed.startsWith("./")) {
+          const rest = trimmed.slice(2);
+          return window.location.protocol === "file:" && rest.endsWith("/")
+            ? "../../" + rest + "index.html"
+            : "../../" + rest;
+        }
+        if (/^(https?:\/\/|\/|#|\.\.\/)/i.test(trimmed)) return trimmed;
+        return "#";
+      }
+
+      function formatInlineMarkdown(text) {
+        let out = escapeHtml(text);
+        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
+          return '<a href="' + escapeHtml(sanitizeUrl(href)) + '">' + label + "</a>";
+        });
+        return out;
+      }
+
+      function renderMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const html = [];
+        let listType = null;
+        function closeList() {
+          if (listType) { html.push("</" + listType + ">"); listType = null; }
+        }
+        for (let i = 0; i < lines.length; i++) {
+          const trimmed = lines[i].trim();
+          if (!trimmed) { closeList(); continue; }
+          const h = trimmed.match(/^(#{1,3})\s+(.+)$/);
+          if (h) { closeList(); html.push("<h" + h[1].length + ">" + formatInlineMarkdown(h[2]) + "</h" + h[1].length + ">"); continue; }
+          const ol = trimmed.match(/^\d+\.\s+(.+)$/);
+          if (ol) { if (listType !== "ol") { closeList(); listType = "ol"; html.push("<ol>"); } html.push("<li>" + formatInlineMarkdown(ol[1]) + "</li>"); continue; }
+          const ul = trimmed.match(/^[-*]\s+(.+)$/);
+          if (ul) { if (listType !== "ul") { closeList(); listType = "ul"; html.push("<ul>"); } html.push("<li>" + formatInlineMarkdown(ul[1]) + "</li>"); continue; }
+          closeList();
+          html.push("<p>" + formatInlineMarkdown(trimmed) + "</p>");
+        }
+        closeList();
+        return html.join("\n");
+      }
+
+      async function updatePostLanguage() {
+        const lang = i18n.getLang();
+        if (window.location.protocol === "file:") {
+          const cta = document.getElementById("cta-link");
+          if (cta) cta.href = "../../" + folder + "/index.html";
+        }
+        if (lang === "en" && !postsCache) return;
+        try {
+          if (!postsCache) {
+            const res = await fetch("../../posts.json");
+            if (!res.ok) return;
+            postsCache = await res.json();
+          }
+          const post = postsCache.find((p) => p.id === postId);
+          if (!post || !post.i18n) return;
+          const loc = post.i18n[lang] || post.i18n.en;
+          const bodyEl = document.getElementById("post-body");
+          const crumbEl = document.getElementById("crumb-title");
+          if (bodyEl && loc.content) bodyEl.innerHTML = renderMarkdown(loc.content);
+          if (crumbEl && loc.title) crumbEl.textContent = loc.title;
+          if (loc.title) document.title = loc.title + " — Mini Toolkit Blog";
+        } catch {}
+      }
+
+      window.addEventListener("mini-toolkit-lang-change", updatePostLanguage);
+      if (i18n.getLang() !== "en" || window.location.protocol === "file:") {
+        updatePostLanguage();
+      }
+    })();
+  </script>
+</body>
+</html>

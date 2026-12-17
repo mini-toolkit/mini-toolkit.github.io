@@ -1,4 +1,5 @@
 export const POST_SLUGS = {
+  privacyMasker: "privacy-masker-guide",
   colorContrastChecker: "color-contrast-checker-guide",
   severancePayCalculator: "severance-pay-calculator-guide",
   stockAverageCalculator: "stock-average-calculator-guide",
@@ -40,6 +41,175 @@ export const POST_SLUGS = {
 };
 
 export const GUIDES_CONTENT = {
+  privacyMasker: {
+    toolSummary: "Automatically detect and mask phone numbers, emails, national IDs, payment cards, bank accounts, IP addresses, and custom names in your browser before sharing documents or pasting into AI chats.",
+    highlights: [
+      "Detects domestic and international phone numbers, email addresses, resident/SSN IDs, Luhn-checked payment cards, bank accounts, and IPv4/IPv6 addresses automatically.",
+      "Offers three masking styles: Partial Mask (010-****-5678), numbered AI Safe Tags ([EMAIL_1], [PHONE_1]), and Full Hide (********).",
+      "Supports custom comma-separated names, company titles, and street addresses alongside four mask symbols (*, •, █, X).",
+      "Generates a live detection audit table with plain-text export and 100% browser-only privacy."
+    ],
+    seoI18n: {
+      zh: {
+        summary: "在浏览器内自动识别并遮蔽电话号码、电子邮箱、身份证件号、银行卡、银行账号、IP 地址及自定义姓名，安全用于文档外发与 AI 提问。",
+        highlights: [
+          "自动识别国内外手机号、座机、电子邮箱、证件号码、信用卡/借记卡号、银行账户及 IPv4/IPv6 地址。",
+          "提供三种脱敏模式：部分遮蔽（010-****-5678）、AI 安全编号标签（[EMAIL_1]、[PHONE_1]）与完全隐藏。",
+          "支持按逗号添加自定义姓名、公司名或地址关键词，并可切换星号、圆点、方块或 X 符号。",
+          "实时生成脱敏统计汇总表，支持一键纯文本复制与 TXT 下载，全程不向外部传输任何内容。"
+        ]
+      },
+      hi: {
+        summary: "दस्तावेज़ साझा करने या AI चैट में पेस्ट करने से पहले फ़ोन नंबर, ईमेल, पहचान संख्या, भुगतान कार्ड, बैंक खाते, IP पते और नाम तुरंत ब्राउज़र में मास्क करें।",
+        highlights: [
+          "फ़ोन व मोबाइल नंबर, ईमेल पते, पहचान/SSN नंबर, भुगतान कार्ड, बैंक खाते और IPv4/IPv6 पतों की स्वचालित पहचान करता है।",
+          "तीन मास्किंग मोड उपलब्ध हैं: आंशिक मास्क (010-****-5678), क्रमांकित AI सुरक्षित टैग ([EMAIL_1]) और पूर्ण छिपाव।",
+          "अल्पविराम से अलग करके कस्टम नाम, कंपनी या पते जोड़ने और 4 मास्क चिह्न (*, •, █, X) चुनने की सुविधा देता है।",
+          "पहचाने गए आइटम की सारांश तालिका को सादे टेक्स्ट में कॉपी या .txt फ़ाइल में डाउनलोड करें।"
+        ]
+      },
+      es: {
+        summary: "Detecta y enmascara automáticamente teléfonos, correos, documentos de identidad, tarjetas, cuentas bancarias, direcciones IP y nombres propios en tu navegador antes de compartir textos o usar IA.",
+        highlights: [
+          "Reconoce números telefónicos nacionales e internacionales, correos, ID/SSN, tarjetas bancarias, cuentas y direcciones IPv4/IPv6.",
+          "Tres estilos disponibles: Enmascarado parcial (010-****-5678), Etiquetas numeradas para IA ([EMAIL_1]) y Ocultación total.",
+          "Permite añadir nombres, empresas o calles personalizadas separadas por comas con 4 símbolos (*, •, █, X).",
+          "Genera una tabla resumen de auditoría lista para copiar en texto plano sin enviar ningún dato al exterior."
+        ]
+      },
+      fr: {
+        summary: "Détectez et masquez automatiquement numéros de téléphone, e-mails, identifiants nationaux, cartes, comptes bancaires, adresses IP et noms directement dans votre navigateur avant partage ou prompts IA.",
+        highlights: [
+          "Identifie téléphones nationaux et internationaux, e-mails, numéros d'identité/SSN, cartes bancaires, comptes et adresses IPv4/IPv6.",
+          "Trois modes au choix : Masquage partiel (010-****-5678), Balises numérotées pour IA ([EMAIL_1]) et Masquage complet.",
+          "Ajoutez vos propres noms, sociétés ou adresses séparés par des virgules et choisissez parmi 4 symboles (*, •, █, X).",
+          "Tableau récapitulatif en temps réel copiable en texte brut, sans aucun transfert externe."
+        ]
+      },
+      ja: {
+        summary: "文書共有やAIチャットへの貼り付け前に、電話番号・メール・個人識別番号・カード番号・口座番号・IPアドレス・指定氏名をブラウザ内で自動検出して安全に伏せ字化します。",
+        highlights: [
+          "国内外の電話番号・携帯番号、メールアドレス、識別番号、カード番号、口座番号、IPv4/IPv6アドレスを自動判別します。",
+          "一部伏せ字（010-****-5678）、文脈を保つAI用安全タグ（[EMAIL_1]・[PHONE_1]）、完全伏せ字の3モードに対応。",
+          "カンマ区切りで氏名・社名・住所などの固有名詞を追加でき、4種類の伏せ字記号（*, •, █, X）を選べます。",
+          "検出項目の集計表をプレーンテキストでコピーまたはTXT保存でき、外部へのデータ送信は一切ありません。"
+        ]
+      },
+      pt: {
+        summary: "Detecte e oculte automaticamente telefones, e-mails, documentos de identidade, cartões, contas bancárias, endereços IP e nomes no seu navegador antes de compartilhar documentos ou usar IA.",
+        highlights: [
+          "Reconhece telefones locais e internacionais, e-mails, registros de identidade, cartões, contas bancárias e IPs (IPv4/IPv6).",
+          "Três modos práticos: Mascaramento parcial (010-****-5678), Tags numeradas para IA ([EMAIL_1]) e Ocultação total.",
+          "Permite incluir nomes, empresas e endereços personalizados por vírgula com 4 opções de símbolo (*, •, █, X).",
+          "Cria uma tabela de conferência copiável em texto simples com total privacidade no navegador."
+        ]
+      },
+      de: {
+        summary: "Erkennen und maskieren Sie Telefonnummern, E-Mails, Ausweisnummern, Zahlungskarten, Bankkonten, IP-Adressen und Eigennamen direkt im Browser vor dem Teilen oder für KI-Prompts.",
+        highlights: [
+          "Erkennt automatisch nationale und internationale Rufnummern, E-Mails, Ausweis-/ID-Nummern, Karten, Bankkonten sowie IPv4/IPv6-Adressen.",
+          "Drei Modi: Teilmaskierung (010-****-5678), nummerierte KI-Platzhalter ([EMAIL_1], [PHONE_1]) und vollständige Schwärzung.",
+          "Eigene Namen, Firmen oder Adressen lassen sich kommagetrennt ergänzen – inklusive 4 Maskensymbolen (*, •, █, X).",
+          "Erstellt eine Live-Prüftabelle zum Kopieren als reiner Text ohne jegliche Datenübertragung nach außen."
+        ]
+      }
+    },
+    en: `# Personal Data & PII Masker Guide
+
+## Overview
+
+The **[Personal Data & PII Masker](./privacyMasker/)** automatically detects and redacts sensitive personal information—including phone numbers, email addresses, national ID numbers, credit and debit cards, bank account numbers, IP addresses, and custom names—directly inside your browser. Whether you are cleaning up customer support transcripts before pasting them into an AI assistant, sharing e-commerce refund sheets with partners, or publishing anonymized case studies, you can sanitize text in a single click without sending confidential records anywhere outside your device.
+
+## Key Features
+
+- **Multi-Category Personal Data Detection**: Automatically recognizes mobile and landline phone numbers (domestic and international formats), email addresses, resident registration and SSN numbers, payment card numbers (with checksum verification to avoid false matches on dates or order numbers), bank accounts, and IPv4/IPv6 network addresses.
+- **Three Practical Redaction Modes**: Switch instantly between **Partial Mask** (` + "`010-****-5678`" + `, ` + "`ja******@example.com`" + `) for human verification, **AI Safe Tags** (` + "`[EMAIL_1]`" + `, ` + "`[PHONE_1]`" + `) that keep entity relationships intact for AI summarization, and **Full Hide** (` + "`********`" + ` / ` + "`████████`" + `) for strict public redaction.
+- **Custom Name, Company & Address Filtering**: Add comma-separated people, client names, or street addresses so unstructured proper nouns are redacted alongside structured contact numbers.
+- **Safe Audit Summary Table & Plain-Text Export**: Review total masked counts by category, inspect every masked item in a clean summary table (with original values hidden by default to prevent accidental exposure in screenshots), and copy plain text or download a ` + "`.txt`" + ` file.
+
+## Practical Real-World Examples
+
+- **Sanitizing Meeting Notes & Support Threads Before AI Prompts**: Suppose you want an AI chat assistant to summarize a long client email thread where ` + "`daniel.park@horizonretail.co`" + ` appears four times and ` + "`support.lead@ourteam.io`" + ` appears twice. Using **AI Safe Tags**, every instance of Daniel's email becomes ` + "`[EMAIL_1]`" + ` and your team's email becomes ` + "`[EMAIL_2]`" + `. The AI still understands who requested what, while zero real contact details leave your browser.
+- **Sharing E-Commerce Order & Refund Logs Safely**: When forwarding a refund checklist containing ` + "`Phone: 010-3456-7890`" + `, ` + "`Card: 4532-8910-2345-6789`" + `, and ` + "`Account: 110-482-930124`" + ` to an external logistics partner, **Partial Mask** transforms them into ` + "`010-****-7890`" + `, ` + "`4532-****-****-6789`" + `, and ` + "`110-***-****24`" + `—leaving just enough trailing digits to match an order without exposing full credentials.
+- **Redacting HR & Onboarding Checklists**: Before archiving sample payroll forms containing ` + "`920815-1234567`" + ` or ` + "`123-45-6789`" + `, partial masking converts them to industry-standard ` + "`920815-1******`" + ` and ` + "`***-**-6789`" + `, or **Full Hide** with the ` + "`█`" + ` block symbol blackens every character completely.
+
+## How to Use
+
+1. Open the **[Personal Data & PII Masker](./privacyMasker/)** and click one of the **Quick Samples** (*Order & Support Note*, *AI Prompt Cleanup*, *Applicant & Payroll*, or *Access & Payment Record*) to preview each masking style right away.
+2. Choose your **Masking Style** (*Partial Mask*, *AI Safe Tags*, or *Full Hide*) and pick a **Mask Symbol** (` + "`*`" + `, ` + "`•`" + `, ` + "`█`" + `, or ` + "`X`" + `).
+3. Check or uncheck the data categories you want to target, and optionally enter **Custom Names / Keywords** separated by commas (for example, ` + "`Jane Doe, Acme Corp, Suite 1402`" + `).
+4. Paste your text into **Original Text**—the **Masked Result** and **Detected & Masked Items Summary** update immediately as you type. Click **Copy Masked Text**, **Download .txt**, or **Copy Table (Text)** when finished.
+
+## Frequently Asked Questions
+
+### Which masking mode should I choose before pasting text into an AI chat tool?
+
+Choose **AI Safe Tags** (` + "`[EMAIL_1]`" + `, ` + "`[PHONE_1]`" + `, ` + "`[CUSTOM_1]`" + `). Unlike asterisks—which make every person and email look identical—numbered tags preserve who spoke to whom across multi-person conversations while removing 100% of the actual personal identifiers.
+
+### Will order dates like 2026-12-18 or short order numbers get masked by mistake?
+
+No. The detection engine checks calendar rules, prefix patterns, digit counts, and payment card checksums so normal dates (` + "`2026-12-18`" + `), timestamps (` + "`09:14:22`" + `), and short ticket numbers (` + "`#2026-8841`" + `) remain untouched while genuine phone numbers, IDs, cards, and bank accounts are masked accurately.
+
+### How can I mask people's names, company names, or street addresses?
+
+Because names and street addresses vary freely across languages, enter them in the **Custom Names / Keywords to Mask** box separated by commas (for example, ` + "`Jane Doe, Horizon Retail, 742 Evergreen Ave`" + `). Every matching occurrence is masked automatically in your chosen style.
+
+### Why are original values hidden by default in the summary table at the bottom?
+
+Hiding original values by default ensures you can safely take a screenshot of the audit summary or click **Copy Table (Text)** for compliance logs without accidentally pasting unmasked personal information into a spreadsheet or team chat. If you want to double-check a match on your screen, toggle **Show original values** at any time.
+
+## Privacy & Safe Document Handling
+
+All detection and redaction happen strictly inside your browser memory with no account login, no external requests, and no stored history—making it safe for confidential customer service, HR, legal, and business workflows.`,
+    ko: `# 개인정보 마스킹 · 가리기 도구 사용 가이드
+
+## 개요
+
+**[개인정보 마스킹 · 가리기 도구](./privacyMasker/)**는 고객 상담 내역, 주문·환불 메모, 회의록, 인사 서류, 접속 기록 속에 포함된 전화번호, 이메일 주소, 주민등록번호, 카드번호, 계좌번호, IP 주소, 지정 이름·주소 키워드를 자동으로 찾아 안전하게 가려 주는 비식별화 웹 도구입니다. 생성형 AI에게 업무 문서를 요약·번역시키기 전이나 외부 협력사·블로그·사내 메신저에 자료를 공유하기 전에 민감한 정보를 클릭 한 번으로 깔끔하게 보호할 수 있습니다.
+
+## 주요 기능
+
+- **6대 핵심 개인정보 + 사용자 지정 단어 자동 감지**: 휴대폰·일반전화·대표번호·해외 전화번호, 이메일 주소, 주민등록번호·외국인등록번호, 신용·체크카드 번호, 은행 계좌번호, IPv4/IPv6 주소는 물론 쉼표로 입력한 고객명·회사명·상세주소까지 한 번에 찾아냅니다.
+- **실무 목적별 3가지 마스킹 방식 지원**: 본인 확인용 끝자리를 남기는 **부분 가리기**(` + "`010-••••-7890`" + `, ` + "`920815-1••••••`" + `), AI 프롬프트 입력 시 대화 맥락을 유지하는 **AI 안전 태그**(` + "`[EMAIL_1]`" + `, ` + "`[PHONE_1]`" + `), 모든 글자를 빈틈없이 덮는 **전체 가리기**(` + "`████████`" + `)를 즉시 전환할 수 있습니다.
+- **일반 날짜·주문번호 오탐 방지 설계**: 단순 숫자 나열이 아니라 번호 체계와 자릿수, 카드 검증 규칙을 함께 확인하므로 ` + "`2026-12-18`" + ` 같은 날짜나 ` + "`#2026-8841`" + ` 같은 짧은 주문번호는 건드리지 않고 실제 개인정보만 정확히 가립니다.
+- **감지 내역 요약표 및 서식 없는 순수 텍스트 복사**: 항목별 마스킹 건수를 실시간 카운트로 보여주고, 하단 요약표를 엑셀·노션·점검 대장에 바로 붙여넣을 수 있도록 서식 없는 순수 텍스트 복사와 TXT 파일 저장을 지원합니다.
+
+## 실전 활용 예시
+
+- **생성형 AI에 회의록·고객 문의 요약 맡기기 전**: 거래처 담당자 이메일(` + "`seoyeon.kim@hanbitretail.co.kr`" + `)과 자사 담당자 이메일(` + "`sales.team@ourcompany.kr`" + `)이 여러 번 등장하는 메일 타래를 **AI 안전 태그** 모드로 변환하면 각각 ` + "`[EMAIL_1]`" + `, ` + "`[EMAIL_2]`" + `로 일관되게 치환됩니다. 실제 개인정보는 전혀 노출하지 않으면서도 누가 누구에게 무엇을 요청했는지 AI가 맥락을 정확하게 파악할 수 있습니다.
+- **쇼핑몰 CS · 환불 내역 외부 공유**: 택배사나 정산 담당자에게 ` + "`010-3456-7890`" + `, ` + "`110-482-930124`" + `, ` + "`4532-8910-2345-6789`" + `가 적힌 메모를 전달할 때 **부분 가리기**를 선택하면 ` + "`010-****-7890`" + `, ` + "`110-***-****24`" + `, ` + "`4532-****-****-6789`" + `로 변환되어 대조 작업에 필요한 최소 식별 자리만 남기고 안전하게 전달할 수 있습니다.
+- **블로그 후기·강의 자료·사례집 발간**: 실제 상담 사례나 시스템 점검 기록을 캡처·게시할 때 **전체 가리기**와 블록 기호(` + "`█`" + `)를 선택하면 문서 인쇄물에서 검은 마커로 칠한 것처럼 모든 민감 정보가 깔끔하게 비식별화됩니다.
+
+## 사용 방법
+
+1. **[개인정보 마스킹 · 가리기 도구](./privacyMasker/)** 상단의 **빠른 샘플 체험**(*고객 주문·CS 상담*, *AI 질문용 비식별화*, *인사·급여 서류 점검*, *접속·결제 기록*) 버튼을 눌러 방식별 변환 결과를 먼저 확인해 보세요.
+2. 용도에 맞춰 **마스킹 방식**(*부분 가리기*, *AI 안전 태그*, *전체 가리기*)과 **가림 기호**(` + "`*`" + `, ` + "`•`" + `, ` + "`█`" + `, ` + "`X`" + `)를 선택합니다.
+3. 자동 감지할 항목 체크박스를 확인하고, 함께 가리고 싶은 성명·회사명·주소 키워드가 있다면 **추가로 가릴 이름 · 회사명 · 주소 키워드** 입력칸에 쉼표(\`,\`)로 구분해 적습니다.
+4. **원본 텍스트** 칸에 문서를 붙여넣으면 오른쪽 **마스킹 결과**와 하단 요약표가 실시간으로 완성됩니다. **마스킹 결과 복사** 또는 **TXT 파일 저장** 버튼을 눌러 바로 활용하세요.
+
+## 자주 묻는 질문
+
+### AI 챗봇에 업무 문서를 붙여넣을 때는 어떤 마스킹 방식이 가장 좋나요?
+
+**AI 안전 태그 (` + "`[EMAIL_1]`" + `, ` + "`[PHONE_1]`" + `, ` + "`[CUSTOM_1]`" + `)** 방식을 추천합니다. 모든 이름과 연락처를 똑같은 별표(` + "`****`" + `)로만 덮으면 여러 명이 등장하는 대화록이나 거래 내역에서 인물을 구분하기 어렵지만, 번호가 붙은 태그 방식은 동일 인물·동일 연락처에 같은 번호를 부여해 요약·분석 품질을 그대로 유지해 줍니다.
+
+### 문서 안의 날짜(2026-12-18)나 시간, 금액까지 잘못 가려지지는 않나요?
+
+잘못 가려지지 않습니다. 전화번호 국번 체계, 주민등록번호 월·일 유효성, 카드번호 검증 규칙, 계좌번호 자릿수 기준을 구분해 판별하므로 일반 날짜(` + "`2026-12-18`" + `), 시각(` + "`09:14:22`" + `), 일반 금액이나 짧은 접수번호는 원본 그대로 보존됩니다.
+
+### 사람 이름이나 아파트 동·호수, 회사명도 한꺼번에 가릴 수 있나요?
+
+네, 가능합니다. **추가로 가릴 이름 · 회사명 · 주소 키워드** 칸에 ` + "`홍길동, 한빛커머스, 테헤란로 152`" + `처럼 쉼표로 구분해 입력하면 본문 전체에서 해당 단어를 모두 찾아 부분 가리기(` + "`홍*동`" + `), AI 태그(` + "`[CUSTOM_1]`" + `), 전체 가리기(` + "`***`" + `) 중 선택한 방식으로 즉시 변환합니다.
+
+### 하단 요약표에서 원본 값이 기본적으로 숨겨져 있는 이유는 무엇인가요?
+
+마스킹 작업 후 화면을 바로 캡처하거나 **표 데이터 복사** 버튼을 눌러 메신저·엑셀에 붙여넣을 때 실수로 원본 개인정보가 함께 유출되는 것을 막기 위한 안전장치입니다. 화면에서 원본과 변환 결과를 나란히 대조하고 싶을 때만 **표에 원본 값 표시** 체크박스를 켜서 확인하세요.
+
+## 개인정보 및 안심 사용
+
+입력하거나 붙여넣은 모든 문서 내용과 개인정보는 사용자의 브라우저 안에서만 즉시 변환되며 외부로 전송되거나 별도로 저장되지 않으므로 민감한 고객 상담 및 사내 문서 작업에도 안심하고 사용할 수 있습니다.`
+  },
+
   colorContrastChecker: {
     toolSummary: "Verify WCAG 2.1 AA and AAA contrast ratios between text and background colors, auto-fix low-contrast pairs in one click, preview live readability, and build a 50–900 accessible color palette.",
     highlights: [

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Data &amp; PII Masker — Mini Toolkit</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Mask phone numbers, emails, ID numbers, credit cards, bank accounts, IP addresses, and custom names instantly before sharing or AI prompts." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/privacyMasker/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="Personal Data &amp; PII Masker — Mini Toolkit" />
+  <meta property="og:description" content="Mask phone numbers, emails, ID numbers, credit cards, bank accounts, IP addresses, and custom names instantly before sharing or AI prompts." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/privacyMasker/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Personal Data &amp; PII Masker — Mini Toolkit" />
+  <meta name="twitter:description" content="Mask phone numbers, emails, ID numbers, credit cards, bank accounts, IP addresses, and custom names instantly before sharing or AI prompts." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Personal Data & PII Masker","alternateName":"개인정보 마스킹 · 가리기 도구","url":"https://mini-toolkit.github.io/privacyMasker/","description":"Mask phone numbers, emails, ID numbers, credit cards, bank accounts, IP addresses, and custom names instantly before sharing or AI prompts.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Personal Data & PII Masker","item":"https://mini-toolkit.github.io/privacyMasker/"}]}</script>
+  <!-- /SEO Meta -->
+  <link rel="stylesheet" href="../shared/tool-common.css" />
+  <style>
+    .pm-presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .pm-presets-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .pm-controls-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pm-options-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .pm-mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pm-char-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pm-checks-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pm-checks-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pm-mini-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pm-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .pm-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .pm-checks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pm-check-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      min-width: 0;
+    }
+
+    .pm-check-chip input {
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pm-check-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pm-custom-row {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    .pm-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .pm-editor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pm-editor-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pm-col-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pm-col-head .field-label {
+      margin-bottom: 0;
+    }
+
+    .pm-char-count {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    textarea.pm-textarea {
+      width: 100%;
+      min-height: 230px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    textarea.pm-textarea.is-output {
+      background: var(--surface-subtle);
+    }
+
+    textarea.pm-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .pm-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pm-stat-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .pm-stat-card.is-highlight {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    .pm-stat-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .pm-stat-card.is-highlight .pm-stat-val {
+      color: #1d4ed8;
+    }
+
+    .pm-stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pm-audit-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pm-table-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pm-section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pm-table-opts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pm-opt-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pm-opt-toggle input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .pm-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.pm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: var(--surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.pm-table th,
+    table.pm-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.pm-table th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    table.pm-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pm-type-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pm-mono-cell {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .pm-empty-row td {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 18px 12px;
+      white-space: normal;
+    }
+
+    .pm-privacy-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.45;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .pm-options-grid,
+      .pm-editor-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pm-checks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pm-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pm-stat-card.is-highlight {
+        grid-column: span 2;
+      }
+
+      textarea.pm-textarea {
+        min-height: 185px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .pm-checks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body data-tool-id="privacy-masker">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
+    <div class="page-header">
+      <h1 class="page-title">Personal Data &amp; PII Masker</h1>
+      <p class="page-desc">Mask phone numbers, emails, ID numbers, credit cards, bank accounts, IP addresses, and custom names instantly before sharing or AI prompts.</p>
+    </div>
+
+    <div class="panel">
+      <div class="pm-presets-row" id="pm-presets">
+        <span class="pm-presets-label" data-tool-i18n="lblPresets">Quick Samples:</span>
+        <button type="button" class="cat-pill active" data-sample="cs" data-tool-i18n="sampleCs">Order &amp; Support Note</button>
+        <button type="button" class="cat-pill" data-sample="ai" data-tool-i18n="sampleAi">AI Prompt Cleanup</button>
+        <button type="button" class="cat-pill" data-sample="hr" data-tool-i18n="sampleHr">Applicant &amp; Payroll</button>
+        <button type="button" class="cat-pill" data-sample="log" data-tool-i18n="sampleLog">Access &amp; Payment Record</button>
+      </div>
+
+      <div class="pm-controls-card">
+        <div class="pm-options-grid">
+          <div>
+            <span class="field-label" data-tool-i18n="lblMode">Masking Style</span>
+            <div class="pm-mode-row" id="pm-mode-pills">
+              <button type="button" class="cat-pill active" data-mode="partial" data-tool-i18n="modePartial">Partial Mask (010-****-5678)</button>
+              <button type="button" class="cat-pill" data-mode="tag" data-tool-i18n="modeTag">AI Safe Tags ([EMAIL_1])</button>
+              <button type="button" class="cat-pill" data-mode="full" data-tool-i18n="modeFull">Full Hide (********)</button>
+            </div>
+          </div>
+
+          <div id="pm-char-group">
+            <span class="field-label" data-tool-i18n="lblMaskChar">Mask Symbol</span>
+            <div class="pm-char-row" id="pm-char-pills">
+              <button type="button" class="cat-pill active" data-char="*" data-tool-i18n="charAsterisk">* Asterisk</button>
+              <button type="button" class="cat-pill" data-char="•" data-tool-i18n="charDot">• Dot</button>
+              <button type="button" class="cat-pill" data-char="█" data-tool-i18n="charBlock">█ Block</button>
+              <button type="button" class="cat-pill" data-char="X" data-tool-i18n="charX">X Letter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pm-checks-wrap">
+          <div class="pm-checks-head">
+            <span class="field-label" style="margin-bottom:0;" data-tool-i18n="lblDetectTypes">Items to Detect &amp; Mask</span>
+            <div class="pm-mini-links">
+              <button type="button" class="pm-link-btn" id="pm-select-all" data-tool-i18n="btnSelectAll">Select All</button>
+              <button type="button" class="pm-link-btn" id="pm-select-none" data-tool-i18n="btnSelectNone">Uncheck All</button>
+            </div>
+          </div>
+
+          <div class="pm-checks-grid" id="pm-type-checks">
+            <label class="pm-check-chip">
+              <input type="checkbox" data-type="phone" checked />
+              <span data-tool-i18n="typePhone">Phone Numbers</span>
+            </label>
+            <label class="pm-check-chip">
+              <input type="checkbox" data-type="email" checked />
+              <span data-tool-i18n="typeEmail">Email Addresses</span>
+            </label>
+            <label class="pm-check-chip">
+              <input type="checkbox" data-type="idNumber" checked />
+              <span data-tool-i18n="typeId">Resident / National ID</span>
+            </label>
+            <label class="pm-check-chip">
+              <input type="checkbox" data-type="card" checked />
+              <span data-tool-i18n="typeCard">Credit &amp; Debit Cards</span>
+            </label>
+            <label class="pm-check-chip">
+              <input type="checkbox" data-type="account" checked />
+              <span data-tool-i18n="typeAccount">Bank Account Numbers</span>
+            </label>
+            <label class="pm-check-chip">
+              <input type="checkbox" data-type="ip" checked />
+              <span data-tool-i18n="typeIp">IP Addresses (IPv4/v6)</span>
+            </label>
+          </div>
+
+          <div class="pm-custom-row">
+            <label class="field-label" for="pm-custom-words" style="margin-bottom:0;" data-tool-i18n="lblCustomWords">Custom Names / Keywords to Mask (comma-separated)</label>
+            <input type="text" id="pm-custom-words" class="text-input-box" value="" spellcheck="false" autocomplete="off" placeholder="e.g. Jane Doe, Acme Corp, Suite 1402" />
+            <div class="pm-hint" id="pm-mode-hint" data-tool-i18n="hintPartial">Keeps recognizable prefix/suffix digits while hiding sensitive middle characters.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-editor-grid">
+        <div class="pm-editor-col">
+          <div class="pm-col-head">
+            <label class="field-label" for="pm-input" data-tool-i18n="lblInput">Original Text</label>
+            <span class="pm-char-count" id="pm-in-count">0 chars</span>
+          </div>
+          <textarea id="pm-input" class="pm-textarea" placeholder="Paste customer messages, meeting notes, support logs, or documents here..."></textarea>
+        </div>
+
+        <div class="pm-editor-col">
+          <div class="pm-col-head">
+            <label class="field-label" for="pm-output" data-tool-i18n="lblOutput">Masked Result</label>
+            <span class="pm-char-count" id="pm-out-count">0 masked</span>
+          </div>
+          <textarea id="pm-output" class="pm-textarea is-output" readonly placeholder="Masked text will appear here automatically."></textarea>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:0;">
+        <button type="button" class="btn btn-primary" id="pm-copy-btn" data-tool-i18n="btnCopyResult">Copy Masked Text</button>
+        <button type="button" class="btn" id="pm-download-btn" data-tool-i18n="btnDownloadTxt">Download .txt</button>
+        <button type="button" class="btn" id="pm-clear-btn" data-i18n="common.clear">Clear</button>
+        <button type="button" class="btn" id="pm-reset-btn" data-i18n="common.reset">Reset</button>
+      </div>
+      <div id="pm-status" class="status-bar" role="status"></div>
+
+      <div class="pm-stats-grid">
+        <div class="pm-stat-card is-highlight">
+          <div class="pm-stat-val" id="pm-stat-total">0</div>
+          <div class="pm-stat-lbl" data-tool-i18n="statTotal">Total Masked</div>
+        </div>
+        <div class="pm-stat-card">
+          <div class="pm-stat-val" id="pm-stat-contact">0</div>
+          <div class="pm-stat-lbl" data-tool-i18n="statContact">Phones &amp; Emails</div>
+        </div>
+        <div class="pm-stat-card">
+          <div class="pm-stat-val" id="pm-stat-finance">0</div>
+          <div class="pm-stat-lbl" data-tool-i18n="statFinance">Cards &amp; Accounts</div>
+        </div>
+        <div class="pm-stat-card">
+          <div class="pm-stat-val" id="pm-stat-id">0</div>
+          <div class="pm-stat-lbl" data-tool-i18n="statId">IDs &amp; IP Addresses</div>
+        </div>
+        <div class="pm-stat-card">
+          <div class="pm-stat-val" id="pm-stat-custom">0</div>
+          <div class="pm-stat-lbl" data-tool-i18n="statCustom">Custom Words</div>
+        </div>
+      </div>
+
+      <div class="pm-audit-section">
+        <div class="pm-table-head">
+          <span class="pm-section-title" data-tool-i18n="tableTitle">Detected &amp; Masked Items Summary</span>
+          <div class="pm-table-opts">
+            <label class="pm-opt-toggle">
+              <input type="checkbox" id="pm-show-original" />
+              <span data-tool-i18n="optShowOriginal">Show original values</span>
+            </label>
+            <label class="pm-opt-toggle">
+              <input type="checkbox" id="pm-include-header" />
+              <span data-tool-i18n="optIncludeHeader">Include header row</span>
+            </label>
+            <button type="button" class="btn" id="pm-copy-table-btn" data-tool-i18n="btnCopyTable">Copy Table (Text)</button>
+          </div>
+        </div>
+
+        <div class="pm-table-wrap">
+          <table class="pm-table" id="pm-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-tool-i18n="colCategory">Category</th>
+                <th data-tool-i18n="colMasked">Masked Output</th>
+                <th id="pm-col-orig" data-tool-i18n="colOriginal" hidden>Original Value</th>
+                <th data-tool-i18n="colCount">Occurrences</th>
+              </tr>
+            </thead>
+            <tbody id="pm-table-body"></tbody>
+          </table>
+        </div>
+
+        <p class="pm-privacy-note" data-tool-i18n="privacyNote">🔒 Every character is processed strictly inside your browser—nothing is ever sent or saved externally.</p>
+      </div>
+    </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="privacyMasker" data-tool-tag="Security">
+      <h2 id="tool-guide-title">About Personal Data &amp; PII Masker</h2>
+      <p class="tool-seo-summary">Automatically detect and mask phone numbers, emails, national IDs, payment cards, bank accounts, IP addresses, and custom names in your browser before sharing documents or pasting into AI chats.</p>
+      <ul class="tool-seo-list">
+        <li>Detects domestic and international phone numbers, email addresses, resident/SSN IDs, Luhn-checked payment cards, bank accounts, and IPv4/IPv6 addresses automatically.</li>
+        <li>Offers three masking styles: Partial Mask (010-****-5678), numbered AI Safe Tags ([EMAIL_1], [PHONE_1]), and Full Hide (********).</li>
+        <li>Supports custom comma-separated names, company titles, and street addresses alongside four mask symbols (*, •, █, X).</li>
+        <li>Generates a live detection audit table with plain-text export and 100% browser-only privacy.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/privacy-masker-guide/">Read the full Personal Data &amp; PII Masker guide →</a>
+      <h3 class="tool-related-title">Related Security &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../passwordGenerator/" data-related-folder="passwordGenerator">Strong Password Generator</a>
+        <a class="related-chip" href="../hashGenerator/" data-related-folder="hashGenerator">SHA Hash Generator</a>
+        <a class="related-chip" href="../jwtDecoder/" data-related-folder="jwtDecoder">JWT Token Decoder</a>
+        <a class="related-chip" href="../jsonFormatter/" data-related-folder="jsonFormatter">JSON Formatter &amp; Validator</a>
+      </div>
+      <script type="application/json" class="tool-seo-i18n">{"zh":{"summary":"在浏览器内自动识别并遮蔽电话号码、电子邮箱、身份证件号、银行卡、银行账号、IP 地址及自定义姓名，安全用于文档外发与 AI 提问。","highlights":["自动识别国内外手机号、座机、电子邮箱、证件号码、信用卡/借记卡号、银行账户及 IPv4/IPv6 地址。","提供三种脱敏模式：部分遮蔽（010-****-5678）、AI 安全编号标签（[EMAIL_1]、[PHONE_1]）与完全隐藏。","支持按逗号添加自定义姓名、公司名或地址关键词，并可切换星号、圆点、方块或 X 符号。","实时生成脱敏统计汇总表，支持一键纯文本复制与 TXT 下载，全程不向外部传输任何内容。"]},"hi":{"summary":"दस्तावेज़ साझा करने या AI चैट में पेस्ट करने से पहले फ़ोन नंबर, ईमेल, पहचान संख्या, भुगतान कार्ड, बैंक खाते, IP पते और नाम तुरंत ब्राउज़र में मास्क करें।","highlights":["फ़ोन व मोबाइल नंबर, ईमेल पते, पहचान/SSN नंबर, भुगतान कार्ड, बैंक खाते और IPv4/IPv6 पतों की स्वचालित पहचान करता है।","तीन मास्किंग मोड उपलब्ध हैं: आंशिक मास्क (010-****-5678), क्रमांकित AI सुरक्षित टैग ([EMAIL_1]) और पूर्ण छिपाव।","अल्पविराम से अलग करके कस्टम नाम, कंपनी या पते जोड़ने और 4 मास्क चिह्न (*, •, █, X) चुनने की सुविधा देता है।","पहचाने गए आइटम की सारांश तालिका को सादे टेक्स्ट में कॉपी या .txt फ़ाइल में डाउनलोड करें।"]},"es":{"summary":"Detecta y enmascara automáticamente teléfonos, correos, documentos de identidad, tarjetas, cuentas bancarias, direcciones IP y nombres propios en tu navegador antes de compartir textos o usar IA.","highlights":["Reconoce números telefónicos nacionales e internacionales, correos, ID/SSN, tarjetas bancarias, cuentas y direcciones IPv4/IPv6.","Tres estilos disponibles: Enmascarado parcial (010-****-5678), Etiquetas numeradas para IA ([EMAIL_1]) y Ocultación total.","Permite añadir nombres, empresas o calles personalizadas separadas por comas con 4 símbolos (*, •, █, X).","Genera una tabla resumen de auditoría lista para copiar en texto plano sin enviar ningún dato al exterior."]},"fr":{"summary":"Détectez et masquez automatiquement numéros de téléphone, e-mails, identifiants nationaux, cartes, comptes bancaires, adresses IP et noms directement dans votre navigateur avant partage ou prompts IA.","highlights":["Identifie téléphones nationaux et internationaux, e-mails, numéros d'identité/SSN, cartes bancaires, comptes et adresses IPv4/IPv6.","Trois modes au choix : Masquage partiel (010-****-5678), Balises numérotées pour IA ([EMAIL_1]) et Masquage complet.","Ajoutez vos propres noms, sociétés ou adresses séparés par des virgules et choisissez parmi 4 symboles (*, •, █, X).","Tableau récapitulatif en temps réel copiable en texte brut, sans aucun transfert externe."]},"ja":{"summary":"文書共有やAIチャットへの貼り付け前に、電話番号・メール・個人識別番号・カード番号・口座番号・IPアドレス・指定氏名をブラウザ内で自動検出して安全に伏せ字化します。","highlights":["国内外の電話番号・携帯番号、メールアドレス、識別番号、カード番号、口座番号、IPv4/IPv6アドレスを自動判別します。","一部伏せ字（010-****-5678）、文脈を保つAI用安全タグ（[EMAIL_1]・[PHONE_1]）、完全伏せ字の3モードに対応。","カンマ区切りで氏名・社名・住所などの固有名詞を追加でき、4種類の伏せ字記号（*, •, █, X）を選べます。","検出項目の集計表をプレーンテキストでコピーまたはTXT保存でき、外部へのデータ送信は一切ありません。"]},"pt":{"summary":"Detecte e oculte automaticamente telefones, e-mails, documentos de identidade, cartões, contas bancárias, endereços IP e nomes no seu navegador antes de compartilhar documentos ou usar IA.","highlights":["Reconhece telefones locais e internacionais, e-mails, registros de identidade, cartões, contas bancárias e IPs (IPv4/IPv6).","Três modos práticos: Mascaramento parcial (010-****-5678), Tags numeradas para IA ([EMAIL_1]) e Ocultação total.","Permite incluir nomes, empresas e endereços personalizados por vírgula com 4 opções de símbolo (*, •, █, X).","Cria uma tabela de conferência copiável em texto simples com total privacidade no navegador."]},"de":{"summary":"Erkennen und maskieren Sie Telefonnummern, E-Mails, Ausweisnummern, Zahlungskarten, Bankkonten, IP-Adressen und Eigennamen direkt im Browser vor dem Teilen oder für KI-Prompts.","highlights":["Erkennt automatisch nationale und internationale Rufnummern, E-Mails, Ausweis-/ID-Nummern, Karten, Bankkonten sowie IPv4/IPv6-Adressen.","Drei Modi: Teilmaskierung (010-****-5678), nummerierte KI-Platzhalter ([EMAIL_1], [PHONE_1]) und vollständige Schwärzung.","Eigene Namen, Firmen oder Adressen lassen sich kommagetrennt ergänzen – inklusive 4 Maskensymbolen (*, •, █, X).","Erstellt eine Live-Prüftabelle zum Kopieren als reiner Text ohne jegliche Datenübertragung nach außen."]},"ko":{"summary":"개인정보 마스킹 · 가리기 도구는 고객 상담 내역, 주문·환불 메모, 회의록, 인사 서류, 접속 기록 속에 포함된 전화번호, 이메일 주소, 주민등록번호, 카드번호, 계좌번호, IP 주소, 지정 이름·주소 키워드를 자동으로 찾아 안전하게 가려 주는 비식별화 웹 도구입니다. 생성형 AI에게 업무 문서를 요약·번역시키기 전이나 외부 협력사·블로그·사내 메신저에 자료를 공유하기 전에 민감한 정보를 클릭 한 번으로 깔끔하게 보호할 수 있습니다.","highlights":["6대 핵심 개인정보 + 사용자 지정 단어 자동 감지: 휴대폰·일반전화·대표번호·해외 전화번호, 이메일 주소, 주민등록번호·외국인등록번호, 신용·체크카드 번호, 은행 계좌번호, IPv4/IPv6 주소는 물론 쉼표로 입력한 고객명·회사명·상세주소까지 한 번에 찾아냅니다.","실무 목적별 3가지 마스킹 방식 지원: 본인 확인용 끝자리를 남기는 부분 가리기(010-••••-7890, 920815-1••••••), AI 프롬프트 입력 시 대화 맥락을 유지하는 AI 안전 태그([EMAIL_1], [PHONE_1]), 모든 글자를 빈틈없이 덮는 전체 가리기(████████)를 즉시 전환할 수 있습니다.","일반 날짜·주문번호 오탐 방지 설계: 단순 숫자 나열이 아니라 번호 체계와 자릿수, 카드 검증 규칙을 함께 확인하므로 2026-12-18 같은 날짜나 #2026-8841 같은 짧은 주문번호는 건드리지 않고 실제 개인정보만 정확히 가립니다.","감지 내역 요약표 및 서식 없는 순수 텍스트 복사: 항목별 마스킹 건수를 실시간 카운트로 보여주고, 하단 요약표를 엑셀·노션·점검 대장에 바로 붙여넣을 수 있도록 서식 없는 순수 텍스트 복사와 TXT 파일 저장을 지원합니다."]}}</script>
+    </section>
+    <!-- SEO-GUIDE-END -->
+
+    <section class="panel comments-card" aria-labelledby="comments-title">
+      <div class="comments-header">
+        <h2 id="comments-title" data-i18n="comments.title">Comments</h2>
+        <p data-i18n="comments.desc">Share feedback, bug reports, or feature requests.</p>
+      </div>
+      <div id="comments" data-tool-id="privacy-masker"></div>
+      <div id="comments-setup" class="comments-setup" hidden></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../shared/tools-registry.js?v=20261218-1"></script>
+  <script src="../shared/i18n.js?v=20261218-1"></script>
+  <script src="./app.js?v=20261218-1"></script>
+  <script type="module" src="../barcodeGen/comments.js"></script>
+</body>
+</html>
