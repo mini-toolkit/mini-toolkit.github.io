@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTM Link Builder &amp; Campaign URL Parser — Mini Toolkit</title>
+  <!-- SEO Meta -->
+  <meta name="description" content="Build clean UTM tracking URLs, check GA4 channel classification, parse existing campaign links, and export multi-channel link tables." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/utmBuilder/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="UTM Link Builder &amp; Campaign URL Parser — Mini Toolkit" />
+  <meta property="og:description" content="Build clean UTM tracking URLs, check GA4 channel classification, parse existing campaign links, and export multi-channel link tables." />
+  <meta property="og:url" content="https://mini-toolkit.github.io/utmBuilder/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="UTM Link Builder &amp; Campaign URL Parser — Mini Toolkit" />
+  <meta name="twitter:description" content="Build clean UTM tracking URLs, check GA4 channel classification, parse existing campaign links, and export multi-channel link tables." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UTM Link Builder & Campaign URL Parser","alternateName":"UTM 링크 빌더 & 캠페인 주소 생성기","url":"https://mini-toolkit.github.io/utmBuilder/","description":"Build clean UTM tracking URLs, check GA4 channel classification, parse existing campaign links, and export multi-channel link tables.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"UTM Link Builder & Campaign URL Parser","item":"https://mini-toolkit.github.io/utmBuilder/"}]}</script>
+  <!-- /SEO Meta -->
+  <link rel="stylesheet" href="../shared/tool-common.css" />
+  <style>
+    .utm-row-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .utm-row-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .utm-parse-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .utm-parse-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .utm-parse-row .text-input-box {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .utm-form-section {
+      margin-bottom: 16px;
+    }
+
+    .utm-url-field {
+      margin-bottom: 14px;
+    }
+
+    .utm-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .utm-field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .utm-label-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .utm-label-line .field-label {
+      margin-bottom: 0;
+    }
+
+    .utm-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .utm-badge.is-req {
+      background: var(--accent-soft);
+      color: #1d4ed8;
+    }
+
+    .utm-badge.is-opt {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+
+    .utm-hint {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .utm-options-bar {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .utm-checks-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .utm-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .utm-toggle input {
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .utm-space-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .utm-space-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .utm-output-card {
+      background: var(--surface);
+      border: 1.5px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .utm-output-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .utm-output-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .utm-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .utm-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .utm-meta-pill.is-good {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+      color: #15803d;
+    }
+
+    .utm-meta-pill.is-warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+
+    .utm-url-output {
+      width: 100%;
+      min-height: 76px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.87rem;
+      line-height: 1.55;
+      word-break: break-all;
+      resize: vertical;
+    }
+
+    .utm-url-output:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .utm-diagnosis {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      background: var(--accent-soft);
+      color: #1e40af;
+      border: 1px solid #dbeafe;
+    }
+
+    .utm-diagnosis.is-warn {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .utm-diagnosis.is-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .utm-batch-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .utm-batch-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .utm-section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .utm-batch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .utm-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    .utm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 560px;
+    }
+
+    .utm-table th,
+    .utm-table td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .utm-table th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .utm-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .utm-cell-url {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      word-break: break-all;
+      max-width: 300px;
+      color: var(--text);
+    }
+
+    .utm-cell-actions {
+      white-space: nowrap;
+    }
+
+    .utm-mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .utm-mini-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .utm-mini-btn.is-del {
+      color: var(--danger);
+    }
+
+    .utm-empty-row {
+      text-align: center !important;
+      color: var(--text-muted);
+      padding: 18px 12px !important;
+    }
+
+    .utm-privacy-note {
+      margin-top: 12px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .utm-fields-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .utm-parse-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .utm-parse-row .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .panel {
+        padding: 16px 14px;
+      }
+
+      .utm-output-card {
+        padding: 12px;
+      }
+
+      .toolbar .btn {
+        flex: 1 1 calc(50% - 6px);
+      }
+
+      .utm-batch-actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body data-tool-id="utm-builder">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab active" href="../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab" href="../blog/" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../comments/" data-i18n="nav.comments">Comments</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-btn" href="../" data-i18n="back.tools">← Back to All Tools</a>
+
+    <div class="page-header">
+      <h1 class="page-title">UTM Link Builder &amp; Campaign URL Parser</h1>
+      <p class="page-desc">Build clean UTM tracking URLs, check GA4 channel classification, parse existing campaign links, and export multi-channel link tables.</p>
+    </div>
+
+    <div class="panel">
+      <div class="utm-row-pills" id="utm-samples">
+        <span class="utm-row-label" data-tool-i18n="lblSamples">Quick Samples:</span>
+        <button type="button" class="cat-pill active" data-sample="paidSearch" data-tool-i18n="smpPaidSearch">Search Ad Promo</button>
+        <button type="button" class="cat-pill" data-sample="socialReels" data-tool-i18n="smpSocialReels">Instagram Reels</button>
+        <button type="button" class="cat-pill" data-sample="newsletter" data-tool-i18n="smpNewsletter">Email Newsletter</button>
+        <button type="button" class="cat-pill" data-sample="creatorVideo" data-tool-i18n="smpCreatorVideo">YouTube Creator</button>
+      </div>
+
+      <div class="utm-parse-box">
+        <label class="field-label" for="utm-parse-input" style="margin-bottom:0;" data-tool-i18n="lblParseBox">Inspect or Edit an Existing UTM Link</label>
+        <div class="utm-parse-row">
+          <input type="url" id="utm-parse-input" class="text-input-box" spellcheck="false" autocomplete="off" placeholder="Paste any campaign URL with ?utm_source=... to extract fields" />
+          <button type="button" class="btn" id="utm-parse-btn" data-tool-i18n="btnParseUrl">Extract Fields</button>
+        </div>
+      </div>
+
+      <div class="utm-row-pills" id="utm-channels">
+        <span class="utm-row-label" data-tool-i18n="lblChannels">Channel Presets:</span>
+        <button type="button" class="cat-pill" data-channel="google_cpc" data-tool-i18n="chGoogleCpc">Google Search Ad</button>
+        <button type="button" class="cat-pill" data-channel="naver_cpc" data-tool-i18n="chNaverCpc">Naver Search Ad</button>
+        <button type="button" class="cat-pill" data-channel="ig_paid" data-tool-i18n="chIgPaid">Instagram Paid</button>
+        <button type="button" class="cat-pill" data-channel="ig_organic" data-tool-i18n="chIgOrganic">Profile / Organic Social</button>
+        <button type="button" class="cat-pill" data-channel="email_news" data-tool-i18n="chEmail">Newsletter / Email</button>
+        <button type="button" class="cat-pill" data-channel="yt_video" data-tool-i18n="chYoutube">YouTube Video</button>
+        <button type="button" class="cat-pill" data-channel="kakao_msg" data-tool-i18n="chKakao">Message / SMS</button>
+        <button type="button" class="cat-pill" data-channel="affiliate" data-tool-i18n="chAffiliate">Affiliate / Partner</button>
+      </div>
+
+      <div class="utm-form-section">
+        <div class="utm-field utm-url-field">
+          <div class="utm-label-line">
+            <label class="field-label" for="utm-base-url" data-tool-i18n="lblBaseUrl">Destination Website URL</label>
+            <span class="utm-badge is-req" data-tool-i18n="badgeRequired">Required</span>
+          </div>
+          <input type="url" id="utm-base-url" class="text-input-box" spellcheck="false" autocomplete="off" placeholder="https://example.com/landing-page" />
+          <div class="utm-hint" data-tool-i18n="hintBaseUrl">Existing page parameters and #section anchors are preserved automatically.</div>
+        </div>
+
+        <div class="utm-fields-grid">
+          <div class="utm-field">
+            <div class="utm-label-line">
+              <label class="field-label" for="utm-source" data-tool-i18n="lblSource">Traffic Source (utm_source)</label>
+              <span class="utm-badge is-req" data-tool-i18n="badgeRequired">Required</span>
+            </div>
+            <input type="text" id="utm-source" class="text-input-box" spellcheck="false" autocomplete="off" placeholder="e.g. google, instagram, newsletter" />
+            <div class="utm-hint" data-tool-i18n="hintSource">Where visitors come from (platform, search engine, or sender).</div>
+          </div>
+
+          <div class="utm-field">
+            <div class="utm-label-line">
+              <label class="field-label" for="utm-medium" data-tool-i18n="lblMedium">Marketing Medium (utm_medium)</label>
+              <span class="utm-badge is-req" data-tool-i18n="badgeRequired">Required</span>
+            </div>
+            <input type="text" id="utm-medium" class="text-input-box" spellcheck="false" autocomplete="off" placeholder="e.g. cpc, paid_social, email, banner" />
+            <div class="utm-hint" data-tool-i18n="hintMedium">Delivery type used by GA4 to group channels (cpc, email, social).</div>
+          </div>
+
+          <div class="utm-field">
+            <div class="utm-label-line">
+              <label class="field-label" for="utm-campaign" data-tool-i18n="lblCampaign">Campaign Name (utm_campaign)</label>
+              <span class="utm-badge is-req" data-tool-i18n="badgeRequired">Required</span>
+            </div>
+            <input type="text" id="utm-campaign" class="text-input-box" spellcheck="false" autocomplete="off" placeholder="e.g. winter_sale_2026, brand_launch" />
+            <div class="utm-hint" data-tool-i18n="hintCampaign">Promotion, product launch, or seasonal event name.</div>
+          </div>
+
+          <div class="utm-field">
+            <div class="utm-label-line">
+              <label class="field-label" for="utm-content" data-tool-i18n="lblContent">Ad Content / Variant (utm_content)</label>
+              <span class="utm-badge is-opt" data-tool-i18n="badgeOptional">Optional</span>
+            </div>
+            <input type="text" id="utm-content" class="text-input-box" spellcheck="false" autocomplete="off" placeholder="e.g. video_hook_a, header_cta" />
+            <div class="utm-hint" data-tool-i18n="hintContent">Differentiates A/B creatives, banners, or button placements.</div>
+          </div>
+
+          <div class="utm-field">
+            <div class="utm-label-line">
+              <label class="field-label" for="utm-term" data-tool-i18n="lblTerm">Keyword / Audience (utm_term)</label>
+              <span class="utm-badge is-opt" data-tool-i18n="badgeOptional">Optional</span>
+            </div>
+            <input type="text" id="utm-term" class="text-input-box" spellcheck="false" autocomplete="off" placeholder="e.g. running_shoes, vip_members" />
+            <div class="utm-hint" data-tool-i18n="hintTerm">Paid search keyword or target audience segment label.</div>
+          </div>
+
+          <div class="utm-field">
+            <div class="utm-label-line">
+              <label class="field-label" for="utm-id" data-tool-i18n="lblId">Campaign ID (utm_id)</label>
+              <span class="utm-badge is-opt" data-tool-i18n="badgeOptional">Optional</span>
+            </div>
+            <input type="text" id="utm-id" class="text-input-box" spellcheck="false" autocomplete="off" placeholder="e.g. cmp_2026_12" />
+            <div class="utm-hint" data-tool-i18n="hintId">Optional ad cost import or internal campaign code.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="utm-options-bar">
+        <div class="utm-checks-group">
+          <label class="utm-toggle">
+            <input type="checkbox" id="utm-opt-lowercase" checked />
+            <span data-tool-i18n="optLowercase">Force lowercase values</span>
+          </label>
+          <label class="utm-toggle">
+            <input type="checkbox" id="utm-opt-strip" checked />
+            <span data-tool-i18n="optStripIds">Remove external click IDs (fbclid, gclid)</span>
+          </label>
+        </div>
+
+        <div class="utm-space-group">
+          <span class="utm-space-label" data-tool-i18n="lblSpaceMode">Spaces:</span>
+          <select id="utm-opt-space" class="select-input" aria-label="Space replacement">
+            <option value="underscore" data-tool-i18n="spaceUnderscore">Replace with _ (underscore)</option>
+            <option value="hyphen" data-tool-i18n="spaceHyphen">Replace with - (hyphen)</option>
+            <option value="keep" data-tool-i18n="spaceKeep">Keep spaces (%20)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="utm-output-card">
+        <div class="utm-output-head">
+          <span class="utm-output-title" data-tool-i18n="lblFinalUrl">Generated Campaign Tracking URL</span>
+          <div class="utm-meta-badges">
+            <span class="utm-meta-pill is-good" id="utm-ga4-badge">GA4: Paid Search</span>
+            <span class="utm-meta-pill" id="utm-stat-count">5 UTMs</span>
+            <span class="utm-meta-pill" id="utm-stat-len">0 chars</span>
+          </div>
+        </div>
+
+        <textarea id="utm-final-url" class="utm-url-output" readonly placeholder="Enter a destination URL and UTM parameters above."></textarea>
+        <div id="utm-diagnosis" class="utm-diagnosis"></div>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:0;">
+        <button type="button" class="btn btn-primary" id="utm-copy-btn" data-tool-i18n="btnCopyUrl">Copy Campaign URL</button>
+        <button type="button" class="btn" id="utm-add-list-btn" data-tool-i18n="btnAddList">+ Add to List</button>
+        <button type="button" class="btn" id="utm-multi-btn" data-tool-i18n="btnBuildSet">Generate 5-Channel Set</button>
+        <button type="button" class="btn" id="utm-clear-btn" data-i18n="common.clear">Clear</button>
+        <button type="button" class="btn" id="utm-reset-btn" data-i18n="common.reset">Reset</button>
+      </div>
+      <div id="utm-status" class="status-bar" role="status"></div>
+
+      <div class="utm-batch-section">
+        <div class="utm-batch-head">
+          <span class="utm-section-title" data-tool-i18n="lblBatchTitle">Saved Campaign Links Sheet</span>
+          <div class="utm-batch-actions">
+            <label class="utm-toggle">
+              <input type="checkbox" id="utm-include-header" />
+              <span data-tool-i18n="optIncludeHeader">Include header row</span>
+            </label>
+            <button type="button" class="btn" id="utm-copy-table-btn" data-tool-i18n="btnCopyTable">Copy Table (Text)</button>
+            <button type="button" class="btn" id="utm-download-csv-btn" data-tool-i18n="btnDownloadCsv">Download .csv</button>
+            <button type="button" class="btn" id="utm-clear-list-btn" data-tool-i18n="btnClearList">Clear List</button>
+          </div>
+        </div>
+
+        <div class="utm-table-wrap">
+          <table class="utm-table" id="utm-batch-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-tool-i18n="colChannel">GA4 Channel</th>
+                <th data-tool-i18n="colSourceMed">Source / Medium</th>
+                <th data-tool-i18n="colCampaign">Campaign / Content</th>
+                <th data-tool-i18n="colUrl">Tracking URL</th>
+                <th data-tool-i18n="colAction">Action</th>
+              </tr>
+            </thead>
+            <tbody id="utm-batch-body"></tbody>
+          </table>
+        </div>
+
+        <p class="utm-privacy-note" data-tool-i18n="privacyNote">🔒 All campaign URLs and tracking sheets are created strictly inside your browser—no links or campaign names are ever sent externally.</p>
+      </div>
+    </div>
+    <!-- SEO-GUIDE-START -->
+    <section class="panel tool-seo-card" aria-labelledby="tool-guide-title" data-tool-folder="utmBuilder" data-tool-tag="Productivity">
+      <h2 id="tool-guide-title">About UTM Link Builder &amp; Campaign URL Parser</h2>
+      <p class="tool-seo-summary">Create standardized UTM campaign tracking URLs, preview Google Analytics 4 (GA4) channel classification, extract parameters from existing links, and export multi-channel campaign sheets in your browser.</p>
+      <ul class="tool-seo-list">
+        <li>Builds clean tracking URLs with utm_source, utm_medium, utm_campaign, utm_content, utm_term, and utm_id while preserving existing query parameters and #section anchors.</li>
+        <li>Predicts how Google Analytics 4 (GA4) will classify your link (Paid Search, Paid Social, Email, Organic Video, or Unassigned) before you launch a campaign.</li>
+        <li>Extracts and cleans parameters from any existing tracking link while optionally stripping external click IDs like fbclid, gclid, and msclkid.</li>
+        <li>Generates a 5-channel campaign set in one click with plain-text table copy and UTF-8 CSV spreadsheet download.</li>
+      </ul>
+      <a class="tool-guide-link" href="../blog/utm-builder-guide/">Read the full UTM Link Builder &amp; Campaign URL Parser guide →</a>
+      <h3 class="tool-related-title">Related Productivity &amp; Utility Tools</h3>
+      <div class="related-links">
+        <a class="related-chip" href="../tableCopy/" data-related-folder="tableCopy">Web Table Copy Bookmarklet</a>
+        <a class="related-chip" href="../pomodoroTimer/" data-related-folder="pomodoroTimer">Pomodoro Focus Timer</a>
+        <a class="related-chip" href="../stopwatchTimer/" data-related-folder="stopwatchTimer">Stopwatch &amp; Countdown Timer</a>
+        <a class="related-chip" href="../timezoneConverter/" data-related-folder="timezoneConverter">World Timezone Converter</a>
+      </div>
+      <script type="application/json" class="tool-seo-i18n">{"zh":{"summary":"在浏览器内快速生成标准 UTM 推广追踪链接，实时预览 GA4 默认渠道归类，解析已有活动网址，并一键导出多渠道推广链接汇总表。","highlights":["支持填写 utm_source、utm_medium、utm_campaign、utm_content、utm_term 与 utm_id，自动保留原网址查询参数与 #锚点。","投放前即时预测 Google Analytics 4 (GA4) 默认渠道分组（付费搜索、付费社交、电子邮件或未分配预警）。","支持粘贴已有推广链接反向提取参数，并自动清理 fbclid、gclid 等外部点击追踪码。","一键批量生成 5 大常用渠道链接，支持纯文本复制表格与导出 Excel 兼容的 CSV 文件。"]},"hi":{"summary":"ब्राउज़र में मानक UTM कैंपेन ट्रैकिंग URL बनाएं, Google Analytics 4 (GA4) चैनल वर्गीकरण जांचें, मौजूदा लिंक से पैरामीटर निकालें और मल्टी-चैनल शीट डाउनलोड करें।","highlights":["मौजूदा पेज पैरामीटर और #एंकर को सुरक्षित रखते हुए utm_source, utm_medium, utm_campaign, utm_content, utm_term और utm_id जोड़ता है।","अभियान शुरू करने से पहले ही GA4 चैनल समूह (Paid Search, Paid Social, Email या Unassigned चेतावनी) दिखाता है।","किसी भी मौजूदा ट्रैकिंग URL से फ़ील्ड निकालता है और fbclid व gclid जैसे बाहरी क्लिक ID साफ़ करता है।","एक क्लिक में 5 प्रमुख चैनलों का सेट बनाकर सादे टेक्स्ट या CSV फ़ाइल में एक्सपोर्ट करता है।"]},"es":{"summary":"Crea enlaces de seguimiento UTM estandarizados, comprueba cómo los clasificará Google Analytics 4 (GA4), extrae campos de URLs existentes y exporta hojas de campaña multicanal.","highlights":["Genera URLs limpias con utm_source, utm_medium, utm_campaign, utm_content, utm_term y utm_id respetando parámetros previos y anclas #sección.","Predice al instante el grupo de canales predeterminado de GA4 (Paid Search, Paid Social, Email o alerta de Unassigned).","Analiza enlaces UTM existentes y elimina identificadores externos innecesarios como fbclid y gclid.","Crea un paquete de 5 canales en un clic con copia de tabla en texto plano y descarga en CSV."]},"fr":{"summary":"Créez des URL de suivi UTM standardisées, vérifiez la classification des canaux Google Analytics 4 (GA4), analysez des liens existants et exportez vos tableaux multi-canaux.","highlights":["Assemble utm_source, utm_medium, utm_campaign, utm_content, utm_term et utm_id tout en préservant les paramètres existants et les ancres #section.","Prédit le groupe de canaux GA4 (Paid Search, Paid Social, Email ou alerte Unassigned) avant la diffusion de vos campagnes.","Extrait les champs de n'importe quel lien UTM existant et nettoie automatiquement les identifiants fbclid ou gclid.","Génère un jeu de 5 canaux types en un clic avec copie en texte brut et export CSV compatible tableur."]},"ja":{"summary":"標準的なUTMキャンペーン計測URLをブラウザ内で作成し、GA4のチャネル分類プレビュー、既存リンクからのパラメータ抽出、複数チャネル管理表の出力に対応します。","highlights":["既存のクエリパラメータや #アンカー位置を維持したまま、utm_source・utm_medium・utm_campaign・utm_content・utm_term・utm_id を安全に付与します。","配信前に Google Analytics 4 (GA4) のデフォルトチャネル分類（有料検索・有料ソーシャル・メール・未割り当て警告）を自動判定します。","既存の長い計測URLを貼り付けて各項目を逆抽出し、fbclid や gclid などの不要なクリック識別子を整理できます。","主要5チャネルのリンクを一括生成し、書式なしプレーンテキストコピーや文字化けしないCSV保存が可能です。"]},"pt":{"summary":"Gere URLs rastreáveis com parâmetros UTM padronizados, confira a classificação de canais do Google Analytics 4 (GA4), extraia campos de links existentes e exporte planilhas.","highlights":["Monta URLs limpas com utm_source, utm_medium, utm_campaign, utm_content, utm_term e utm_id preservando parâmetros originais e âncoras #seção.","Prevê em tempo real o grupo de canais do GA4 (Paid Search, Paid Social, Email ou aviso de Unassigned).","Extrai parâmetros de qualquer link rastreado existente e remove códigos externos como fbclid e gclid.","Gera um pacote pronto para 5 canais em um clique com cópia em texto simples e download em CSV."]},"de":{"summary":"Erstellen Sie standardisierte UTM-Tracking-URLs, prüfen Sie vorab die Google-Analytics-4-Kanalzuordnung, lesen Sie bestehende Links aus und exportieren Sie Kampagnenlisten.","highlights":["Kombiniert utm_source, utm_medium, utm_campaign, utm_content, utm_term und utm_id unter Erhalt bestehender Parameter und #Abschnitts-Anker.","Zeigt sofort die erwartete GA4-Standardkanalgruppe (Paid Search, Paid Social, Email oder Unassigned-Warnung) vor Kampagnenstart.","Zerlegt bestehende Kampagnen-URLs in einzelne Felder und entfernt auf Wunsch Klick-IDs wie fbclid und gclid.","Erzeugt per Klick ein 5-Kanal-Set zum Kopieren als reiner Text oder als Tabellen-CSV-Datei."]},"ko":{"summary":"UTM 링크 빌더 & 캠페인 주소 생성기는 검색광고, 인스타그램·유튜브 홍보, 뉴스레터, 문자·메시지, 제휴 캠페인을 집행할 때 어떤 경로와 소재에서 실제 방문과 구매가 일어났는지 정확히 추적할 수 있도록 표준 UTM 주소를 만들어 주는 마케팅 생산성 도구입니다. 수작업으로 물음표(?)와 앰퍼샌드(&)를 이어 붙이다가 링크가 깨지거나 대소문자 혼용으로 통계가 쪼개지는 실수를 막아 주며, 배포 전에 Google 애널리틱스 4(GA4) 예상 채널 분류까지 미리 점검할 수 있습니다.","highlights":["기존 파라미터·앵커 보존 6종 UTM 생성: utm_source(출처), utm_medium(매체 방식), utm_campaign(캠페인명), utm_content(소재 구분), utm_term(키워드·타깃), utm_id(식별 코드)를 표준 순서로 결합하며, 원래 주소에 있던 ?ref=main 같은 파라미터나 #deals 위치 이동 앵커도 깨지지 않게 보존합니다.","배포 전 GA4 기본 채널 분류 실시간 진단: 입력한 출처와 매체 조합이 GA4 보고서에서 유료 검색, 유료 소셜, 자연 소셜, 이메일, 자연 동영상 중 어디로 집계되는지 즉시 보여 주고, 미할당(Unassigned)으로 빠질 위험이 있는 비표준 매체명을 사전에 알려 줍니다.","기존 UTM 링크 역분석 및 불필요한 추적값 정리: 이미 만들어진 긴 홍보 주소를 붙여넣으면 기본 주소와 UTM 항목을 칸별로 자동 분리해 수정할 수 있으며, SNS에서 링크를 복사할 때 따라붙는 fbclid, gclid, igshid 같은 외부 클릭 식별자를 깔끔하게 제거합니다.","5대 주요 채널 일괄 생성 및 관리표 내보내기: 캠페인 하나를 여러 매체에 동시 진행할 때 클릭 한 번으로 구글·네이버 검색광고, 인스타그램 유료광고, 뉴스레터, 유튜브 설명란용 표준 링크 5종을 생성하고 서식 없는 순수 텍스트나 엑셀 호환 CSV 파일로 저장할 수 있습니다."]}}</script>
+    </section>
+    <!-- SEO-GUIDE-END -->
+
+    <section class="panel comments-card" aria-labelledby="comments-title">
+      <div class="comments-header">
+        <h2 id="comments-title" data-i18n="comments.title">Comments</h2>
+        <p data-i18n="comments.desc">Share feedback, bug reports, or feature requests.</p>
+      </div>
+      <div id="comments" data-tool-id="utm-builder"></div>
+      <div id="comments-setup" class="comments-setup" hidden></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../shared/tools-registry.js?v=20261219-1"></script>
+  <script src="../shared/i18n.js?v=20261219-1"></script>
+  <script src="./app.js?v=20261219-1"></script>
+  <script type="module" src="../barcodeGen/comments.js"></script>
+</body>
+</html>

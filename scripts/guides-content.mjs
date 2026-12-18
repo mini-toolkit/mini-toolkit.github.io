@@ -1,4 +1,5 @@
 export const POST_SLUGS = {
+  utmBuilder: "utm-builder-guide",
   privacyMasker: "privacy-masker-guide",
   colorContrastChecker: "color-contrast-checker-guide",
   severancePayCalculator: "severance-pay-calculator-guide",
@@ -41,6 +42,175 @@ export const POST_SLUGS = {
 };
 
 export const GUIDES_CONTENT = {
+  utmBuilder: {
+    toolSummary: "Create standardized UTM campaign tracking URLs, preview Google Analytics 4 (GA4) channel classification, extract parameters from existing links, and export multi-channel campaign sheets in your browser.",
+    highlights: [
+      "Builds clean tracking URLs with utm_source, utm_medium, utm_campaign, utm_content, utm_term, and utm_id while preserving existing query parameters and #section anchors.",
+      "Predicts how Google Analytics 4 (GA4) will classify your link (Paid Search, Paid Social, Email, Organic Video, or Unassigned) before you launch a campaign.",
+      "Extracts and cleans parameters from any existing tracking link while optionally stripping external click IDs like fbclid, gclid, and msclkid.",
+      "Generates a 5-channel campaign set in one click with plain-text table copy and UTF-8 CSV spreadsheet download."
+    ],
+    seoI18n: {
+      zh: {
+        summary: "在浏览器内快速生成标准 UTM 推广追踪链接，实时预览 GA4 默认渠道归类，解析已有活动网址，并一键导出多渠道推广链接汇总表。",
+        highlights: [
+          "支持填写 utm_source、utm_medium、utm_campaign、utm_content、utm_term 与 utm_id，自动保留原网址查询参数与 #锚点。",
+          "投放前即时预测 Google Analytics 4 (GA4) 默认渠道分组（付费搜索、付费社交、电子邮件或未分配预警）。",
+          "支持粘贴已有推广链接反向提取参数，并自动清理 fbclid、gclid 等外部点击追踪码。",
+          "一键批量生成 5 大常用渠道链接，支持纯文本复制表格与导出 Excel 兼容的 CSV 文件。"
+        ]
+      },
+      hi: {
+        summary: "ब्राउज़र में मानक UTM कैंपेन ट्रैकिंग URL बनाएं, Google Analytics 4 (GA4) चैनल वर्गीकरण जांचें, मौजूदा लिंक से पैरामीटर निकालें और मल्टी-चैनल शीट डाउनलोड करें।",
+        highlights: [
+          "मौजूदा पेज पैरामीटर और #एंकर को सुरक्षित रखते हुए utm_source, utm_medium, utm_campaign, utm_content, utm_term और utm_id जोड़ता है।",
+          "अभियान शुरू करने से पहले ही GA4 चैनल समूह (Paid Search, Paid Social, Email या Unassigned चेतावनी) दिखाता है।",
+          "किसी भी मौजूदा ट्रैकिंग URL से फ़ील्ड निकालता है और fbclid व gclid जैसे बाहरी क्लिक ID साफ़ करता है।",
+          "एक क्लिक में 5 प्रमुख चैनलों का सेट बनाकर सादे टेक्स्ट या CSV फ़ाइल में एक्सपोर्ट करता है।"
+        ]
+      },
+      es: {
+        summary: "Crea enlaces de seguimiento UTM estandarizados, comprueba cómo los clasificará Google Analytics 4 (GA4), extrae campos de URLs existentes y exporta hojas de campaña multicanal.",
+        highlights: [
+          "Genera URLs limpias con utm_source, utm_medium, utm_campaign, utm_content, utm_term y utm_id respetando parámetros previos y anclas #sección.",
+          "Predice al instante el grupo de canales predeterminado de GA4 (Paid Search, Paid Social, Email o alerta de Unassigned).",
+          "Analiza enlaces UTM existentes y elimina identificadores externos innecesarios como fbclid y gclid.",
+          "Crea un paquete de 5 canales en un clic con copia de tabla en texto plano y descarga en CSV."
+        ]
+      },
+      fr: {
+        summary: "Créez des URL de suivi UTM standardisées, vérifiez la classification des canaux Google Analytics 4 (GA4), analysez des liens existants et exportez vos tableaux multi-canaux.",
+        highlights: [
+          "Assemble utm_source, utm_medium, utm_campaign, utm_content, utm_term et utm_id tout en préservant les paramètres existants et les ancres #section.",
+          "Prédit le groupe de canaux GA4 (Paid Search, Paid Social, Email ou alerte Unassigned) avant la diffusion de vos campagnes.",
+          "Extrait les champs de n'importe quel lien UTM existant et nettoie automatiquement les identifiants fbclid ou gclid.",
+          "Génère un jeu de 5 canaux types en un clic avec copie en texte brut et export CSV compatible tableur."
+        ]
+      },
+      ja: {
+        summary: "標準的なUTMキャンペーン計測URLをブラウザ内で作成し、GA4のチャネル分類プレビュー、既存リンクからのパラメータ抽出、複数チャネル管理表の出力に対応します。",
+        highlights: [
+          "既存のクエリパラメータや #アンカー位置を維持したまま、utm_source・utm_medium・utm_campaign・utm_content・utm_term・utm_id を安全に付与します。",
+          "配信前に Google Analytics 4 (GA4) のデフォルトチャネル分類（有料検索・有料ソーシャル・メール・未割り当て警告）を自動判定します。",
+          "既存の長い計測URLを貼り付けて各項目を逆抽出し、fbclid や gclid などの不要なクリック識別子を整理できます。",
+          "主要5チャネルのリンクを一括生成し、書式なしプレーンテキストコピーや文字化けしないCSV保存が可能です。"
+        ]
+      },
+      pt: {
+        summary: "Gere URLs rastreáveis com parâmetros UTM padronizados, confira a classificação de canais do Google Analytics 4 (GA4), extraia campos de links existentes e exporte planilhas.",
+        highlights: [
+          "Monta URLs limpas com utm_source, utm_medium, utm_campaign, utm_content, utm_term e utm_id preservando parâmetros originais e âncoras #seção.",
+          "Prevê em tempo real o grupo de canais do GA4 (Paid Search, Paid Social, Email ou aviso de Unassigned).",
+          "Extrai parâmetros de qualquer link rastreado existente e remove códigos externos como fbclid e gclid.",
+          "Gera um pacote pronto para 5 canais em um clique com cópia em texto simples e download em CSV."
+        ]
+      },
+      de: {
+        summary: "Erstellen Sie standardisierte UTM-Tracking-URLs, prüfen Sie vorab die Google-Analytics-4-Kanalzuordnung, lesen Sie bestehende Links aus und exportieren Sie Kampagnenlisten.",
+        highlights: [
+          "Kombiniert utm_source, utm_medium, utm_campaign, utm_content, utm_term und utm_id unter Erhalt bestehender Parameter und #Abschnitts-Anker.",
+          "Zeigt sofort die erwartete GA4-Standardkanalgruppe (Paid Search, Paid Social, Email oder Unassigned-Warnung) vor Kampagnenstart.",
+          "Zerlegt bestehende Kampagnen-URLs in einzelne Felder und entfernt auf Wunsch Klick-IDs wie fbclid und gclid.",
+          "Erzeugt per Klick ein 5-Kanal-Set zum Kopieren als reiner Text oder als Tabellen-CSV-Datei."
+        ]
+      }
+    },
+    en: `# UTM Link Builder & Campaign URL Parser Guide
+
+## Overview
+
+The **[UTM Link Builder & Campaign URL Parser](./utmBuilder/)** helps marketers, online store owners, newsletter writers, and creators build clean, consistent campaign tracking links without manual URL errors. When you share links across search ads, Instagram Reels, email newsletters, YouTube video descriptions, and partner posts, standard UTM parameters tell your analytics reports exactly which channel and creative brought converting visitors—while automatic hygiene rules and **Google Analytics 4 (GA4) channel checks** prevent messy or "Unassigned" data before you publish.
+
+## Key Features
+
+- **Complete 6-Field UTM Builder with Anchor & Parameter Safety**: Combines ` + "`utm_source`" + `, ` + "`utm_medium`" + `, ` + "`utm_campaign`" + `, ` + "`utm_content`" + `, ` + "`utm_term`" + `, and ` + "`utm_id`" + ` in standard order while keeping existing page parameters (such as ` + "`?category=shoes`" + `) and page anchors (such as ` + "`#deals`" + `) in the exact right position.
+- **Live GA4 Channel Classification Check**: Evaluates your source, medium, and campaign name against Google Analytics 4 default channel rules and warns you immediately if a custom medium would fall into *Unassigned*.
+- **Reverse UTM Link Inspector & Click-ID Cleaner**: Paste any long campaign link copied from an ad preview or social post to extract its fields for editing while automatically stripping stray external click trackers such as ` + "`fbclid`" + `, ` + "`gclid`" + `, ` + "`msclkid`" + `, and ` + "`igshid`" + `.
+- **Multi-Channel Campaign Sheet & Plain-Text Export**: Save individual links or click **Generate 5-Channel Set** to produce standardized URLs for Google Ads, Naver Search, Instagram Paid, Email Newsletter, and YouTube in one step—ready to copy as plain text or download as a spreadsheet ` + "`.csv`" + `.
+
+## Practical Real-World Examples
+
+- **Comparing Two Instagram Reels Creatives in One Product Launch**: Suppose you run two short video hooks pointing to ` + "`https://shop-example.com/new-arrivals`" + `. Using the **Instagram Paid** preset sets ` + "`utm_source=instagram`" + ` and ` + "`utm_medium=paid_social`" + ` (so GA4 groups both cleanly under *Paid Social*), while setting ` + "`utm_campaign=spring_drop_2026`" + ` and changing ` + "`utm_content`" + ` between ` + "`reels_hook_a`" + ` and ` + "`reels_hook_b`" + ` shows which video drove more purchases.
+- **Tracking Top Button vs. Footer Link in a Weekly Newsletter**: For an article at ` + "`https://shop-example.com/magazine/year-end-guide`" + `, set ` + "`utm_source=newsletter`" + `, ` + "`utm_medium=email`" + `, and ` + "`utm_campaign=weekly_digest_51`" + `. Create two rows in the campaign sheet—one with ` + "`utm_content=hero_cta_button`" + ` and another with ` + "`utm_content=bottom_text_link`" + `—to measure exact click placement performance.
+- **Cleaning Up a Messy Shared Link Before Re-Sharing**: If a teammate sends you ` + "`https://shop-example.com/winter-sale?ref=home&fbclid=IwAR9x82&utm_source=FB_Ad#deals`" + `, paste it into **Inspect or Edit an Existing UTM Link**. The tool strips ` + "`fbclid`" + `, keeps ` + "`?ref=home`" + ` and ` + "`#deals`" + ` intact, normalizes uppercase and spaces, and outputs a clean link ready for your new channel.
+
+## How to Use
+
+1. Open the **[UTM Link Builder & Campaign URL Parser](./utmBuilder/)** and click one of the **Quick Samples** (*Search Ad Promo*, *Instagram Reels*, *Email Newsletter*, or *YouTube Creator*) to preview a complete link and GA4 badge right away.
+2. Enter your **Destination Website URL** (if you omit ` + "`https://`" + `, it is added automatically) or paste an existing tracking link into the top **Extract Fields** box.
+3. Click a **Channel Preset** or fill in **Traffic Source (` + "`utm_source`" + `)**, **Marketing Medium (` + "`utm_medium`" + `)**, and **Campaign Name (` + "`utm_campaign`" + `)**, plus optional ` + "`utm_content`" + `, ` + "`utm_term`" + `, and ` + "`utm_id`" + `.
+4. Review the **GA4 Channel badge** and hygiene advice, then click **Copy Campaign URL**, **+ Add to List**, or **Generate 5-Channel Set** to export your tracking sheet as plain text or ` + "`.csv`" + `.
+
+## Frequently Asked Questions
+
+### What is the difference between utm_source and utm_medium?
+
+Think of **utm_source** as *who* sent the visitor (the specific platform or sender, such as ` + "`google`" + `, ` + "`naver`" + `, ` + "`instagram`" + `, ` + "`youtube`" + `, or ` + "`newsletter`" + `) and **utm_medium** as *how* the link was delivered (the marketing channel type, such as ` + "`cpc`" + `, ` + "`paid_social`" + `, ` + "`social`" + `, ` + "`email`" + `, ` + "`banner`" + `, or ` + "`affiliate`" + `). Keeping these two roles distinct makes cross-channel comparisons effortless.
+
+### Why does my campaign traffic show up as "Unassigned" in Google Analytics 4 (GA4)?
+
+GA4 assigns traffic to default channels using strict medium naming rules. If you invent custom mediums like ` + "`utm_medium=insta_feed`" + ` or ` + "`utm_medium=kakao_event`" + `, GA4 cannot match them to a standard channel and drops those sessions into **Unassigned**. Use recognized mediums such as ` + "`cpc`" + ` (paid search), ` + "`paid_social`" + ` (paid social ads), ` + "`social`" + ` (organic social posts), ` + "`email`" + `, ` + "`video`" + `, ` + "`sms`" + `, ` + "`display`" + `, or ` + "`affiliate`" + `, and put placement details inside ` + "`utm_content`" + ` instead.
+
+### Why should I force lowercase and replace spaces with underscores?
+
+Analytics reports are case-sensitive: ` + "`utm_source=Instagram`" + `, ` + "`utm_source=instagram`" + `, and ` + "`utm_source=INSTAGRAM`" + ` appear as three separate rows, splitting your conversion totals. Raw spaces also turn into ` + "`%20`" + `, making links harder to read in messages. Enabling **Force lowercase values** and **Replace with ` + "`_`" + ` (underscore)** keeps every teammate's links uniform.
+
+### Can I use UTM links on banners inside my own website?
+
+Avoid putting UTM parameters on internal banners or navigation links within your own site. When a visitor arrives from an Instagram ad and then clicks an internal banner tagged with ` + "`utm_source=homepage_banner`" + `, the internal UTM overwrites their original Instagram attribution—making it impossible to see which external channel actually acquired the customer. Use UTMs exclusively for external traffic coming *into* your website.
+
+## Privacy & Local Workflow
+
+Every URL, campaign title, and exported CSV table is processed strictly inside your browser with no account login and no external transmission, keeping unreleased product launches and promotional plans completely private.`,
+    ko: `# UTM 링크 빌더 & 캠페인 주소 생성기 사용 가이드
+
+## 개요
+
+**[UTM 링크 빌더 & 캠페인 주소 생성기](./utmBuilder/)**는 검색광고, 인스타그램·유튜브 홍보, 뉴스레터, 문자·메시지, 제휴 캠페인을 집행할 때 어떤 경로와 소재에서 실제 방문과 구매가 일어났는지 정확히 추적할 수 있도록 표준 UTM 주소를 만들어 주는 마케팅 생산성 도구입니다. 수작업으로 물음표(` + "`?`" + `)와 앰퍼샌드(` + "`&`" + `)를 이어 붙이다가 링크가 깨지거나 대소문자 혼용으로 통계가 쪼개지는 실수를 막아 주며, 배포 전에 **Google 애널리틱스 4(GA4) 예상 채널 분류**까지 미리 점검할 수 있습니다.
+
+## 주요 기능
+
+- **기존 파라미터·앵커 보존 6종 UTM 생성**: ` + "`utm_source`" + `(출처), ` + "`utm_medium`" + `(매체 방식), ` + "`utm_campaign`" + `(캠페인명), ` + "`utm_content`" + `(소재 구분), ` + "`utm_term`" + `(키워드·타깃), ` + "`utm_id`" + `(식별 코드)를 표준 순서로 결합하며, 원래 주소에 있던 ` + "`?ref=main`" + ` 같은 파라미터나 ` + "`#deals`" + ` 위치 이동 앵커도 깨지지 않게 보존합니다.
+- **배포 전 GA4 기본 채널 분류 실시간 진단**: 입력한 출처와 매체 조합이 GA4 보고서에서 *유료 검색*, *유료 소셜*, *자연 소셜*, *이메일*, *자연 동영상* 중 어디로 집계되는지 즉시 보여 주고, *미할당(Unassigned)*으로 빠질 위험이 있는 비표준 매체명을 사전에 알려 줍니다.
+- **기존 UTM 링크 역분석 및 불필요한 추적값 정리**: 이미 만들어진 긴 홍보 주소를 붙여넣으면 기본 주소와 UTM 항목을 칸별로 자동 분리해 수정할 수 있으며, SNS에서 링크를 복사할 때 따라붙는 ` + "`fbclid`" + `, ` + "`gclid`" + `, ` + "`igshid`" + ` 같은 외부 클릭 식별자를 깔끔하게 제거합니다.
+- **5대 주요 채널 일괄 생성 및 관리표 내보내기**: 캠페인 하나를 여러 매체에 동시 진행할 때 클릭 한 번으로 구글·네이버 검색광고, 인스타그램 유료광고, 뉴스레터, 유튜브 설명란용 표준 링크 5종을 생성하고 서식 없는 순수 텍스트나 엑셀 호환 CSV 파일로 저장할 수 있습니다.
+
+## 실전 활용 예시
+
+- **인스타그램 릴스 광고 소재 A/B 테스트**: 신상품 페이지(` + "`https://shop-example.com/new-arrivals`" + `)로 연결되는 두 가지 짧은 영상 광고를 집행할 때 **인스타그램 유료광고** 프리셋(` + "`utm_source=instagram`" + `, ` + "`utm_medium=paid_social`" + `)을 선택하고, ` + "`utm_campaign=spring_launch_2026`" + `으로 맞춘 뒤 ` + "`utm_content`" + `만 각각 ` + "`reels_hook_a`" + `와 ` + "`reels_hook_b`" + `로 나누어 목록에 담으면 어떤 영상 도입부가 전환율이 높은지 한눈에 비교할 수 있습니다.
+- **뉴스레터 상단 버튼 vs 하단 텍스트 링크 비교**: 주간 뉴스레터에서 같은 기획전 주소를 넣더라도 상단 메인 버튼에는 ` + "`utm_content=top_cta_button`" + `, 본문 하단 안내 문구에는 ` + "`utm_content=bottom_text_link`" + `를 부여하면 독자들이 어느 위치에서 가장 많이 클릭하는지 정확히 파악됩니다.
+- **지저분하게 복사된 기존 홍보 링크 정리**: 메신저나 광고 미리보기에서 복사한 ` + "`https://shop-example.com/winter-sale?ref=home&fbclid=IwAR9x82&utm_source=Insta_Feed#deals`" + ` 주소를 상단 **항목 추출** 칸에 붙여넣으면 ` + "`fbclid`" + `는 자동 제거되고 ` + "`?ref=home`" + `과 ` + "`#deals`" + `는 안전하게 유지된 채 소문자·밑줄 규칙이 적용된 깨끗한 주소로 다시 뽑을 수 있습니다.
+
+## 사용 방법
+
+1. **[UTM 링크 빌더 & 캠페인 주소 생성기](./utmBuilder/)** 상단의 **빠른 샘플 체험**(*검색광고 프로모션*, *인스타그램·릴스 광고*, *뉴스레터·이메일 발송*, *유튜브·크리에이터 협업*) 버튼을 눌러 완성 주소와 GA4 채널 분류 배지를 먼저 확인해 보세요.
+2. **도착 웹페이지 주소**를 입력하거나(` + "`https://`" + `를 생략해도 자동으로 보완됩니다), 기존에 쓰던 홍보 링크가 있다면 상단 분석 칸에 붙여넣고 **항목 추출**을 누릅니다.
+3. **자주 쓰는 채널 프리셋**을 고르거나 **유입 출처(` + "`utm_source`" + `)**, **마케팅 매체 방식(` + "`utm_medium`" + `)**, **캠페인 이름(` + "`utm_campaign`" + `)** 및 필요한 선택 항목(` + "`utm_content`" + `, ` + "`utm_term`" + `, ` + "`utm_id`" + `)을 입력합니다.
+4. 하단 결과 카드에서 **예상 GA4 분류**와 안내 메시지를 확인한 뒤 **캠페인 주소 복사**, **+ 목록에 담기**, 또는 **5대 주요 채널 일괄 생성**을 눌러 엑셀·시트용 표 데이터(텍스트 또는 CSV)로 내보냅니다.
+
+## 자주 묻는 질문
+
+### utm_source(출처)와 utm_medium(매체 방식)은 어떻게 구분해서 적나요?
+
+**utm_source**에는 방문자를 보내 준 **구체적인 플랫폼·발송 주체**(` + "`google`" + `, ` + "`naver`" + `, ` + "`instagram`" + `, ` + "`youtube`" + `, ` + "`newsletter`" + `)를 적고, **utm_medium**에는 방문이 일어난 **마케팅 전달 방식**(` + "`cpc`" + `, ` + "`paid_social`" + `, ` + "`social`" + `, ` + "`email`" + `, ` + "`banner`" + `, ` + "`sms`" + `, ` + "`affiliate`" + `)을 적습니다. 두 항목에 똑같은 단어를 넣기보다 '어디서 + 어떤 방식으로'의 조합을 유지해야 채널별 효율 비교가 정확해집니다.
+
+### GA4 보고서에서 광고 유입이 자꾸 '미할당(Unassigned)'으로 잡히는 이유는 무엇인가요?
+
+GA4는 정해진 표준 매체 규칙에 따라 채널 그룹을 자동 분류합니다. 만약 ` + "`utm_medium=insta_ad`" + `나 ` + "`utm_medium=event_banner_1`" + `처럼 임의의 이름을 매체 칸에 적으면 GA4가 어떤 채널인지 판별하지 못해 **미할당(Unassigned)**으로 분류합니다. 매체 칸에는 ` + "`cpc`" + `(검색 클릭 광고), ` + "`paid_social`" + `(유료 SNS 광고), ` + "`social`" + `(프로필·자연 SNS), ` + "`email`" + `, ` + "`video`" + `, ` + "`banner`" + `, ` + "`sms`" + ` 같은 표준값을 쓰고, 세부 지면이나 배너 번호는 ` + "`utm_content`" + ` 칸에 적으세요.
+
+### 왜 영문 소문자 통일과 밑줄(_) 변환을 켜 두는 것이 좋나요?
+
+통계 도구는 대소문자를 서로 다른 글자로 인식합니다. 담당자마다 ` + "`Instagram`" + `, ` + "`instagram`" + `, ` + "`INSTAGRAM`" + `으로 다르게 적으면 같은 채널 성과가 세 줄로 쪼개져 합산하기 번거로워집니다. 또한 띄어쓰기를 그대로 두면 주소창에서 ` + "`%20`" + `으로 길어지므로, **영문 소문자로 자동 통일**과 **밑줄(` + "`_`" + `)로 자동 변환** 옵션을 켜 두면 팀 전체의 명명 규칙을 손쉽게 통일할 수 있습니다.
+
+### 쇼핑몰·홈페이지 내부 메인 배너에도 UTM 링크를 걸어도 되나요?
+
+자사 웹사이트 **내부에서 내부로 이동하는 배너나 메뉴에는 UTM을 걸지 않는 것**이 원칙입니다. 예를 들어 인스타그램 광고를 보고 들어온 고객이 메인 화면의 내부 기획전 배너(UTM이 붙은 링크)를 클릭하면, 최초 유입 공로였던 인스타그램 기록이 끊기고 '내부 배너 유입'으로 덮어써져 실제 광고 성과를 놓치게 됩니다. UTM은 항상 외부 채널에서 내 사이트로 들어오는 링크에만 사용하세요.
+
+## 개인정보 및 안심 사용
+
+입력하는 모든 도착 페이지 주소, 출시 전 프로모션 캠페인 이름, 일괄 생성한 링크 관리표는 사용자의 브라우저 안에서만 즉시 만들어지며 외부로 전송되거나 저장되지 않습니다.`
+  },
+
   privacyMasker: {
     toolSummary: "Automatically detect and mask phone numbers, emails, national IDs, payment cards, bank accounts, IP addresses, and custom names in your browser before sharing documents or pasting into AI chats.",
     highlights: [

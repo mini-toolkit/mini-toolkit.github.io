@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTM Link Builder &amp; Campaign URL Parser Guide — Mini Toolkit Blog</title>
+  <meta name="description" content="Create standardized UTM campaign tracking URLs, preview Google Analytics 4 (GA4) channel classification, extract parameters from existing links, and export…" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mini-toolkit.github.io/blog/utm-builder-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mini Toolkit" />
+  <meta property="og:title" content="UTM Link Builder &amp; Campaign URL Parser Guide — Mini Toolkit Blog" />
+  <meta property="og:description" content="Create standardized UTM campaign tracking URLs, preview Google Analytics 4 (GA4) channel classification, extract parameters from existing links, and export…" />
+  <meta property="og:url" content="https://mini-toolkit.github.io/blog/utm-builder-guide/" />
+  <meta property="article:published_time" content="2026-12-19" />
+  <meta property="article:section" content="Productivity" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="UTM Link Builder &amp; Campaign URL Parser Guide — Mini Toolkit Blog" />
+  <meta name="twitter:description" content="Create standardized UTM campaign tracking URLs, preview Google Analytics 4 (GA4) channel classification, extract parameters from existing links, and export…" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"UTM Link Builder & Campaign URL Parser Guide","description":"Create standardized UTM campaign tracking URLs, preview Google Analytics 4 (GA4) channel classification, extract parameters from existing links, and export…","datePublished":"2026-12-19","dateModified":"2026-12-18","inLanguage":"en","articleSection":"Productivity","mainEntityOfPage":{"@type":"WebPage","@id":"https://mini-toolkit.github.io/blog/utm-builder-guide/"},"author":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"publisher":{"@type":"Organization","name":"Mini Toolkit","url":"https://mini-toolkit.github.io/"},"about":{"@type":"WebApplication","name":"UTM Link Builder & Campaign URL Parser","url":"https://mini-toolkit.github.io/utmBuilder/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mini-toolkit.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://mini-toolkit.github.io/blog/"},{"@type":"ListItem","position":3,"name":"UTM Link Builder & Campaign URL Parser Guide","item":"https://mini-toolkit.github.io/blog/utm-builder-guide/"}]}</script>
+  <link rel="stylesheet" href="../../shared/tool-common.css" />
+</head>
+<body data-post-id="guide-utm-builder" data-post-slug="utm-builder-guide" data-tool-folder="utmBuilder">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../../">
+        <span class="brand-badge">MT</span>
+        <span>Mini Toolkit</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Main Menu">
+        <a class="nav-tab" href="../../" data-i18n="nav.tools">Tools</a>
+        <a class="nav-tab active" href="../" data-i18n="nav.blog">Blog</a>
+        <a class="nav-tab" href="../../comments/" data-i18n="nav.comments">Comments</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../" data-i18n="nav.tools">Tools</a>
+      <span>/</span>
+      <a href="../" data-i18n="nav.blog">Blog</a>
+      <span>/</span>
+      <span id="crumb-title">UTM Link Builder &amp; Campaign URL Parser</span>
+    </nav>
+
+    <a class="back-btn" href="../" data-i18n="blog.back">← Back to Posts</a>
+
+    <article class="panel">
+      <div class="blog-meta">
+        <time datetime="2026-12-19">2026-12-19</time>
+        <span>·</span>
+        <span>Productivity</span>
+      </div>
+      <div class="markdown-body" id="post-body">
+<h1>UTM Link Builder &amp; Campaign URL Parser Guide</h1>
+<h2>Overview</h2>
+<p>The <strong><a href="../../utmBuilder/">UTM Link Builder &amp; Campaign URL Parser</a></strong> helps marketers, online store owners, newsletter writers, and creators build clean, consistent campaign tracking links without manual URL errors. When you share links across search ads, Instagram Reels, email newsletters, YouTube video descriptions, and partner posts, standard UTM parameters tell your analytics reports exactly which channel and creative brought converting visitors—while automatic hygiene rules and <strong>Google Analytics 4 (GA4) channel checks</strong> prevent messy or &quot;Unassigned&quot; data before you publish.</p>
+<h2>Key Features</h2>
+<ul>
+<li><strong>Complete 6-Field UTM Builder with Anchor &amp; Parameter Safety</strong>: Combines <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>, <code>utm_term</code>, and <code>utm_id</code> in standard order while keeping existing page parameters (such as <code>?category=shoes</code>) and page anchors (such as <code>#deals</code>) in the exact right position.</li>
+<li><strong>Live GA4 Channel Classification Check</strong>: Evaluates your source, medium, and campaign name against Google Analytics 4 default channel rules and warns you immediately if a custom medium would fall into <em>Unassigned</em>.</li>
+<li><strong>Reverse UTM Link Inspector &amp; Click-ID Cleaner</strong>: Paste any long campaign link copied from an ad preview or social post to extract its fields for editing while automatically stripping stray external click trackers such as <code>fbclid</code>, <code>gclid</code>, <code>msclkid</code>, and <code>igshid</code>.</li>
+<li><strong>Multi-Channel Campaign Sheet &amp; Plain-Text Export</strong>: Save individual links or click <strong>Generate 5-Channel Set</strong> to produce standardized URLs for Google Ads, Naver Search, Instagram Paid, Email Newsletter, and YouTube in one step—ready to copy as plain text or download as a spreadsheet <code>.csv</code>.</li>
+</ul>
+<h2>Practical Real-World Examples</h2>
+<ul>
+<li><strong>Comparing Two Instagram Reels Creatives in One Product Launch</strong>: Suppose you run two short video hooks pointing to <code>https://shop-example.com/new-arrivals</code>. Using the <strong>Instagram Paid</strong> preset sets <code>utm_source=instagram</code> and <code>utm_medium=paid_social</code> (so GA4 groups both cleanly under <em>Paid Social</em>), while setting <code>utm_campaign=spring_drop_2026</code> and changing <code>utm_content</code> between <code>reels_hook_a</code> and <code>reels_hook_b</code> shows which video drove more purchases.</li>
+<li><strong>Tracking Top Button vs. Footer Link in a Weekly Newsletter</strong>: For an article at <code>https://shop-example.com/magazine/year-end-guide</code>, set <code>utm_source=newsletter</code>, <code>utm_medium=email</code>, and <code>utm_campaign=weekly_digest_51</code>. Create two rows in the campaign sheet—one with <code>utm_content=hero_cta_button</code> and another with <code>utm_content=bottom_text_link</code>—to measure exact click placement performance.</li>
+<li><strong>Cleaning Up a Messy Shared Link Before Re-Sharing</strong>: If a teammate sends you <code>https://shop-example.com/winter-sale?ref=home&amp;fbclid=IwAR9x82&amp;utm_source=FB_Ad#deals</code>, paste it into <strong>Inspect or Edit an Existing UTM Link</strong>. The tool strips <code>fbclid</code>, keeps <code>?ref=home</code> and <code>#deals</code> intact, normalizes uppercase and spaces, and outputs a clean link ready for your new channel.</li>
+</ul>
+<h2>How to Use</h2>
+<ol>
+<li>Open the <strong><a href="../../utmBuilder/">UTM Link Builder &amp; Campaign URL Parser</a></strong> and click one of the <strong>Quick Samples</strong> (<em>Search Ad Promo</em>, <em>Instagram Reels</em>, <em>Email Newsletter</em>, or <em>YouTube Creator</em>) to preview a complete link and GA4 badge right away.</li>
+<li>Enter your <strong>Destination Website URL</strong> (if you omit <code>https://</code>, it is added automatically) or paste an existing tracking link into the top <strong>Extract Fields</strong> box.</li>
+<li>Click a <strong>Channel Preset</strong> or fill in <strong>Traffic Source (<code>utm_source</code>)</strong>, <strong>Marketing Medium (<code>utm_medium</code>)</strong>, and <strong>Campaign Name (<code>utm_campaign</code>)</strong>, plus optional <code>utm_content</code>, <code>utm_term</code>, and <code>utm_id</code>.</li>
+<li>Review the <strong>GA4 Channel badge</strong> and hygiene advice, then click <strong>Copy Campaign URL</strong>, <strong>+ Add to List</strong>, or <strong>Generate 5-Channel Set</strong> to export your tracking sheet as plain text or <code>.csv</code>.</li>
+</ol>
+<h2>Frequently Asked Questions</h2>
+<h3>What is the difference between utm_source and utm_medium?</h3>
+<p>Think of <strong>utm_source</strong> as <em>who</em> sent the visitor (the specific platform or sender, such as <code>google</code>, <code>naver</code>, <code>instagram</code>, <code>youtube</code>, or <code>newsletter</code>) and <strong>utm_medium</strong> as <em>how</em> the link was delivered (the marketing channel type, such as <code>cpc</code>, <code>paid_social</code>, <code>social</code>, <code>email</code>, <code>banner</code>, or <code>affiliate</code>). Keeping these two roles distinct makes cross-channel comparisons effortless.</p>
+<h3>Why does my campaign traffic show up as &quot;Unassigned&quot; in Google Analytics 4 (GA4)?</h3>
+<p>GA4 assigns traffic to default channels using strict medium naming rules. If you invent custom mediums like <code>utm_medium=insta_feed</code> or <code>utm_medium=kakao_event</code>, GA4 cannot match them to a standard channel and drops those sessions into <strong>Unassigned</strong>. Use recognized mediums such as <code>cpc</code> (paid search), <code>paid_social</code> (paid social ads), <code>social</code> (organic social posts), <code>email</code>, <code>video</code>, <code>sms</code>, <code>display</code>, or <code>affiliate</code>, and put placement details inside <code>utm_content</code> instead.</p>
+<h3>Why should I force lowercase and replace spaces with underscores?</h3>
+<p>Analytics reports are case-sensitive: <code>utm_source=Instagram</code>, <code>utm_source=instagram</code>, and <code>utm_source=INSTAGRAM</code> appear as three separate rows, splitting your conversion totals. Raw spaces also turn into <code>%20</code>, making links harder to read in messages. Enabling <strong>Force lowercase values</strong> and <strong>Replace with <code>_</code> (underscore)</strong> keeps every teammate's links uniform.</p>
+<h3>Can I use UTM links on banners inside my own website?</h3>
+<p>Avoid putting UTM parameters on internal banners or navigation links within your own site. When a visitor arrives from an Instagram ad and then clicks an internal banner tagged with <code>utm_source=homepage_banner</code>, the internal UTM overwrites their original Instagram attribution—making it impossible to see which external channel actually acquired the customer. Use UTMs exclusively for external traffic coming <em>into</em> your website.</p>
+<h2>Privacy &amp; Local Workflow</h2>
+<p>Every URL, campaign title, and exported CSV table is processed strictly inside your browser with no account login and no external transmission, keeping unreleased product launches and promotional plans completely private.</p>
+      </div>
+      <div class="blog-cta-box">
+        <span class="blog-cta-text" id="cta-label">Ready to try UTM Link Builder &amp; Campaign URL Parser?</span>
+        <a class="btn btn-primary" id="cta-link" href="../../utmBuilder/">Open UTM Link Builder &amp; Campaign URL Parser →</a>
+      </div>
+    </article>
+
+    <section class="panel tool-seo-card" aria-labelledby="related-guides-heading">
+      <h2 id="related-guides-heading">Related Tools &amp; Guides</h2>
+      <div class="related-links">
+        <a class="related-chip" href="../table-copy-guide/" data-related-folder="tableCopy" data-chip-type="guide">Web Table Copy Bookmarklet Guide</a>
+        <a class="related-chip" href="../../tableCopy/" data-related-folder="tableCopy" data-chip-type="tool">Open Web Table Copy Bookmarklet</a>
+        <a class="related-chip" href="../pomodoro-timer-guide/" data-related-folder="pomodoroTimer" data-chip-type="guide">Pomodoro Focus Timer Guide</a>
+        <a class="related-chip" href="../../pomodoroTimer/" data-related-folder="pomodoroTimer" data-chip-type="tool">Open Pomodoro Focus Timer</a>
+        <a class="related-chip" href="../stopwatch-timer-guide/" data-related-folder="stopwatchTimer" data-chip-type="guide">Stopwatch &amp; Countdown Timer Guide</a>
+        <a class="related-chip" href="../../stopwatchTimer/" data-related-folder="stopwatchTimer" data-chip-type="tool">Open Stopwatch &amp; Countdown Timer</a>
+        <a class="related-chip" href="../timezone-converter-guide/" data-related-folder="timezoneConverter" data-chip-type="guide">World Timezone Converter Guide</a>
+        <a class="related-chip" href="../../timezoneConverter/" data-related-folder="timezoneConverter" data-chip-type="tool">Open World Timezone Converter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Mini Toolkit</span>
+    </div>
+  </footer>
+
+  <script src="../../shared/tools-registry.js?v=20261219-1"></script>
+  <script src="../../shared/i18n.js?v=20261219-1"></script>
+  <script>
+    (function () {
+      "use strict";
+      const i18n = window.MiniToolkitI18n;
+      const postId = document.body.getAttribute("data-post-id");
+      const folder = "utmBuilder";
+      let postsCache = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function sanitizeUrl(url) {
+        const trimmed = url.trim();
+        if (trimmed.startsWith("./")) {
+          const rest = trimmed.slice(2);
+          return window.location.protocol === "file:" && rest.endsWith("/")
+            ? "../../" + rest + "index.html"
+            : "../../" + rest;
+        }
+        if (/^(https?:\/\/|\/|#|\.\.\/)/i.test(trimmed)) return trimmed;
+        return "#";
+      }
+
+      function formatInlineMarkdown(text) {
+        let out = escapeHtml(text);
+        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
+          return '<a href="' + escapeHtml(sanitizeUrl(href)) + '">' + label + "</a>";
+        });
+        return out;
+      }
+
+      function renderMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const html = [];
+        let listType = null;
+        function closeList() {
+          if (listType) { html.push("</" + listType + ">"); listType = null; }
+        }
+        for (let i = 0; i < lines.length; i++) {
+          const trimmed = lines[i].trim();
+          if (!trimmed) { closeList(); continue; }
+          const h = trimmed.match(/^(#{1,3})\s+(.+)$/);
+          if (h) { closeList(); html.push("<h" + h[1].length + ">" + formatInlineMarkdown(h[2]) + "</h" + h[1].length + ">"); continue; }
+          const ol = trimmed.match(/^\d+\.\s+(.+)$/);
+          if (ol) { if (listType !== "ol") { closeList(); listType = "ol"; html.push("<ol>"); } html.push("<li>" + formatInlineMarkdown(ol[1]) + "</li>"); continue; }
+          const ul = trimmed.match(/^[-*]\s+(.+)$/);
+          if (ul) { if (listType !== "ul") { closeList(); listType = "ul"; html.push("<ul>"); } html.push("<li>" + formatInlineMarkdown(ul[1]) + "</li>"); continue; }
+          closeList();
+          html.push("<p>" + formatInlineMarkdown(trimmed) + "</p>");
+        }
+        closeList();
+        return html.join("\n");
+      }
+
+      async function updatePostLanguage() {
+        const lang = i18n.getLang();
+        if (window.location.protocol === "file:") {
+          const cta = document.getElementById("cta-link");
+          if (cta) cta.href = "../../" + folder + "/index.html";
+        }
+        if (lang === "en" && !postsCache) return;
+        try {
+          if (!postsCache) {
+            const res = await fetch("../../posts.json");
+            if (!res.ok) return;
+            postsCache = await res.json();
+          }
+          const post = postsCache.find((p) => p.id === postId);
+          if (!post || !post.i18n) return;
+          const loc = post.i18n[lang] || post.i18n.en;
+          const bodyEl = document.getElementById("post-body");
+          const crumbEl = document.getElementById("crumb-title");
+          if (bodyEl && loc.content) bodyEl.innerHTML = renderMarkdown(loc.content);
+          if (crumbEl && loc.title) crumbEl.textContent = loc.title;
+          if (loc.title) document.title = loc.title + " — Mini Toolkit Blog";
+        } catch {}
+      }
+
+      window.addEventListener("mini-toolkit-lang-change", updatePostLanguage);
+      if (i18n.getLang() !== "en" || window.location.protocol === "file:") {
+        updatePostLanguage();
+      }
+    })();
+  </script>
+</body>
+</html>

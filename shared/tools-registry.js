@@ -1,5 +1,49 @@
 window.MINI_TOOLKIT_TOOLS = [
   {
+    "id": "utm-builder",
+    "folder": "utmBuilder",
+    "icon": "UTM",
+    "tag": "Productivity",
+    "i18n": {
+      "en": {
+        "name": "UTM Link Builder & Campaign URL Parser",
+        "desc": "Build clean UTM tracking URLs, check GA4 channel classification, parse existing campaign links, and export multi-channel link tables."
+      },
+      "zh": {
+        "name": "UTM 推广链接生成器与解析工具",
+        "desc": "快速生成标准 UTM 追踪链接，实时预览 GA4 渠道归类，解析已有推广网址，并一键批量导出多渠道活动链接表。"
+      },
+      "hi": {
+        "name": "UTM लिंक बिल्डर और कैंपेन URL पार्सर",
+        "desc": "साफ़ UTM ट्रैकिंग लिंक बनाएं, GA4 चैनल वर्गीकरण जांचें, मौजूदा कैंपेन URL से फ़ील्ड निकालें और मल्टी-चैनल तालिका एक्सपोर्ट करें।"
+      },
+      "es": {
+        "name": "Generador de Enlaces UTM y Analizador URL",
+        "desc": "Crea enlaces de seguimiento UTM limpios, verifica el canal en GA4, extrae parámetros de URLs existentes y exporta tablas multicanal."
+      },
+      "fr": {
+        "name": "Générateur de Liens UTM & Analyseur d'URL",
+        "desc": "Créez des URL de suivi UTM propres, vérifiez le canal GA4, extrayez les paramètres d'un lien existant et exportez vos tableaux."
+      },
+      "ko": {
+        "name": "UTM 링크 빌더 & 캠페인 주소 생성기",
+        "desc": "광고·SNS·뉴스레터용 표준 UTM 추적 주소를 생성하고, 예상 GA4 채널 분류 점검, 기존 링크 분석, 채널별 관리표 복사를 지원합니다."
+      },
+      "ja": {
+        "name": "UTMリンク生成 & キャンペーンURL解析ツール",
+        "desc": "広告・SNS・メルマガ用の標準UTM計測URLを作成し、GA4チャネル分類の事前確認、既存URLの分解、主要チャネル一括出力に対応します。"
+      },
+      "pt": {
+        "name": "Gerador de Links UTM e Analisador de URL",
+        "desc": "Crie URLs rastreáveis com UTM padronizado, confira o canal no GA4, extraia campos de links existentes e exporte planilhas multicanal."
+      },
+      "de": {
+        "name": "UTM-Link-Generator & Kampagnen-URL-Parser",
+        "desc": "Erstellen Sie saubere UTM-Tracking-Links, prüfen Sie die GA4-Kanalzuordnung, lesen Sie bestehende URLs aus und exportieren Sie Linklisten."
+      }
+    }
+  },
+  {
     "id": "privacy-masker",
     "folder": "privacyMasker",
     "icon": "MSK",
